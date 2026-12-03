@@ -1,0 +1,38 @@
+/* Scoped to the standalone read-only workbook page. */
+.compiled-page{max-width:1600px;margin:auto;color:#253b30}
+.compiled-intro{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}
+.compiled-intro h2{font-size:28px;letter-spacing:-.6px;margin:7px 0}
+.compiled-intro p{font-size:13px;color:#687b72;line-height:1.5}
+.compiled-count{flex:none;padding:9px 13px;border-radius:8px;background:#eaf3ec;color:#286345;font-size:12px;font-weight:700}
+.compiled-tabs{display:flex;gap:6px;border-bottom:1px solid #dce5df;margin-bottom:18px}
+.compiled-tabs a{padding:12px 19px;border-bottom:3px solid transparent;color:#60766a;font-size:13px;font-weight:700;text-decoration:none}
+.compiled-tabs a.active{color:#176647;border-color:#176647}
+.compiled-table-card,.compiled-detail{background:#fff;border:1px solid #dfe7e2;border-radius:12px;overflow:hidden}
+.compiled-detail{padding:22px;margin-bottom:18px}
+.compiled-detail-head{display:flex;align-items:start;justify-content:space-between;gap:14px;margin-bottom:18px}
+.compiled-detail-head h3{font-size:19px;margin-top:7px}
+.compiled-detail-head>a,.compiled-view{color:#176647;font-size:12px;font-weight:700;white-space:nowrap}
+.compiled-detail dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+.compiled-detail dl div{padding:12px;border-radius:7px;background:#f7f9f7;min-width:0}
+.compiled-detail dt{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:#6c7e73;margin-bottom:6px}
+.compiled-detail dd{font-size:13px;margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
+.compiled-filters{display:flex;align-items:end;flex-wrap:wrap;gap:10px;padding:18px;border-bottom:1px solid #e8eee9}
+.compiled-filters label{display:grid;gap:6px;min-width:140px;color:#52675c;font-size:11px;font-weight:700}
+.compiled-filters label:first-child{flex:1 1 260px}
+.compiled-filters input,.compiled-filters select{width:100%;height:40px;padding:8px 11px;border:1px solid #d4e0d8;border-radius:7px;background:#fff;color:#263d31;font:inherit;font-size:13px}
+.compiled-filters .ov-button{height:40px;min-height:40px}
+.compiled-scroll{max-width:100%;overflow-x:auto}
+.compiled-scroll .ov-table{min-width:1230px}
+.compiled-scroll .ov-table th{white-space:nowrap;vertical-align:bottom}
+.compiled-scroll .ov-table th a{color:inherit;text-decoration:none}
+.compiled-scroll .ov-table th a:hover{color:#176647}
+.compiled-scroll .ov-table th span{color:#176647}
+.compiled-scroll .ov-table td{vertical-align:top;max-width:220px;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.4}
+.compiled-scroll .ov-table td small{font-size:11px}
+.compiled-foundation{min-width:165px}
+.compiled-empty{text-align:center;padding:32px;color:#687b72;font-size:13px}
+.compiled-pagination{display:flex;justify-content:space-between;gap:12px;padding:17px 19px;border-top:1px solid #e8eee9;color:#61756a;font-size:12px}
+.compiled-pagination div{display:flex;gap:15px}
+.compiled-pagination a{color:#176647;font-weight:700}
+@media(max-width:800px){.compiled-detail dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){.compiled-intro{align-items:start;flex-direction:column}.compiled-detail dl{grid-template-columns:1fr}.compiled-filters label,.compiled-filters label:first-child{flex:1 1 100%}.compiled-filters .ov-button{flex:1}}

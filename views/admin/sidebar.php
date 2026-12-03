@@ -8,6 +8,7 @@ $isSuperAdmin = App\Support\AdminSession::isSuperAdmin();
 $sidebarLinks = [
     'admin_dashboard.php' => ['Dashboard', 'fa-chart-line'],
     'soil_records.php' => ['Soil Records', 'fa-database'],
+    'compiled_data.php' => ['Compiled Data', 'fa-table-list'],
     'boreholes.php' => ['Boreholes', 'fa-location-dot'],
     'soil_layers.php' => ['Soil Layers', 'fa-layer-group'],
     'municipalities.php' => ['Municipalities', 'fa-map-location-dot'],
