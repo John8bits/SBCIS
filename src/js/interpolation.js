@@ -292,7 +292,8 @@ class SbcisInterpolation {
             invalid_measurement: 'Invalid measurement',
             invalid_depth_interval: 'Invalid depth interval',
             non_field_record: 'Unverified record provenance',
-            duplicate_coordinates: 'Duplicate coordinates'
+            deeper_layer_not_selected: 'Deeper layer not selected',
+            conflicting_coordinates: 'Observations at conflicting coordinates'
         };
         return labels[reason] || reason.replaceAll('_', ' ');
     }
@@ -330,7 +331,7 @@ class SbcisInterpolation {
             no_data: 'No valid records are available for interpolation.',
             insufficient_data: 'Not enough valid measurement locations are available.',
             pending_configuration: 'An approved measurement, depth policy, method and coverage policy are still required.',
-            review_required: 'The candidate is withheld because source coordinates need review. Correct outside-boundary or duplicate locations, then update the surface.',
+            review_required: 'Review conflicting values or depth intervals at shared coordinates and any locations outside the province before updating the surface.',
             validation_failed: 'Exact-location reproduction failed. Check the inputs and calculation before retrying.',
             generation_failed: 'Generation failed. Any previous result has been retained separately.',
             generating: 'A worker is preparing the surface. Status refreshes automatically.',
@@ -342,8 +343,12 @@ class SbcisInterpolation {
         this.element('status').textContent = messages[status] || messages.system_error;
         this.element('regenerate').disabled = status === 'loading' || status === 'generating';
         this.element('retry').disabled = status === 'loading';
-        this.element('counts').textContent = data ? data.eligible_count + ' usable observation' + (data.eligible_count === 1 ? '' : 's') +
-            (data.excluded_count ? '; ' + data.excluded_count + ' excluded' : '') + '.' : '';
+        this.element('counts').textContent = data ? [
+            `${data.eligible_count} usable ${data.eligible_count === 1 ? 'point' : 'points'}`,
+            data.consolidated_count && `${data.consolidated_count} matching observations consolidated`,
+            data.conflicting_coordinate_group_count && `${data.conflicting_coordinate_group_count} ${data.conflicting_coordinate_group_count === 1 ? 'location needs' : 'locations need'} review`,
+            data.excluded_count && `${data.excluded_count} excluded`
+        ].filter(Boolean).join(', ') + '.' : '';
         this.element('reasons').textContent = data ? Object.entries(data.exclusion_reasons || {})
             .map(([reason, count]) => this.reasonLabel(reason) + ': ' + count).join('; ') : '';
         this.element('measurement').textContent = data ? this.variableLabel(data.variable) : 'Not configured';

@@ -13,11 +13,8 @@ final class InterpolationPublicationPolicy
         if (($input['outside_borehole_count'] ?? 0) > 0) {
             $reasons[] = 'One or more source rows are outside the study boundary and were quarantined.';
         }
-        $exclusions = $input['exclusion_reasons'] ?? null;
-        $duplicates = is_object($exclusions) ? ($exclusions->duplicate_coordinates ?? 0) :
-            (is_array($exclusions) ? ($exclusions['duplicate_coordinates'] ?? 0) : 0);
-        if ($duplicates > 0) {
-            $reasons[] = 'Duplicate observation coordinates require data review.';
+        if (($input['conflicting_coordinate_group_count'] ?? 0) > 0) {
+            $reasons[] = 'Observations at the same coordinates have conflicting values or depth intervals.';
         }
 
         $status = $reasons ? 'review_required' : 'approved';

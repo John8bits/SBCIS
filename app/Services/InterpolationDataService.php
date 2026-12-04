@@ -92,14 +92,23 @@ final class InterpolationDataService
             $candidates[$coordinateKey][] = $selected;
         }
         $points = [];
+        $consolidatedCount = 0;
+        $conflictingGroupCount = 0;
         foreach ($candidates as $group) {
-            // Separate boreholes at the same coordinate are ambiguous. Do not
-            // average them silently or let one record win by insertion order.
-            if (count($group) > 1) {
-                $reasons['duplicate_coordinates'] = ($reasons['duplicate_coordinates'] ?? 0) + count($group);
-            } else {
-                $points[] = $group[0];
+            $representative = $group[0];
+            // Co-located observations carry one weight only when their value and interval agree.
+            foreach ($group as $observation) {
+                if ($observation['value'] !== $representative['value'] ||
+                    $observation['depth_from_m'] !== $representative['depth_from_m'] ||
+                    $observation['depth_to_m'] !== $representative['depth_to_m']) {
+                    $reasons['conflicting_coordinates'] = ($reasons['conflicting_coordinates'] ?? 0) + count($group);
+                    $conflictingGroupCount++;
+                    continue 2;
+                }
+                if ($observation['borehole_id'] < $representative['borehole_id']) $representative = $observation;
             }
+            $points[] = $representative;
+            $consolidatedCount += count($group) - 1;
         }
         usort($canonical, static fn($a, $b) => [$a['borehole_id'], $a['soil_layer_id']] <=> [$b['borehole_id'], $b['soil_layer_id']]);
         usort($points, static fn($a, $b) => $a['coordinates'] <=> $b['coordinates']);
@@ -111,7 +120,7 @@ final class InterpolationDataService
             'public_variables' => $this->config->publicVariables(),
             'technical_minimum_points' => $this->config->minimumPoints(),
             'record_policy' => 'exclude_non_field_and_require_study_boundary_membership',
-            'duplicate_policy' => 'exclude_all',
+            'duplicate_policy' => 'consolidate_exact_value_and_depth_matches',
             'depth_policy' => 'shallowest_valid_layer_per_borehole',
             'method' => InterpolationConfig::INTERPOLATION_METHOD,
             'idw_power' => InterpolationConfig::IDW_POWER,
@@ -121,12 +130,14 @@ final class InterpolationDataService
         $version = hash('sha256', json_encode([$configuration, $canonical], JSON_THROW_ON_ERROR));
         $status = !$points ? 'no_data' : (count($points) < $this->config->minimumPoints() ? 'insufficient_data' : 'ready');
         if ($variable === null && isset($reasons['variable_not_selected'])) $status = 'pending_configuration';
+        if ($conflictingGroupCount > 0 && $status !== 'ready') $status = 'review_required';
         return [
             'status' => $status, 'variable' => $variable,
             'publication_fingerprint' => $configuration['publication_fingerprint'],
             'unit' => $variable === null ? null : InterpolationConfig::VARIABLES[$variable]['unit'],
             'scope' => $selection['scope'], 'version' => $version,
             'eligible_count' => count($points), 'excluded_count' => array_sum($reasons),
+            'consolidated_count' => $consolidatedCount, 'conflicting_coordinate_group_count' => $conflictingGroupCount,
             'exclusion_reasons' => (object) $reasons,
             'outside_borehole_count' => $reasons['outside_study_boundary'] ?? 0,
             'non_field_borehole_count' => count($nonFieldBoreholes),

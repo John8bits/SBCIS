@@ -30,8 +30,17 @@ try {
     try { $repository->update($id,$invalid); throw new LogicException('Invalid save accepted'); } catch (InvalidArgumentException $expected) {}
     if ($store->read()['outdated'] || $version() !== $before) throw new RuntimeException('Failed save invalidated data');
     $checks++;
-    $before = $version(); $repository->delete($id); expectInvalidated($before);
-    if ($repository->delete($id) || $store->read()['outdated']) throw new RuntimeException('Missing delete invalidated data');
+    $before = $version();
+    if (!$repository->archive($id, 1)) throw new RuntimeException('Fixture archive failed');
+    expectInvalidated($before);
+    if (!$repository->delete($id, $input['borehole_code'], 1) || !$store->read()['outdated']) {
+        throw new RuntimeException('Permanent delete did not invalidate publication');
+    }
+    $checks++;
+    $store->update(static function (array $state): array { $state['outdated'] = false; return $state; });
+    if ($repository->delete($id, $input['borehole_code'], 1) || $store->read()['outdated']) {
+        throw new RuntimeException('Missing delete invalidated data');
+    }
     $checks++;
     echo "$checks committed CRUD/source-version/invalidation checks passed (temporary tables/cache).\n";
 } finally {
