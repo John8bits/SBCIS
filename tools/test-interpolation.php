@@ -6,6 +6,7 @@ require dirname(__DIR__) . '/config/bootstrap.php';
 use App\Services\BoundaryService;
 use App\Services\InterpolationDataService;
 use App\Services\InterpolationGeneratorService;
+use App\Services\InterpolationPublicationPolicy;
 use Config\InterpolationConfig;
 
 $checks = 0;
@@ -87,13 +88,48 @@ $depthSelection = $build([fixture(1, 25), $deep]);
 check($depthSelection['eligible_count'] === 1 && $depthSelection['points'][0]['value'] === 25.0,
     'Shallowest valid layer selected per borehole');
 check($depthSelection['exclusion_reasons']->deeper_layer_not_selected === 1, 'Deeper-layer decision audited');
-$duplicates = $build([fixture(1), fixture(2)]);
-check($duplicates['eligible_count'] === 0 && $duplicates['excluded_count'] === 2, 'All duplicate observations excluded');
-check($duplicates['exclusion_reasons']->duplicate_coordinates === 2, 'Duplicate diagnostics');
-$outside = $build([fixture(1, 3, 15), fixture(2, 5, 15.5)]);
+$duplicates = [fixture(3, '12.00'), fixture(1), fixture(2, 12.0)];
+$consolidated = $build($duplicates);
+check($consolidated['eligible_count'] === 1 && $consolidated['points'][0]['borehole_id'] === 1.0,
+    'Three co-located identical observations select one deterministic representative');
+check($consolidated['consolidated_count'] === 2 && $consolidated['excluded_count'] === 0 &&
+    $consolidated['conflicting_coordinate_group_count'] === 0 && $consolidated['status'] === 'insufficient_data',
+    'Consolidation is counted separately and does not bypass minimum point count');
+$reordered = $build(array_reverse($duplicates));
+check($consolidated['points'] === $reordered['points'] && $consolidated['version'] === $reordered['version'],
+    'Co-located representative and source version are independent of row order');
+
+$policy = new InterpolationPublicationPolicy();
+check($policy->evaluate($consolidated, $generated)['status'] === 'approved', 'Exact matches do not trigger policy review');
+foreach ([['bearing_capacity_kpa'=>13], ['depth_from_m'=>0.25], ['depth_to_m'=>2]] as $different) {
+    $conflictRows = [...$duplicates, array_replace(fixture(4), $different)];
+    $conflict = $build($conflictRows);
+    check($conflict['eligible_count'] === 0 && $conflict['consolidated_count'] === 0 && $conflict['excluded_count'] === 4 &&
+        $conflict['conflicting_coordinate_group_count'] === 1 && $conflict['exclusion_reasons']->conflicting_coordinates === 4,
+        'A single disagreement excludes the entire coordinate group');
+    check($conflict['status'] === 'review_required', 'Conflicts require review even without sufficient remaining observations');
+    check($policy->evaluate($conflict, $generated)['status'] === 'review_required', 'Publication withholds conflicts');
+}
+
+$surfaceRows = [];
+foreach ($generatorInput['points'] as $index => $point) {
+    $surfaceRows[] = fixture($index + 1, $point['value'], ...$point['coordinates']);
+}
+$surfaceRows[] = fixture(99, $surfaceRows[0]['bearing_capacity_kpa'], $surfaceRows[0]['longitude'], $surfaceRows[0]['latitude']);
+$surfaceService = new InterpolationDataService($actual, new InterpolationConfig());
+$surfaceInput = $surfaceService->build($surfaceRows, $query);
+$surfaceGenerator = new InterpolationGeneratorService();
+$consolidatedSurface = $surfaceGenerator->generate($surfaceInput);
+check($surfaceInput['consolidated_count'] === 1 && $consolidatedSurface['validation']['sample_count'] === 5,
+    'IDW validation counts a consolidated coordinate once');
+check($consolidatedSurface === $surfaceGenerator->generate($surfaceService->build(array_reverse($surfaceRows), $query)),
+    'Reversing matching inputs preserves the generated surface and validation');
+$outsideLayer = fixture(1, 3, 15);
+$outsideLayer['soil_layer_id'] = 99;
+$outside = $build([fixture(1, 3, 15), $outsideLayer, fixture(2, 5, 15.5)]);
 check($outside['outside_borehole_count'] === 2 && $outside['eligible_count'] === 0 &&
-    $outside['exclusion_reasons']->outside_study_boundary === 2,
-    'World-valid coordinates outside the study polygon are quarantined');
+    $outside['exclusion_reasons']->outside_study_boundary === 3,
+    'Outside records are quarantined and each borehole is counted once');
 $demo = fixture(4); $demo['borehole_code'] = 'SYNTH-DEMO-004';
 $demoResult = $build([$demo]);
 check($demoResult['eligible_count'] === 0 && $demoResult['non_field_borehole_count'] === 1 &&

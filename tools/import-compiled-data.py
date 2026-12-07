@@ -180,13 +180,30 @@ def main():
     destination = Path(sys.argv[2]) if len(sys.argv) == 3 else Path(__file__).resolve().parents[1] / "database/compiled_data_import.sql"
     datasets = workbook_records(source)
     header = (Path(__file__).resolve().parents[1] / "database/compiled_data_schema.sql").read_text(encoding="utf-8")
-    lines = ["-- Generated from the two requested worksheets. Run once or rerun safely.\n", header, "\n"]
+    lines = [
+        "-- Initializes or upgrades Compiled Data. Safe to rerun.\n",
+        header,
+        "\nSTART TRANSACTION;\n",
+        "-- Seed only a fresh installation. Existing datasets may have intentional removals.\n",
+        "SET @sbcis_seed_compiled = NOT EXISTS (SELECT 1 FROM compiled_data_sheets)\n"
+        "    AND NOT EXISTS (SELECT 1 FROM compiled_data_records);\n",
+    ]
     for sheet, (accepted, rejected) in datasets.items():
         print(f"{sheet}: {len(accepted)} complete unique rows; {sum(rejected.values())} excluded: {dict(rejected)}")
         for row_number, values, digest in accepted:
             columns = "sheet_name, source_row, " + ", ".join(FIELDS) + ", record_hash"
             literals = [sql_value(sheet), str(row_number)] + [sql_value(values[key]) for key in FIELDS] + [f"UNHEX('{digest}')"]
-            lines.append(f"INSERT IGNORE INTO compiled_data_records ({columns}) VALUES ({', '.join(literals)});\n")
+            lines.append(f"INSERT IGNORE INTO compiled_data_records ({columns}) "
+                         f"SELECT {', '.join(literals)} WHERE @sbcis_seed_compiled;\n")
+    lines.append(
+        "\nINSERT IGNORE INTO compiled_data_sheets (sheet_key, sheet_label)\n"
+        "VALUES ('Sheet3', 'Sheet3'), ('dp 1', 'DP1');\n\n"
+        "INSERT IGNORE INTO compiled_data_sheets (sheet_key, sheet_label)\n"
+        "SELECT DISTINCT r.sheet_name, r.sheet_name FROM compiled_data_records r\n"
+        "WHERE r.sheet_name NOT IN ('Sheet3', 'dp 1')\n"
+        "  AND NOT EXISTS (SELECT 1 FROM compiled_data_sheets s WHERE s.sheet_key = r.sheet_name);\n\n"
+        "COMMIT;\n"
+    )
     destination.write_text("".join(lines), encoding="utf-8")
     print(f"Wrote {destination}")
 

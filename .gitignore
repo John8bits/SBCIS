@@ -9,3 +9,4 @@
 *.dump
 *.sql.gz
 /storage/
+/vendor/

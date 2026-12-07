@@ -162,11 +162,15 @@ document.addEventListener('DOMContentLoaded', async () => {
             zoomControl: false,
             scrollWheelZoom: !document.body.classList.contains('gis-embedded')
         });
-        const boundaryPane = map.createPane('boundaryPane');
+        const barangayPane = map.createPane('barangayBoundaryPane');
+        const municipalityPane = map.createPane('municipalityBoundaryPane');
+        const provincePane = map.createPane('provinceBoundaryPane');
         const selectionPane = map.createPane('selectionPane');
         const availabilityPane = map.createPane('availabilityPane');
 
-        Object.assign(boundaryPane.style, { zIndex: '410', pointerEvents: 'none' });
+        Object.assign(barangayPane.style, { zIndex: '400', pointerEvents: 'none' });
+        Object.assign(municipalityPane.style, { zIndex: '410', pointerEvents: 'none' });
+        Object.assign(provincePane.style, { zIndex: '420', pointerEvents: 'none' });
         Object.assign(selectionPane.style, { zIndex: '430', pointerEvents: 'none' });
         Object.assign(availabilityPane.style, { zIndex: '450', pointerEvents: 'auto' });
 
@@ -198,14 +202,14 @@ document.addEventListener('DOMContentLoaded', async () => {
             (directory.status === 'live' ? '' : ' - saved copy') + ' | Updated ' + new Date(directory.fetchedAt).toLocaleDateString();
         const municipalityById = new Map(municipalities.features.map(feature => [feature.properties.GID_2, feature]));
         const barangayById = new Map(barangays.features.map(feature => [feature.properties.GID_3, feature]));
-        const municipalityStyle = { color: '#17624b', weight: 1.55, opacity: .82, fillColor: '#75b590', fillOpacity: .018 };
-        const barangayStyle = { color: '#547b71', weight: .7, opacity: .56, dashArray: '3 4', fillColor: '#8cc7dd', fillOpacity: .008 };
+        const municipalityStyle = { color: '#17624b', weight: 1.55, opacity: .82, fill: false };
+        const barangayStyle = { color: '#365e52', weight: .7, opacity: .48, dashArray: '3 4', fill: false };
         const provinceLayer = L.geoJSON(province, {
-            pane: 'boundaryPane', interactive: false,
+            pane: 'provinceBoundaryPane', interactive: false,
             style: { color: '#164e3b', weight: 2.5, opacity: .9, fill: false }
         }).addTo(map);
-        const municipalityLayer = L.geoJSON(municipalities, {
-            pane: 'boundaryPane', interactive: false,
+        L.geoJSON(municipalities, {
+            pane: 'municipalityBoundaryPane', interactive: false,
             style: municipalityStyle,
             onEachFeature: (feature, layer) => {
                 const label = document.createElement('span');
@@ -213,8 +217,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                 layer.bindTooltip(label);
             }
         }).addTo(map);
-        const barangayLayer = L.geoJSON(null, {
-            pane: 'boundaryPane', interactive: false,
+        const barangayLayer = L.geoJSON(barangays, {
+            pane: 'barangayBoundaryPane', interactive: false,
             style: barangayStyle,
             onEachFeature: (feature, layer) => {
                 const label = document.createElement('span');
@@ -765,15 +769,14 @@ document.addEventListener('DOMContentLoaded', async () => {
         function selectMunicipality(code, zoom = true, showDetails = false) {
             municipalitySelect.value = code;
             selection.clearLayers();
-            barangayLayer.clearLayers();
             const record = municipalitiesByCode.get(code);
             const feature = record ? municipalityById.get(record.boundaryId) : null;
             const children = directory.barangays.filter(row => row.municipalityCode === code);
             setOptions(barangaySelect, children, record ? 'All barangays' : 'Select a municipality first');
             barangaySelect.disabled = !record;
-            municipalityLayer.setStyle(candidate => ({
-                ...municipalityStyle,
-                fillOpacity: record && candidate.properties.GID_2 !== record.boundaryId ? .01 : .035
+            barangayLayer.setStyle(candidate => ({
+                ...barangayStyle,
+                opacity: record && candidate.properties.GID_2 !== record.boundaryId ? .24 : .48
             }));
             if (!record) {
                 renderAvailabilityMarkers();
@@ -786,7 +789,6 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
             if (feature) {
                 selection.addData(feature);
-                barangayLayer.addData({ type: 'FeatureCollection', features: barangays.features.filter(candidate => candidate.properties.GID_2 === record.boundaryId) }).bringToFront();
                 renderAvailabilityMarkers();
                 if (zoom) fit(selection);
             } else {

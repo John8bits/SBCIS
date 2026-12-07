@@ -80,6 +80,11 @@ const adminStatus = status => ({status, eligible_count:0,excluded_count:2,exclus
     response(requests.shift(),absent); await tick();
     assert.equal(adminRoot.dataset.state,'no_data');
     assert.ok(admin.element('admin').textContent.includes('2 borehole(s) are outside the province boundary'));
+    admin.show('review_required', {eligible_count:24, consolidated_count:17, conflicting_coordinate_group_count:1,
+        excluded_count:2, exclusion_reasons:{conflicting_coordinates:2}});
+    assert.match(admin.element('counts').textContent, /24 usable points, 17 matching observations consolidated, 1 location needs review/);
+    assert.equal(admin.element('reasons').textContent, 'Observations at conflicting coordinates: 2');
+    admin.show('no_data', adminStatus('no_data'));
     admin.element('regenerate').listeners.click();
     const regeneration = requests.shift();
     assert.equal(regeneration.options.method,'POST');

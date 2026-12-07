@@ -56,7 +56,7 @@ try {
     expect($service->regenerate()['status'] === 'current', 'Retry publishes new version');
     expect($store->read()['published']['interpolation_version'] !== $original['interpolation_version'], 'Publication version changes');
     $latest = $store->read()['published'];
-    foreach (['no_data','insufficient_data','pending_configuration'] as $state) {
+    foreach (['no_data','insufficient_data','pending_configuration','review_required'] as $state) {
         $input['status'] = $state; $input['version'] = $state;
         expect($service->regenerate()['status'] === $state, 'Normal blocked state: ' . $state);
         expect($store->read()['published'] === $latest, 'Blocked state cannot overwrite publication');

@@ -49,6 +49,44 @@ Back up the database, then apply these additive migrations in order before switc
 2. `database/location_integrity_migration.sql`
 3. `database/governance_migration.sql`
 4. `database/password_reset_migration.sql`
+5. `database/compiled_data_import.sql`
+
+### Compiled Data
+
+Run `composer install --no-dev --optimize-autoloader` with the same PHP version
+used to serve SBCIS. Enable PHP ZIP and the XML and mbstring extensions. The
+spreadsheet dependency supports XLSX imports, and CSV remains available if that
+dependency is absent. Set `upload_max_filesize` to at least `5M` and
+`post_max_size` above `5M` to allow the full upload size.
+
+For local development with PHP's built-in server, run this from the project
+root if PHP ZIP is installed but disabled in the command-line configuration.
+
+```powershell
+php -d extension=zip -d upload_max_filesize=5M -d post_max_size=8M -S 127.0.0.1:8000
+```
+
+Run the Compiled Data SQL once against the intended database before serving the
+updated admin page. It preserves existing records and registers the Sheet3 and
+DP1 sheets. On a fresh database it also loads their initial reference rows.
+Rerunning the updated script preserves admin replacements and renamed sheets.
+Use the updated script for future deployments.
+
+Preview data is kept in the signed-in admin session for up to 15 minutes.
+Keep session files outside the web root and use shared session storage or
+sticky sessions for multi-instance deployments. Deny direct web access to
+`vendor/` using the applicable server configuration.
+
+The CSV template is available on the New Sheet and Replace Data forms. Use
+UTF-8 and comma separators. A complete coordinate pair may be reused when both
+coordinates are blank and there is one matching pair for the same municipality,
+barangay, and borehole in the current section. Blank rows separate sections.
+Replace Data removes the active sheet’s previous rows after confirmation, so
+export or retain the source file if you need to restore a prior version.
+
+For integration checks, run `php tools/test-compiled-data.php` with PHP
+ZIP enabled. The test reads the local baseline and creates and drops its own
+temporary MySQL databases. It needs permission to create those test databases.
 
 Configure the server-side email API and public base URL as described in
 [password-reset.md](password-reset.md) before advertising password recovery.

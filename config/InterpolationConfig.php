@@ -8,7 +8,7 @@ use InvalidArgumentException;
 
 final class InterpolationConfig
 {
-    public const PUBLICATION_POLICY_VERSION = 5;
+    public const PUBLICATION_POLICY_VERSION = 6;
     // Non-field records remain detectable so they can never enter a published
     // engineering-reference surface, even if legacy data is imported.
     public const NON_FIELD_CODE_PREFIXES = ['SYNTH-DEMO-'];

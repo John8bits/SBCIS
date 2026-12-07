@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace App\Services;
 
 use PDO;
+use PDOException;
+use DomainException;
+use Throwable;
 
 /** Queries only the standalone imported reference table. */
 final class CompiledDataService
@@ -24,6 +27,96 @@ final class CompiledDataService
 
     public function __construct(private PDO $database) {}
 
+    public function sheets(): array
+    {
+        return $this->database->query(
+            'SELECT s.*, (SELECT COUNT(*) FROM compiled_data_records r WHERE r.sheet_name = s.sheet_key) AS record_count
+             FROM compiled_data_sheets s ORDER BY s.sheet_id'
+        )->fetchAll();
+    }
+
+    public static function sheetLabel(string $label): string
+    {
+        $label = trim($label);
+        if (!preg_match('/^[\p{L}\p{N}][\p{L}\p{N}\p{M} ._&()\x{2019}\x{0027}-]{0,79}$/uD', $label)) {
+            throw new DomainException('Use 1–80 characters for the sheet name. Start with a letter or number.');
+        }
+        return $label;
+    }
+
+    public function assertAvailableLabel(string $label, int $except = 0): void
+    {
+        $query = $this->database->prepare('SELECT 1 FROM compiled_data_sheets WHERE sheet_label = ? AND sheet_id <> ?');
+        $query->execute([$label, $except]);
+        if ($query->fetchColumn()) throw new DomainException('A sheet already uses that name.');
+    }
+
+    public function rename(int $id, string $label): void
+    {
+        $label = self::sheetLabel($label);
+        $this->assertAvailableLabel($label, $id);
+        try {
+            $query = $this->database->prepare(
+                'UPDATE compiled_data_sheets SET sheet_label = ?, revision = revision + 1 WHERE sheet_id = ?'
+            );
+            $query->execute([$label, $id]);
+            if (!$query->rowCount()) throw new DomainException('This sheet no longer exists.');
+        } catch (PDOException $exception) {
+            if (($exception->errorInfo[1] ?? null) === 1062) throw new DomainException('A sheet already uses that name.');
+            throw $exception;
+        }
+    }
+
+    public function import(array $preview, int $adminId): int
+    {
+        if (!$preview['rows']) throw new DomainException('The import must contain at least one valid row.');
+        $this->database->beginTransaction();
+        try {
+            $id = $preview['sheet_id'];
+            if ($id === null) {
+                $key = bin2hex(random_bytes(8));
+                $create = $this->database->prepare('INSERT INTO compiled_data_sheets (sheet_key, sheet_label) VALUES (?, ?)');
+                try {
+                    $create->execute([$key, $preview['label']]);
+                } catch (PDOException $exception) {
+                    if (($exception->errorInfo[1] ?? null) === 1062) throw new DomainException('A sheet already uses that name.');
+                    throw $exception;
+                }
+                $id = (int) $this->database->lastInsertId();
+            } else {
+                $lock = $this->database->prepare('SELECT sheet_key, revision FROM compiled_data_sheets WHERE sheet_id = ? FOR UPDATE');
+                $lock->execute([$id]);
+                $sheet = $lock->fetch();
+                if (!$sheet || (int) $sheet['revision'] !== $preview['revision']) {
+                    throw new DomainException('This sheet changed after preview. Upload the file again to review the latest sheet.');
+                }
+                $key = $sheet['sheet_key'];
+                $delete = $this->database->prepare('DELETE FROM compiled_data_records WHERE sheet_name = ?');
+                $delete->execute([$key]);
+            }
+
+            $columns = implode(', ', array_keys(CompiledDataImport::COLUMNS));
+            $insert = $this->database->prepare(
+                "INSERT INTO compiled_data_records (sheet_name, source_row, $columns, record_hash)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, UNHEX(?))"
+            );
+            foreach ($preview['rows'] as $row) {
+                $insert->execute([$key, $row['number'], ...$row['values'], $row['hash']]);
+            }
+            $update = $this->database->prepare(
+                'UPDATE compiled_data_sheets
+                 SET revision = revision + 1, imported_at = UTC_TIMESTAMP(), imported_by = ?, source_file = ?, source_worksheet = ?
+                 WHERE sheet_id = ?'
+            );
+            $update->execute([$adminId, $preview['filename'], $preview['worksheet'], $id]);
+            $this->database->commit();
+            return $id;
+        } catch (Throwable $exception) {
+            if ($this->database->inTransaction()) $this->database->rollBack();
+            throw $exception;
+        }
+    }
+
     public function municipalities(string $sheet): array
     {
         $query = $this->database->prepare('SELECT DISTINCT municipality FROM compiled_data_records WHERE sheet_name = :sheet ORDER BY municipality');
@@ -40,12 +133,12 @@ final class CompiledDataService
         return $query->fetch(PDO::FETCH_ASSOC) ?: null;
     }
 
-    public function page(array $input): array
+    public function page(array $input, ?string $sheetKey = null): array
     {
         $option = static fn(string $key, string $default = ''): string => is_scalar($input[$key] ?? null) ? (string) $input[$key] : $default;
-        $sheet = $option('sheet') === 'dp 1' ? 'dp 1' : 'Sheet3';
-        $search = substr(trim($option('search')), 0, 100);
-        $municipality = substr(trim($option('municipality')), 0, 120);
+        $sheet = $sheetKey ?? ($option('sheet') === 'dp 1' ? 'dp 1' : 'Sheet3');
+        $search = mb_substr(trim($option('search')), 0, 100);
+        $municipality = mb_substr(trim($option('municipality')), 0, 120);
         $requestedSort = $option('sort');
         $sort = array_key_exists($requestedSort, self::SORTS) ? $requestedSort : 'municipality';
         $direction = strtoupper($option('dir', 'ASC')) === 'DESC' ? 'DESC' : 'ASC';
