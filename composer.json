@@ -1,0 +1,9 @@
+{
+    "name": "sbcis/sbcis",
+    "description": "Southern Leyte Soil Bearing Capacity Information System",
+    "require": {
+        "php": "^8.2",
+        "ext-mbstring": "*",
+        "openspout/openspout": "^4.28"
+    }
+}

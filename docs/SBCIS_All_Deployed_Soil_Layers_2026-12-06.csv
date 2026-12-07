@@ -1,0 +1,331 @@
+﻿SBCIS Borehole Code,Municipality,Barangay,Sheet Name or Workbook Reference,Sheet Verification,Record History,Layer Number,Depth From (m),Depth To (m),Soil Type,Soil Classification,SPT N-Value,Allowable SBC (kPa),Soil Description or Foundation Note
+ANAHAWAN-CAPACUHAN-BH-1,Anahawan,Capacuhan,DATA CONSOLIDATION; Sheet3,Multiple worksheet matches; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,Silty Sand,Silty Sand,18,75.00,
+ANAHAWAN-CAPACUHAN-BH-1,Anahawan,Capacuhan,DATA CONSOLIDATION; Sheet3,Multiple worksheet matches; original import sheet unconfirmed,Present in 2026-12-05 system export,2,1.50,2.00,Silty Sand,Silty Sand,40,100.00,
+ANAHAWAN-CAPACUHAN-BH-1,Anahawan,Capacuhan,DATA CONSOLIDATION; Sheet3,Multiple worksheet matches; original import sheet unconfirmed,Present in 2026-12-05 system export,3,2.00,3.00,Silty Sand,Silty Sand,58,175.00,
+ANAHAWAN-CAPACUHAN-BH-2,Anahawan,Capacuhan,DATA CONSOLIDATION; Sheet3,Multiple worksheet matches; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,Silty Sand,Silty Sand,18,75.00,Foundation condition / type: Recommended
+ANAHAWAN-CAPACUHAN-BH-2,Anahawan,Capacuhan,DATA CONSOLIDATION; Sheet3,Multiple worksheet matches; original import sheet unconfirmed,Present in 2026-12-05 system export,2,1.50,2.00,Silty Sand,Silty Sand,42,100.00,Foundation condition / type: footing width should not more than 2.5 meters
+ANAHAWAN-CAPACUHAN-BH-2,Anahawan,Capacuhan,DATA CONSOLIDATION; Sheet3,Multiple worksheet matches; original import sheet unconfirmed,Present in 2026-12-05 system export,3,2.00,3.00,Silty Sand,Silty Sand,58,175.00,
+ANAHAWAN-CAPACUHAN-BH-3,Anahawan,Capacuhan,DATA CONSOLIDATION; Sheet3,Multiple worksheet matches; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,Silty Sand,Silty Sand,19,75.00,
+ANAHAWAN-CAPACUHAN-BH-3,Anahawan,Capacuhan,DATA CONSOLIDATION; Sheet3,Multiple worksheet matches; original import sheet unconfirmed,Present in 2026-12-05 system export,2,1.50,2.00,Silty Sand,Silty Sand,42,100.00,
+ANAHAWAN-CAPACUHAN-BH-3,Anahawan,Capacuhan,DATA CONSOLIDATION; Sheet3,Multiple worksheet matches; original import sheet unconfirmed,Present in 2026-12-05 system export,3,2.00,3.00,Silty Sand,Silty Sand,59,175.00,
+BONTOC-BAUGO-BH-1,Bontoc,Baugo,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Sandy Silt,Sandy Silt,32,90.00,Recommended footing width should not more than 2.5 meters
+BONTOC-BAUGO-BH-1,Bontoc,Baugo,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,2.00,Sandy Silt,Sandy Silt,32,110.00,
+BONTOC-BAUGO-BH-1,Bontoc,Baugo,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,2.00,3.00,Sandy Silt,Sandy Silt,51,160.00,
+BONTOC-BAUGO-BH-2,Bontoc,Baugo,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Sandy Silt,Sandy Silt,33,90.00,
+BONTOC-BAUGO-BH-2,Bontoc,Baugo,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,2.00,Sandy Silt,Sandy Silt,33,110.00,
+BONTOC-BAUGO-BH-2,Bontoc,Baugo,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,2.00,3.00,Sandy Silt,Sandy Silt,51,190.00,
+BONTOC-BAUGO-BH-3,Bontoc,Baugo,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Sandy Silt,Sandy Silt,35,90.00,
+BONTOC-BAUGO-BH-3,Bontoc,Baugo,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,2.00,Sandy Silt,Sandy Silt,35,110.00,
+BONTOC-BAUGO-BH-3,Bontoc,Baugo,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,2.00,3.00,Sandy Silt,Sandy Silt,52,160.00,
+BONTOC-BENITON-BH-1,Bontoc,Beniton,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Sandy SILT,Sandy SILT,24,75.00,Recommended footing width should not more than 2.5 meters
+BONTOC-BENITON-BH-1,Bontoc,Beniton,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,2.00,Sandy SILT,Sandy SILT,22,95.00,
+BONTOC-BENITON-BH-1,Bontoc,Beniton,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,2.00,3.00,Sandy SILT,Sandy SILT,22,130.00,
+BONTOC-BENITON-BH-2,Bontoc,Beniton,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Sandy SILT,Sandy SILT,26,75.00,
+BONTOC-BENITON-BH-2,Bontoc,Beniton,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,2.00,Sandy SILT,Sandy SILT,26,95.00,
+BONTOC-BENITON-BH-2,Bontoc,Beniton,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,2.00,3.00,Sandy SILT,Sandy SILT,33,130.00,
+BONTOC-BENITON-BH-3,Bontoc,Beniton,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Sandy SILT,Sandy SILT,25,75.00,
+BONTOC-BENITON-BH-3,Bontoc,Beniton,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,2.00,Sandy SILT,Sandy SILT,21,95.00,
+BONTOC-BENITON-BH-3,Bontoc,Beniton,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,2.00,3.00,Sandy SILT,Sandy SILT,21,130.00,
+BONTOC-DIVISORIA-BH-1,Bontoc,Divisoria,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,Sandy Silt,Sandy Silt,11,70.00,
+BONTOC-DIVISORIA-BH-1,Bontoc,Divisoria,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,2,1.50,2.00,Sandy Silt,Sandy Silt,11,90.00,
+BONTOC-DIVISORIA-BH-1,Bontoc,Divisoria,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,3,2.00,3.00,Sandy Silt,Sandy Silt,11,100.00,
+BONTOC-DIVISORIA-BH-2,Bontoc,Divisoria,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,Sandy Silt,Sandy Silt,11,70.00,Foundation condition / type: Recommended
+BONTOC-DIVISORIA-BH-2,Bontoc,Divisoria,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,2,1.50,2.00,Sandy Silt,Sandy Silt,11,90.00,Foundation condition / type: footing width should not more than 2.5 meters
+BONTOC-DIVISORIA-BH-2,Bontoc,Divisoria,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,3,2.00,3.00,Sandy Silt,Sandy Silt,12,100.00,
+BONTOC-DIVISORIA-BH-3,Bontoc,Divisoria,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,Sandy Silt,Sandy Silt,12,70.00,
+BONTOC-DIVISORIA-BH-3,Bontoc,Divisoria,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,2,1.50,2.00,Sandy Silt,Sandy Silt,12,90.00,
+BONTOC-DIVISORIA-BH-3,Bontoc,Divisoria,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,3,2.00,3.00,Sandy Silt,Sandy Silt,12,100.00,
+BONTOC-ESPERANZA-BH-1,Bontoc,Esperanza,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,Sandy Silt,Sandy Silt,12,70.00,
+BONTOC-ESPERANZA-BH-1,Bontoc,Esperanza,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,2,1.50,2.00,Sandy Silt,Sandy Silt,12,90.00,
+BONTOC-ESPERANZA-BH-1,Bontoc,Esperanza,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,3,2.00,3.00,Sandy Silt,Sandy Silt,19,130.00,
+BONTOC-ESPERANZA-BH-2,Bontoc,Esperanza,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,Sandy Silt,Sandy Silt,12,70.00,Foundation condition / type: Recommended
+BONTOC-ESPERANZA-BH-2,Bontoc,Esperanza,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,2,1.50,2.00,Sandy Silt,Sandy Silt,12,90.00,Foundation condition / type: footing width should not more than 2.5 meters
+BONTOC-ESPERANZA-BH-2,Bontoc,Esperanza,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,3,2.00,3.00,Sandy Silt,Sandy Silt,19,130.00,
+BONTOC-ESPERANZA-BH-3,Bontoc,Esperanza,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,Sandy Silt,Sandy Silt,13,70.00,
+BONTOC-ESPERANZA-BH-3,Bontoc,Esperanza,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,2,1.50,2.00,Sandy Silt,Sandy Silt,13,90.00,
+BONTOC-ESPERANZA-BH-3,Bontoc,Esperanza,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,3,2.00,3.00,Sandy Silt,Sandy Silt,19,130.00,
+BONTOC-HITAWOS-BH-1,Bontoc,Hitawos,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Sandy SILT,Sandy SILT,38,90.00,Recommended for footing width of not more than 2.5
+BONTOC-HITAWOS-BH-1,Bontoc,Hitawos,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,2.00,Sandy SILT,Sandy SILT,38,110.00,
+BONTOC-HITAWOS-BH-1,Bontoc,Hitawos,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,2.00,3.00,Sandy SILT,Sandy SILT,44,160.00,
+BONTOC-HITAWOS-BH-2,Bontoc,Hitawos,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Sandy SILT,Sandy SILT,39,90.00,
+BONTOC-HITAWOS-BH-2,Bontoc,Hitawos,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,2.00,Sandy SILT,Sandy SILT,39,110.00,
+BONTOC-HITAWOS-BH-2,Bontoc,Hitawos,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,2.00,3.00,Sandy SILT,Sandy SILT,46,160.00,
+BONTOC-HITAWOS-BH-3,Bontoc,Hitawos,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Sandy SILT,Sandy SILT,41,90.00,
+BONTOC-HITAWOS-BH-3,Bontoc,Hitawos,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,2.00,Sandy SILT,Sandy SILT,41,110.00,
+BONTOC-HITAWOS-BH-3,Bontoc,Hitawos,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,2.00,3.00,Sandy SILT,Sandy SILT,48,160.00,
+BONTOC-MAHAYAHAY-BH-1,Bontoc,Mahayahay,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Elastic Silt,Elastic Silt,12,128.46,"1.5 m footing, 0.8 m embedment"
+BONTOC-MAHAYAHAY-BH-1,Bontoc,Mahayahay,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,3.00,Sandy Fat Clay with Gravel,Sandy Fat Clay with Gravel,43,128.46,
+BONTOC-MAHAYAHAY-BH-1,Bontoc,Mahayahay,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,3.00,4.50,Sandy Fat Clay,Sandy Fat Clay,21,128.46,
+BONTOC-MAHAYAHAY-BH-1,Bontoc,Mahayahay,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,4,4.50,6.00,Silty Sand with Gravel,Silty Sand with Gravel,32,128.46,
+BONTOC-MAHAYAHAY-BH-1,Bontoc,Mahayahay,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,5,6.00,7.50,Fat Clay with Sand,Fat Clay with Sand,20,128.46,
+BONTOC-MAHAYAHAY-BH-1,Bontoc,Mahayahay,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,6,7.50,9.00,Fat Clay,Fat Clay,20,128.46,
+BONTOC-MAHAYAHAY-BH-1,Bontoc,Mahayahay,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,7,9.00,10.00,Elastic Silt,Elastic Silt,19,128.46,
+BONTOC-MAHAYAHAY-BH-2,Bontoc,Mahayahay,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Elastic Silt,Elastic Silt,13,128.46,
+BONTOC-MAHAYAHAY-BH-2,Bontoc,Mahayahay,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,3.00,Fat Clay with Gravel,Fat Clay with Gravel,46,128.46,
+BONTOC-MAHAYAHAY-BH-2,Bontoc,Mahayahay,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,3.00,4.50,Fat Clay with Sand,Fat Clay with Sand,23,128.46,
+BONTOC-MAHAYAHAY-BH-2,Bontoc,Mahayahay,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,4,4.50,6.00,Silty Sand with Gravel,Silty Sand with Gravel,34,128.46,
+BONTOC-MAHAYAHAY-BH-2,Bontoc,Mahayahay,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,5,6.00,7.50,Sandy Fat Clay with Gravel,Sandy Fat Clay with Gravel,23,128.46,
+BONTOC-MAHAYAHAY-BH-2,Bontoc,Mahayahay,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,6,7.50,9.00,Fat Clay,Fat Clay,24,128.46,
+BONTOC-MAHAYAHAY-BH-2,Bontoc,Mahayahay,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,7,9.00,10.00,Elastic Silt,Elastic Silt,21,128.46,
+BONTOC-PAKU-BH-1,Bontoc,Paku,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Fat Clay,Fat Clay,22,53.00,"1.5 m footing, 0.8 m embedment"
+BONTOC-PAKU-BH-1,Bontoc,Paku,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,3.00,Fat Clay,Fat Clay,11,53.00,
+BONTOC-PAKU-BH-1,Bontoc,Paku,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,3.00,4.50,Fat Clay,Fat Clay,7,53.00,
+BONTOC-PAKU-BH-1,Bontoc,Paku,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,4,4.50,6.00,Fat Clay,Fat Clay,30,53.00,
+BONTOC-PAKU-BH-1,Bontoc,Paku,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,5,6.00,7.50,Sandy Fat Clay,Sandy Fat Clay,30,53.00,
+BONTOC-PAKU-BH-1,Bontoc,Paku,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,6,7.50,9.00,Fat Clay,Fat Clay,33,53.00,
+BONTOC-PAKU-BH-1,Bontoc,Paku,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,7,9.00,10.00,Fat Clay,Fat Clay,44,53.00,
+BONTOC-PAKU-BH-2,Bontoc,Paku,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Fat Clay,Fat Clay,22,53.00,
+BONTOC-PAKU-BH-2,Bontoc,Paku,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,3.00,Fat Clay,Fat Clay,13,53.00,
+BONTOC-PAKU-BH-2,Bontoc,Paku,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,3.00,4.50,Lean Clay,Lean Clay,6,53.00,
+BONTOC-PAKU-BH-2,Bontoc,Paku,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,4,4.50,6.00,Fat Clay with Sand,Fat Clay with Sand,39,53.00,
+BONTOC-PAKU-BH-2,Bontoc,Paku,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,5,6.00,7.50,Lean Clay with Sand,Lean Clay with Sand,17,53.00,
+BONTOC-PAKU-BH-2,Bontoc,Paku,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,6,7.50,9.00,Fat Clay,Fat Clay,56,53.00,
+BONTOC-PAKU-BH-2,Bontoc,Paku,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,7,9.00,10.00,Fat Clay,Fat Clay,51,53.00,
+BONTOC-PANGI-BH-1,Bontoc,Pangi,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,Sandy Silt,Sandy Silt,18,75.00,
+BONTOC-PANGI-BH-1,Bontoc,Pangi,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,2,1.50,2.00,Sandy Silt,Sandy Silt,18,100.00,
+BONTOC-PANGI-BH-1,Bontoc,Pangi,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,3,2.00,3.00,Sandy Silt,Sandy Silt,36,160.00,
+BONTOC-PANGI-BH-2,Bontoc,Pangi,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,Sandy Silt,Sandy Silt,19,75.00,Foundation condition / type: Recommended
+BONTOC-PANGI-BH-2,Bontoc,Pangi,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,2,1.50,2.00,Sandy Silt,Sandy Silt,19,100.00,Foundation condition / type: footing width should not more than 2.5 meters
+BONTOC-PANGI-BH-2,Bontoc,Pangi,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,3,2.00,3.00,Sandy Silt,Sandy Silt,35,160.00,
+BONTOC-PANGI-BH-3,Bontoc,Pangi,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,Sandy Silt,Sandy Silt,21,75.00,
+BONTOC-PANGI-BH-3,Bontoc,Pangi,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,2,1.50,2.00,Sandy Silt,Sandy Silt,35,100.00,
+BONTOC-PANGI-BH-3,Bontoc,Pangi,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,3,2.00,3.00,Sandy Silt,Sandy Silt,35,160.00,
+BONTOC-SANTA-CRUZ-BH-1,Bontoc,Santa Cruz,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Silty SAND,Silty SAND,45,80.00,Recommended for footing width of not more than 2.5
+BONTOC-SANTA-CRUZ-BH-1,Bontoc,Santa Cruz,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,2.00,Silty SAND,Silty SAND,45,110.00,
+BONTOC-SANTA-CRUZ-BH-1,Bontoc,Santa Cruz,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,2.00,3.00,Silty SAND,Silty SAND,56,175.00,
+BONTOC-SANTA-CRUZ-BH-2,Bontoc,Santa Cruz,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Silty SAND,Silty SAND,38,80.00,
+BONTOC-SANTA-CRUZ-BH-2,Bontoc,Santa Cruz,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,2.00,Silty SAND,Silty SAND,38,110.00,
+BONTOC-SANTA-CRUZ-BH-2,Bontoc,Santa Cruz,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,2.00,3.00,Silty SAND,Silty SAND,60,175.00,
+BONTOC-SANTA-CRUZ-BH-3,Bontoc,Santa Cruz,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Silty SAND,Silty SAND,36,80.00,
+BONTOC-SANTA-CRUZ-BH-3,Bontoc,Santa Cruz,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,2.00,Silty SAND,Silty SAND,36,110.00,
+BONTOC-SANTA-CRUZ-BH-3,Bontoc,Santa Cruz,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,2.00,3.00,Silty SAND,Silty SAND,58,175.00,
+HINUNANGAN-CANIPAAN-BH-3,Hinunangan,Canipaan,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Sandy SILT,Sandy SILT,14,70.00,
+HINUNANGAN-CANIPAAN-BH-3,Hinunangan,Canipaan,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,2.00,Silty SAND,Silty SAND,14,95.00,
+HINUNANGAN-CANIPAAN-BH-3,Hinunangan,Canipaan,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,2.00,3.00,Silty SAND,Silty SAND,26,130.00,
+HINUNANGAN-NAVA-BH-1,Hinunangan,Nava,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,Sandy Silt,Sandy Silt,10,130.00,Foundation condition / type: Applicable only to a width of 3.0m equal or less
+HINUNANGAN-NAVA-BH-2,Hinunangan,Nava,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,Sandy Silt,Sandy Silt,11,130.00,Foundation condition / type: ISOLATED
+HINUNANGAN-NAVA-BH-3,Hinunangan,Nava,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,Sandy Silt,Sandy Silt,12,130.00,
+HINUNANGAN-NUEVA-ESPERANZA-BH-1,Hinunangan,Nueva Esperanza,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Fat Clay,Fat Clay,6,53.20,"1.5m footing, 0.8m embedment"
+HINUNANGAN-NUEVA-ESPERANZA-BH-1,Hinunangan,Nueva Esperanza,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,3.00,Lean Clay,Lean Clay,9,53.20,
+HINUNANGAN-NUEVA-ESPERANZA-BH-1,Hinunangan,Nueva Esperanza,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,3.00,4.50,Lean Clay,Lean Clay,16,53.20,
+HINUNANGAN-NUEVA-ESPERANZA-BH-1,Hinunangan,Nueva Esperanza,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,4,4.50,6.00,Lean Clay,Lean Clay,15,53.20,
+HINUNANGAN-NUEVA-ESPERANZA-BH-1,Hinunangan,Nueva Esperanza,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,5,6.00,7.50,Lean Clay,Lean Clay,14,53.20,
+HINUNANGAN-NUEVA-ESPERANZA-BH-1,Hinunangan,Nueva Esperanza,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,6,7.50,9.00,Silty Sand,Silty Sand,59,53.20,
+HINUNANGAN-NUEVA-ESPERANZA-BH-2,Hinunangan,Nueva Esperanza,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Fat Clay,Fat Clay,9,53.20,
+HINUNANGAN-NUEVA-ESPERANZA-BH-2,Hinunangan,Nueva Esperanza,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,3.00,Lean Clay,Lean Clay,13,53.20,
+HINUNANGAN-NUEVA-ESPERANZA-BH-2,Hinunangan,Nueva Esperanza,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,3.00,4.50,Lean Clay,Lean Clay,12,53.20,
+HINUNANGAN-NUEVA-ESPERANZA-BH-2,Hinunangan,Nueva Esperanza,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,4,4.50,6.00,Lean Clay,Lean Clay,19,53.20,
+HINUNANGAN-NUEVA-ESPERANZA-BH-2,Hinunangan,Nueva Esperanza,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,5,6.00,7.50,Lean Clay,Lean Clay,17,53.20,
+HINUNANGAN-NUEVA-ESPERANZA-BH-2,Hinunangan,Nueva Esperanza,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,6,7.50,9.00,Silty Sand,Silty Sand,55,53.20,
+HINUNANGAN-SAN-PEDRO-ISLAND-BH-1,Hinunangan,San Pedro Island,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Silty Sand,Silty Sand,21,169.07,1.5m footing- 0.8m embedment
+HINUNANGAN-SAN-PEDRO-ISLAND-BH-1,Hinunangan,San Pedro Island,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,3.00,Silty Sand,Silty Sand,51,169.07,
+HINUNANGAN-SAN-PEDRO-ISLAND-BH-1,Hinunangan,San Pedro Island,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,3.00,4.50,Silty Sand,Silty Sand,58,169.07,
+HINUNANGAN-SAN-PEDRO-ISLAND-BH-1,Hinunangan,San Pedro Island,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,4,4.50,6.00,Silty Sand,Silty Sand,58,169.07,
+HINUNANGAN-SAN-PEDRO-ISLAND-BH-2,Hinunangan,San Pedro Island,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Silty Sand,Silty Sand,22,169.07,
+HINUNANGAN-SAN-PEDRO-ISLAND-BH-2,Hinunangan,San Pedro Island,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,3.00,Silty Sand,Silty Sand,45,169.07,
+HINUNANGAN-SAN-PEDRO-ISLAND-BH-2,Hinunangan,San Pedro Island,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,3.00,4.50,Silty Sand,Silty Sand,57,169.07,
+HINUNANGAN-SAN-PEDRO-ISLAND-BH-2,Hinunangan,San Pedro Island,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,4,4.50,6.00,Silty Sand,Silty Sand,59,169.07,
+HINUNANGAN-SANTO-NINO-II-BH-1,Hinunangan,Santo Niño II,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Clayey SILT,Clayey SILT,23,75.00,"2.5m footing, 1.5m embedment"
+HINUNANGAN-SANTO-NINO-II-BH-1,Hinunangan,Santo Niño II,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,2.00,Clayey SILT,Clayey SILT,23,95.00,
+HINUNANGAN-SANTO-NINO-II-BH-1,Hinunangan,Santo Niño II,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,2.00,3.00,Clayey SILT,Clayey SILT,32,150.00,
+HINUNANGAN-SANTO-NINO-II-BH-2,Hinunangan,Santo Niño II,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Clayey SILT,Clayey SILT,25,75.00,
+HINUNANGAN-SANTO-NINO-II-BH-2,Hinunangan,Santo Niño II,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,2.00,Clayey SILT,Clayey SILT,25,95.00,
+HINUNANGAN-SANTO-NINO-II-BH-2,Hinunangan,Santo Niño II,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,2.00,3.00,Clayey SILT,Clayey SILT,34,150.00,
+HINUNANGAN-SANTO-NINO-II-BH-3,Hinunangan,Santo Niño II,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Clayey SILT,Clayey SILT,27,75.00,
+HINUNANGAN-SANTO-NINO-II-BH-3,Hinunangan,Santo Niño II,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,2.00,Clayey SILT,Clayey SILT,27,95.00,
+HINUNANGAN-SANTO-NINO-II-BH-3,Hinunangan,Santo Niño II,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,2.00,3.00,Clayey SILT,Clayey SILT,37,150.00,
+HINUNDAYAN-AMAGA-BH-1,Hinundayan,Amaga,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Fat Clay,Fat Clay,9,38.15,"1.5m footing, 0.8 embedment"
+HINUNDAYAN-AMAGA-BH-1,Hinundayan,Amaga,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,3.00,Fat Clay,Fat Clay,14,38.15,
+HINUNDAYAN-AMAGA-BH-1,Hinundayan,Amaga,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,3.00,4.50,Fat Clay,Fat Clay,8,38.15,
+HINUNDAYAN-AMAGA-BH-1,Hinundayan,Amaga,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,4,4.50,6.00,Lean Clay,Lean Clay,6,38.15,
+HINUNDAYAN-AMAGA-BH-1,Hinundayan,Amaga,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,5,6.00,7.50,Lean Clay,Lean Clay,8,38.15,
+HINUNDAYAN-AMAGA-BH-1,Hinundayan,Amaga,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,6,7.50,9.00,Lean Clay,Lean Clay,16,38.15,
+HINUNDAYAN-AMAGA-BH-1,Hinundayan,Amaga,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,7,9.00,10.50,Lean Clay,Lean Clay,25,38.15,
+HINUNDAYAN-AMAGA-BH-2,Hinundayan,Amaga,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Lean Clay,Lean Clay,7,38.15,
+HINUNDAYAN-AMAGA-BH-2,Hinundayan,Amaga,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,3.00,Lean Clay,Lean Clay,13,38.15,
+HINUNDAYAN-AMAGA-BH-2,Hinundayan,Amaga,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,3.00,4.50,Lean Clay,Lean Clay,8,38.15,
+HINUNDAYAN-AMAGA-BH-2,Hinundayan,Amaga,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,4,4.50,6.00,Silty Sand,Silty Sand,7,38.15,
+HINUNDAYAN-AMAGA-BH-2,Hinundayan,Amaga,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,5,6.00,7.50,Silty Sand,Silty Sand,4,38.15,
+HINUNDAYAN-AMAGA-BH-2,Hinundayan,Amaga,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,6,7.50,9.00,Silty Sand,Silty Sand,20,38.15,
+HINUNDAYAN-AMAGA-BH-2,Hinundayan,Amaga,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,7,9.00,10.50,Silty Sand,Silty Sand,23,38.15,
+HINUNDAYAN-AN-AN-BH-1,Hinundayan,An-an,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Sandy SILT,Sandy SILT,19,75.00,"2.5m footing, 1.5m embedment"
+HINUNDAYAN-AN-AN-BH-1,Hinundayan,An-an,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,2.00,Sandy SILT,Sandy SILT,19,110.00,
+HINUNDAYAN-AN-AN-BH-1,Hinundayan,An-an,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,2.00,3.00,Sandy SILT,Sandy SILT,55,160.00,
+HINUNDAYAN-AN-AN-BH-2,Hinundayan,An-an,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Sandy SILT,Sandy SILT,19,75.00,
+HINUNDAYAN-AN-AN-BH-2,Hinundayan,An-an,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,2.00,Sandy SILT,Sandy SILT,19,110.00,
+HINUNDAYAN-AN-AN-BH-2,Hinundayan,An-an,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,2.00,3.00,Sandy SILT,Sandy SILT,56,165.00,
+HINUNDAYAN-AN-AN-BH-3,Hinundayan,An-an,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Sandy SILT,Sandy SILT,20,75.00,
+HINUNDAYAN-AN-AN-BH-3,Hinundayan,An-an,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,2.00,Sandy SILT,Sandy SILT,20,110.00,
+HINUNDAYAN-AN-AN-BH-3,Hinundayan,An-an,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,2.00,3.00,Sandy SILT,Sandy SILT,55,165.00,
+HINUNDAYAN-SAGBOK-BH-1,Hinundayan,Sagbok,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Sandy SILT,Sandy SILT,42,90.00,"2.5m footing, 1.5 embedment"
+HINUNDAYAN-SAGBOK-BH-1,Hinundayan,Sagbok,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,2.00,Sandy SILT,Sandy SILT,42,110.00,
+HINUNDAYAN-SAGBOK-BH-1,Hinundayan,Sagbok,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,2.00,3.00,Sandy SILT,Sandy SILT,44,160.00,
+HINUNDAYAN-SAGBOK-BH-2,Hinundayan,Sagbok,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Sandy SILT,Sandy SILT,44,90.00,
+HINUNDAYAN-SAGBOK-BH-2,Hinundayan,Sagbok,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,2.00,Sandy SILT,Sandy SILT,44,110.00,
+HINUNDAYAN-SAGBOK-BH-2,Hinundayan,Sagbok,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,2.00,3.00,Sandy SILT,Sandy SILT,46,160.00,
+HINUNDAYAN-SAGBOK-BH-3,Hinundayan,Sagbok,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Sandy SILT,Sandy SILT,46,90.00,
+HINUNDAYAN-SAGBOK-BH-3,Hinundayan,Sagbok,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,2.00,Sandy SILT,Sandy SILT,46,110.00,
+HINUNDAYAN-SAGBOK-BH-3,Hinundayan,Sagbok,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,2.00,3.00,Sandy SILT,Sandy SILT,48,160.00,
+LIBAGON-MAGKASAG-BH-3,Libagon,Magkasag,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Silty SAND,Silty SAND,44,80.00,
+LIBAGON-MAGKASAG-BH-3,Libagon,Magkasag,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,2.00,Silty SAND,Silty SAND,44,110.00,
+LIBAGON-MAGKASAG-BH-3,Libagon,Magkasag,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,2.00,3.00,Silty SAND,Silty SAND,49,175.00,
+LIBAGON-NAHAONG-BH-1,Libagon,Nahaong,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Lean Clay,Lean Clay,17,64.13,"1.5m footing, 0.8m embedment"
+LIBAGON-NAHAONG-BH-1,Libagon,Nahaong,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,3.00,Silty Sand,Silty Sand,14,64.13,
+LIBAGON-NAHAONG-BH-1,Libagon,Nahaong,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,3.00,4.50,Silty Sand,Silty Sand,27,64.13,
+LIBAGON-NAHAONG-BH-1,Libagon,Nahaong,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,4,4.50,6.00,Silty Sand,Silty Sand,27,64.13,
+LIBAGON-NAHAONG-BH-1,Libagon,Nahaong,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,5,6.00,7.50,Silty Sand,Silty Sand,30,64.13,
+LIBAGON-NAHAONG-BH-1,Libagon,Nahaong,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,6,7.50,9.00,Silty Sand,Silty Sand,30,64.13,
+LIBAGON-NAHAONG-BH-1,Libagon,Nahaong,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,7,9.00,10.50,Silty Sand,Silty Sand,43,64.13,
+LIBAGON-NAHAONG-BH-2,Libagon,Nahaong,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Lean Clay,Lean Clay,12,64.13,
+LIBAGON-NAHAONG-BH-2,Libagon,Nahaong,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,3.00,Silty Sand,Silty Sand,21,64.13,
+LIBAGON-NAHAONG-BH-2,Libagon,Nahaong,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,3.00,4.50,Silty Sand,Silty Sand,24,64.13,
+LIBAGON-NAHAONG-BH-2,Libagon,Nahaong,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,4,4.50,6.00,Silty Sand,Silty Sand,15,64.13,
+LIBAGON-NAHAONG-BH-2,Libagon,Nahaong,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,5,6.00,7.50,Silty Sand,Silty Sand,24,64.13,
+LIBAGON-NAHAONG-BH-2,Libagon,Nahaong,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,6,7.50,9.00,Silty Sand,Silty Sand,36,64.13,
+LIBAGON-NAHAONG-BH-2,Libagon,Nahaong,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,7,9.00,10.50,Silty Sand,Silty Sand,40,64.13,
+LILOAN-ANILAO-BH-1,Liloan,Anilao,DATA CONSOLIDATION; Sheet3,Multiple worksheet matches; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,Sandy Silt,Sandy Silt,28,75.00,
+LILOAN-ANILAO-BH-1,Liloan,Anilao,DATA CONSOLIDATION; Sheet3,Multiple worksheet matches; original import sheet unconfirmed,Present in 2026-12-05 system export,2,1.50,2.00,Sandy Silt,Sandy Silt,28,100.00,
+LILOAN-ANILAO-BH-1,Liloan,Anilao,DATA CONSOLIDATION; Sheet3,Multiple worksheet matches; original import sheet unconfirmed,Present in 2026-12-05 system export,3,2.00,3.00,Sandy Silt,Sandy Silt,41,150.00,
+LILOAN-ANILAO-BH-2,Liloan,Anilao,DATA CONSOLIDATION; Sheet3,Multiple worksheet matches; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,Sandy Silt,Sandy Silt,28,75.00,Foundation condition / type: Recommended
+LILOAN-ANILAO-BH-2,Liloan,Anilao,DATA CONSOLIDATION; Sheet3,Multiple worksheet matches; original import sheet unconfirmed,Present in 2026-12-05 system export,2,1.50,2.00,Sandy Silt,Sandy Silt,28,100.00,Foundation condition / type: footing width should not more than 2.5 meters
+LILOAN-ANILAO-BH-2,Liloan,Anilao,DATA CONSOLIDATION; Sheet3,Multiple worksheet matches; original import sheet unconfirmed,Present in 2026-12-05 system export,3,2.00,3.00,Sandy Silt,Sandy Silt,42,150.00,
+LILOAN-ANILAO-BH-3,Liloan,Anilao,DATA CONSOLIDATION; Sheet3,Multiple worksheet matches; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,Sandy Silt,Sandy Silt,29,75.00,
+LILOAN-ANILAO-BH-3,Liloan,Anilao,DATA CONSOLIDATION; Sheet3,Multiple worksheet matches; original import sheet unconfirmed,Present in 2026-12-05 system export,2,1.50,2.00,Sandy Silt,Sandy Silt,29,100.00,
+LILOAN-ANILAO-BH-3,Liloan,Anilao,DATA CONSOLIDATION; Sheet3,Multiple worksheet matches; original import sheet unconfirmed,Present in 2026-12-05 system export,3,2.00,3.00,Sandy Silt,Sandy Silt,42,150.00,
+LILOAN-CALIGANGAN-BH-1,Liloan,Caligangan,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Fat Clay with Sand,Fat Clay with Sand,16,145.59,"1.5m footing, 0.8m embedment"
+LILOAN-CALIGANGAN-BH-1,Liloan,Caligangan,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,3.00,NO RECOVERY,NO RECOVERY,69,145.59,
+LILOAN-CALIGANGAN-BH-2,Liloan,Caligangan,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Sandy Fat Clay,Sandy Fat Clay,14,145.59,
+LILOAN-CALIGANGAN-BH-2,Liloan,Caligangan,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,3.00,Sandy Fat Clay,Sandy Fat Clay,21,145.59,
+LILOAN-CALIGANGAN-BH-2,Liloan,Caligangan,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,3.00,4.50,NO RECOVERY,NO RECOVERY,64,145.59,
+LILOAN-GUINTOYLAN-BH-1,Liloan,Guintoylan,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Sandy Silt,Sandy Silt,11,70.00,"not more than 2.5m footing, 1.5 embedment"
+LILOAN-GUINTOYLAN-BH-1,Liloan,Guintoylan,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,2.00,Sandy Silt,Sandy Silt,11,90.00,
+LILOAN-GUINTOYLAN-BH-1,Liloan,Guintoylan,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,2.00,3.00,Sandy Silt,Sandy Silt,22,135.00,
+LILOAN-GUINTOYLAN-BH-2,Liloan,Guintoylan,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Sandy Silt,Sandy Silt,11,70.00,
+LILOAN-GUINTOYLAN-BH-2,Liloan,Guintoylan,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,2.00,Sandy Silt,Sandy Silt,11,90.00,
+LILOAN-GUINTOYLAN-BH-2,Liloan,Guintoylan,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,2.00,3.00,Sandy Silt,Sandy Silt,23,135.00,
+LILOAN-GUINTOYLAN-BH-3,Liloan,Guintoylan,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Sandy Silt,Sandy Silt,12,70.00,
+LILOAN-GUINTOYLAN-BH-3,Liloan,Guintoylan,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,2.00,Sandy Silt,Sandy Silt,12,90.00,
+LILOAN-GUINTOYLAN-BH-3,Liloan,Guintoylan,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,2.00,3.00,Sandy Silt,Sandy Silt,23,135.00,
+LILOAN-ILAG-BH-1,Liloan,Ilag,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Sandy SILT,Sandy SILT,13,70.00,Recommended for footing width of not more tham 2.5m
+LILOAN-ILAG-BH-1,Liloan,Ilag,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,2.00,Sandy SILT,Sandy SILT,13,90.00,
+LILOAN-ILAG-BH-1,Liloan,Ilag,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,2.00,3.00,Sandy SILT,Sandy SILT,24,125.00,
+LILOAN-ILAG-BH-2,Liloan,Ilag,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Sandy SILT,Sandy SILT,15,70.00,
+LILOAN-ILAG-BH-2,Liloan,Ilag,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,2.00,Sandy SILT,Sandy SILT,15,90.00,
+LILOAN-ILAG-BH-2,Liloan,Ilag,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,2.00,3.00,Sandy SILT,Sandy SILT,26,125.00,
+LILOAN-ILAG-BH-3,Liloan,Ilag,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Sandy SILT,Sandy SILT,18,70.00,
+LILOAN-ILAG-BH-3,Liloan,Ilag,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,2.00,Sandy SILT,Sandy SILT,18,90.00,
+LILOAN-ILAG-BH-3,Liloan,Ilag,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,2.00,3.00,Sandy SILT,Sandy SILT,32,125.00,
+LILOAN-MOLOPOLO-BH-1,Liloan,Molopolo,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Silty Sand with Gravel,Silty Sand with Gravel,19,105.87,"1.5m footing, 1m embedment"
+LILOAN-MOLOPOLO-BH-1,Liloan,Molopolo,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,3.00,Silty Sand with Gravel,Silty Sand with Gravel,20,105.87,
+LILOAN-MOLOPOLO-BH-1,Liloan,Molopolo,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,3.00,4.50,Silty Sand with Gravel,Silty Sand with Gravel,29,105.87,
+LILOAN-MOLOPOLO-BH-1,Liloan,Molopolo,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,4,4.50,6.00,Silty Sand with Gravel,Silty Sand with Gravel,33,105.87,
+LILOAN-MOLOPOLO-BH-1,Liloan,Molopolo,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,5,6.00,7.50,Silty Sand with Gravel,Silty Sand with Gravel,38,105.87,
+LILOAN-MOLOPOLO-BH-1,Liloan,Molopolo,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,6,7.50,9.00,Silty Sand with Gravel,Silty Sand with Gravel,44,105.87,
+LILOAN-MOLOPOLO-BH-1,Liloan,Molopolo,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,7,9.00,10.50,Silty Sand with Gravel,Silty Sand with Gravel,49,105.87,
+LILOAN-MOLOPOLO-BH-2,Liloan,Molopolo,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Silty Sand with Gravel,Silty Sand with Gravel,17,105.87,
+LILOAN-MOLOPOLO-BH-2,Liloan,Molopolo,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,3.00,Silty Sand with Gravel,Silty Sand with Gravel,19,105.87,
+LILOAN-MOLOPOLO-BH-2,Liloan,Molopolo,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,3.00,4.50,Silty Sand with Gravel,Silty Sand with Gravel,29,105.87,
+LILOAN-MOLOPOLO-BH-2,Liloan,Molopolo,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,4,4.50,6.00,Silty Sand with Gravel,Silty Sand with Gravel,26,105.87,
+LILOAN-MOLOPOLO-BH-2,Liloan,Molopolo,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,5,6.00,7.50,Silty Sand with Gravel,Silty Sand with Gravel,36,105.87,
+LILOAN-MOLOPOLO-BH-2,Liloan,Molopolo,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,6,7.50,9.00,Silty Sand with Gravel,Silty Sand with Gravel,47,105.87,
+LILOAN-MOLOPOLO-BH-2,Liloan,Molopolo,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,7,9.00,10.50,Silty Sand with Gravel,Silty Sand with Gravel,49,105.87,
+MACROHON-ICHON-BH-1,Macrohon,Ichon,DATA CONSOLIDATION,Possible worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,silty sand,silty sand,11,106.00,Foundation condition / type: medium dense
+MACROHON-ICHON-BH-1,Macrohon,Ichon,DATA CONSOLIDATION,Possible worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,2,1.50,3.00,silty sand,silty sand,11,95.00,Foundation condition / type: medium dense
+MACROHON-ICHON-BH-1,Macrohon,Ichon,DATA CONSOLIDATION,Possible worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,3,4.50,6.00,silty sand,silty sand,14,138.00,Foundation condition / type: medium dense
+MACROHON-ICHON-BH-1,Macrohon,Ichon,DATA CONSOLIDATION,Possible worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,4,6.00,7.50,silty sand,silty sand,14,138.00,Foundation condition / type: medium dense
+MACROHON-ICHON-BH-1,Macrohon,Ichon,DATA CONSOLIDATION,Possible worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,5,9.00,10.50,silty sand,silty sand,21,191.00,Foundation condition / type: medium dense to dense
+MACROHON-ICHON-BH-1,Macrohon,Ichon,DATA CONSOLIDATION,Possible worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,6,10.50,12.00,silty sand,silty sand,24,180.00,Foundation condition / type: gravel
+MACROHON-ICHON-BH-2,Macrohon,Ichon,DATA CONSOLIDATION,Possible worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,silty sand,silty sand,8,106.00,Foundation condition / type: medium dense
+MACROHON-ICHON-BH-2,Macrohon,Ichon,DATA CONSOLIDATION,Possible worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,2,1.50,3.00,silty sand,silty sand,8,95.00,Foundation condition / type: medium dense
+MACROHON-ICHON-BH-2,Macrohon,Ichon,DATA CONSOLIDATION,Possible worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,3,3.00,4.50,silty sand,silty sand,11,117.00,Foundation condition / type: medium dense
+MACROHON-ICHON-BH-2,Macrohon,Ichon,DATA CONSOLIDATION,Possible worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,4,4.50,6.00,silty sand,silty sand,14,138.00,Foundation condition / type: medium dense
+MACROHON-ICHON-BH-2,Macrohon,Ichon,DATA CONSOLIDATION,Possible worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,5,6.00,7.50,silty sand,silty sand,17,138.00,Foundation condition / type: medium dense to dense
+MACROHON-ICHON-BH-2,Macrohon,Ichon,DATA CONSOLIDATION,Possible worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,6,7.50,9.00,silty sand,silty sand,16,148.00,Foundation condition / type: medium dense to dense
+MACROHON-ICHON-BH-2,Macrohon,Ichon,DATA CONSOLIDATION,Possible worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,7,9.00,10.50,silty sand,silty sand,20,191.00,Foundation condition / type: medium dense to dense
+MACROHON-ICHON-BH-2,Macrohon,Ichon,DATA CONSOLIDATION,Possible worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,8,10.50,12.00,silty sand,silty sand,20,180.00,Foundation condition / type: medium dense to dense
+MACROHON-ICHON-BH-2,Macrohon,Ichon,DATA CONSOLIDATION,Possible worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,9,12.00,13.50,completely weathered boulders,completely weathered boulders,23,201.00,Foundation condition / type: completely weathered boulders
+MALITBOG-CABUL-ANONAN-BH-1,Malitbog,Cabul-anonan (Pob.),Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,Sandy Silt,Sandy Silt,16,70.00,
+MALITBOG-CABUL-ANONAN-BH-1,Malitbog,Cabul-anonan (Pob.),Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,2,1.50,2.00,Sandy Silt,Sandy Silt,14,90.00,
+MALITBOG-CABUL-ANONAN-BH-1,Malitbog,Cabul-anonan (Pob.),Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,3,2.00,3.00,Sandy Silt,Sandy Silt,14,125.00,
+MALITBOG-CABUL-ANONAN-BH-2,Malitbog,Cabul-anonan (Pob.),Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,Sandy Silt,Sandy Silt,16,70.00,Foundation condition / type: Recommended
+MALITBOG-CABUL-ANONAN-BH-2,Malitbog,Cabul-anonan (Pob.),Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,2,1.50,2.00,Sandy Silt,Sandy Silt,15,90.00,Foundation condition / type: footing width should not more than 2.5 meters
+MALITBOG-CABUL-ANONAN-BH-2,Malitbog,Cabul-anonan (Pob.),Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,3,2.00,3.00,Sandy Silt,Sandy Silt,15,125.00,
+MALITBOG-CABUL-ANONAN-BH-3,Malitbog,Cabul-anonan (Pob.),Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,Sandy Silt,Sandy Silt,17,70.00,
+MALITBOG-CABUL-ANONAN-BH-3,Malitbog,Cabul-anonan (Pob.),Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,2,1.50,2.00,Sandy Silt,Sandy Silt,15,90.00,
+MALITBOG-CABUL-ANONAN-BH-3,Malitbog,Cabul-anonan (Pob.),Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,3,2.00,3.00,Sandy Silt,Sandy Silt,15,125.00,
+MALITBOG-CANTAMUAC-BH-1,Malitbog,Cantamuac,DATA CONSOLIDATION; Sheet3,Multiple worksheet matches; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,Sandy Silt,Sandy Silt,35,85.00,
+MALITBOG-CANTAMUAC-BH-1,Malitbog,Cantamuac,DATA CONSOLIDATION; Sheet3,Multiple worksheet matches; original import sheet unconfirmed,Present in 2026-12-05 system export,2,1.50,2.00,Sandy Silt,Sandy Silt,35,115.00,
+MALITBOG-CANTAMUAC-BH-1,Malitbog,Cantamuac,DATA CONSOLIDATION; Sheet3,Multiple worksheet matches; original import sheet unconfirmed,Present in 2026-12-05 system export,3,2.00,3.00,Sandy Silt,Sandy Silt,42,160.00,
+MALITBOG-CANTAMUAC-BH-2,Malitbog,Cantamuac,DATA CONSOLIDATION; Sheet3,Multiple worksheet matches; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,Sandy Silt,Sandy Silt,37,85.00,Foundation condition / type: Recommended
+MALITBOG-CANTAMUAC-BH-2,Malitbog,Cantamuac,DATA CONSOLIDATION; Sheet3,Multiple worksheet matches; original import sheet unconfirmed,Present in 2026-12-05 system export,2,1.50,2.00,Sandy Silt,Sandy Silt,37,115.00,Foundation condition / type: footing width should not more than 2.5 meters
+MALITBOG-CANTAMUAC-BH-2,Malitbog,Cantamuac,DATA CONSOLIDATION; Sheet3,Multiple worksheet matches; original import sheet unconfirmed,Present in 2026-12-05 system export,3,2.00,3.00,Sandy Silt,Sandy Silt,43,160.00,
+MALITBOG-CANTAMUAC-BH-3,Malitbog,Cantamuac,DATA CONSOLIDATION; Sheet3,Multiple worksheet matches; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,Sandy Silt,Sandy Silt,40,85.00,
+MALITBOG-CANTAMUAC-BH-3,Malitbog,Cantamuac,DATA CONSOLIDATION; Sheet3,Multiple worksheet matches; original import sheet unconfirmed,Present in 2026-12-05 system export,2,1.50,2.00,Sandy Silt,Sandy Silt,40,115.00,
+MALITBOG-CANTAMUAC-BH-3,Malitbog,Cantamuac,DATA CONSOLIDATION; Sheet3,Multiple worksheet matches; original import sheet unconfirmed,Present in 2026-12-05 system export,3,2.00,3.00,Sandy Silt,Sandy Silt,45,160.00,
+PINTUYAN-COGON-BH-1,Pintuyan,Cogon,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,Sandy Silt,Sandy Silt,35,90.00,
+PINTUYAN-COGON-BH-1,Pintuyan,Cogon,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,2,1.50,2.00,Sandy Silt,Sandy Silt,35,110.00,
+PINTUYAN-COGON-BH-1,Pintuyan,Cogon,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,3,2.00,3.00,Sandy Silt,Sandy Silt,43,160.00,
+PINTUYAN-COGON-BH-2,Pintuyan,Cogon,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,Sandy Silt,Sandy Silt,36,90.00,Foundation condition / type: Recommended
+PINTUYAN-COGON-BH-2,Pintuyan,Cogon,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,2,1.50,2.00,Sandy Silt,Sandy Silt,36,110.00,Foundation condition / type: footing width should not more than 2.5 meters
+PINTUYAN-COGON-BH-2,Pintuyan,Cogon,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,3,2.00,3.00,Sandy Silt,Sandy Silt,45,160.00,
+PINTUYAN-COGON-BH-3,Pintuyan,Cogon,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,Sandy Silt,Sandy Silt,38,90.00,
+PINTUYAN-COGON-BH-3,Pintuyan,Cogon,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,2,1.50,2.00,Sandy Silt,Sandy Silt,38,110.00,
+PINTUYAN-COGON-BH-3,Pintuyan,Cogon,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,3,2.00,3.00,Sandy Silt,Sandy Silt,47,160.00,
+PINTUYAN-MANGLIT-BH-1,Pintuyan,Manglit,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,Clayey Silt,Clayey Silt,32,90.00,
+PINTUYAN-MANGLIT-BH-1,Pintuyan,Manglit,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,2,1.50,2.00,Clayey Silt,Clayey Silt,32,110.00,
+PINTUYAN-MANGLIT-BH-1,Pintuyan,Manglit,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,3,2.00,3.00,Clayey Silt,Clayey Silt,42,160.00,
+PINTUYAN-MANGLIT-BH-2,Pintuyan,Manglit,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,Clayey Silt,Clayey Silt,33,90.00,Foundation condition / type: Recommended
+PINTUYAN-MANGLIT-BH-2,Pintuyan,Manglit,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,2,1.50,2.00,Clayey Silt,Clayey Silt,33,110.00,Foundation condition / type: footing width should not more than 2.5 meters
+PINTUYAN-MANGLIT-BH-2,Pintuyan,Manglit,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,3,2.00,3.00,Clayey Silt,Clayey Silt,44,160.00,
+PINTUYAN-MANGLIT-BH-3,Pintuyan,Manglit,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,Clayey Silt,Clayey Silt,35,90.00,
+PINTUYAN-MANGLIT-BH-3,Pintuyan,Manglit,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,2,1.50,2.00,Clayey Silt,Clayey Silt,35,110.00,
+PINTUYAN-MANGLIT-BH-3,Pintuyan,Manglit,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,3,2.00,3.00,Clayey Silt,Clayey Silt,46,160.00,
+SAINT-BERNARD-BH-1,Saint Bernard,,dp2,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,poorly graded gravel,poorly graded gravel,25,99.00,Allowed to use 25 mm settlement
+SAINT-BERNARD-BH-1,Saint Bernard,,dp2,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,2,1.50,3.00,poorly graded gravel,poorly graded gravel,24,138.00,Allowed to use 25 mm settlement
+SAINT-BERNARD-BH-1,Saint Bernard,,dp2,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,3,3.00,4.50,poorly graded gravel,poorly graded gravel,24,183.00,Allowed to use 25 mm settlement
+SAINT-BERNARD-BH-1,Saint Bernard,,dp2,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,4,4.50,6.00,Silty Sand,Silty Sand,28,306.00,Allowed to use 25 mm settlement
+SAINT-BERNARD-BH-2,Saint Bernard,,dp2,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,poorly graded sand with silt,poorly graded sand with silt,19,87.00,Allowed to use 25 mm settlement
+SAINT-BERNARD-BH-2,Saint Bernard,,dp2,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,2,1.50,3.00,Silty Sand,Silty Sand,20,126.00,Allowed to use 25 mm settlement
+SAINT-BERNARD-BH-2,Saint Bernard,,dp2,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,3,3.00,4.50,Silty Sand,Silty Sand,36,170.00,Allowed to use 25 mm settlement
+SAINT-BERNARD-BH-2,Saint Bernard,,dp2,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,4,4.50,6.00,Silty Sand,Silty Sand,36,305.00,Allowed to use 25 mm settlement
+SAINT-BERNARD-BH-3,Saint Bernard,,dp2,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,poorly graded gravel,poorly graded gravel,22,85.00,Allowed to use 25 mm settlement
+SAINT-BERNARD-BH-3,Saint Bernard,,dp2,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,2,1.50,3.00,poorly graded gravel,poorly graded gravel,28,119.00,Allowed to use 25 mm settlement
+SAINT-BERNARD-BH-3,Saint Bernard,,dp2,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,3,3.00,4.50,poorly graded sand with silt,poorly graded sand with silt,31,167.00,Allowed to use 25 mm settlement
+SAINT-BERNARD-BH-3,Saint Bernard,,dp2,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,4,4.50,6.00,poorly graded sand with silt,poorly graded sand with silt,29,302.00,Allowed to use 25 mm settlement
+SAN-FRANCISCO-CENTRAL-BH-1,San Francisco,Central (Pob.),Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,Sandy Silt,Sandy Silt,19,75.00,
+SAN-FRANCISCO-CENTRAL-BH-1,San Francisco,Central (Pob.),Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,2,1.50,2.00,Sandy Silt,Sandy Silt,19,100.00,
+SAN-FRANCISCO-CENTRAL-BH-1,San Francisco,Central (Pob.),Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,3,2.00,3.00,Sandy Silt,Sandy Silt,32,160.00,
+SAN-FRANCISCO-CENTRAL-BH-2,San Francisco,Central (Pob.),Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,Sandy Silt,Sandy Silt,23,75.00,Foundation condition / type: Recommended
+SAN-FRANCISCO-CENTRAL-BH-2,San Francisco,Central (Pob.),Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,2,1.50,2.00,Sandy Silt,Sandy Silt,23,100.00,Foundation condition / type: footing width should not more than 2.5 meters
+SAN-FRANCISCO-CENTRAL-BH-2,San Francisco,Central (Pob.),Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,3,2.00,3.00,Sandy Silt,Sandy Silt,36,160.00,
+SAN-FRANCISCO-CENTRAL-BH-3,San Francisco,Central (Pob.),Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,Sandy Silt,Sandy Silt,25,75.00,
+SAN-FRANCISCO-CENTRAL-BH-3,San Francisco,Central (Pob.),Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,2,1.50,2.00,Sandy Silt,Sandy Silt,25,100.00,
+SAN-FRANCISCO-CENTRAL-BH-3,San Francisco,Central (Pob.),Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,3,2.00,3.00,Sandy Silt,Sandy Silt,38,160.00,
+SOGOD-LIBAS-BH-1,Sogod,Libas,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,Sandy Silt,Sandy Silt,39,90.00,
+SOGOD-LIBAS-BH-1,Sogod,Libas,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,2,1.50,2.00,Sandy Silt,Sandy Silt,39,110.00,
+SOGOD-LIBAS-BH-1,Sogod,Libas,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,3,2.00,3.00,Sandy Silt,Sandy Silt,61,160.00,
+SOGOD-LIBAS-BH-2,Sogod,Libas,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,Sandy Silt,Sandy Silt,40,90.00,Foundation condition / type: Recommended
+SOGOD-LIBAS-BH-2,Sogod,Libas,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,2,1.50,2.00,Sandy Silt,Sandy Silt,40,110.00,Foundation condition / type: footing width should not more than 2.5 meters
+SOGOD-LIBAS-BH-2,Sogod,Libas,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,3,2.00,3.00,Sandy Silt,Sandy Silt,62,160.00,
+SOGOD-LIBAS-BH-3,Sogod,Libas,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,1,0.00,1.50,Sandy Silt,Sandy Silt,40,90.00,
+SOGOD-LIBAS-BH-3,Sogod,Libas,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,2,1.50,2.00,Sandy Silt,Sandy Silt,40,110.00,
+SOGOD-LIBAS-BH-3,Sogod,Libas,Sheet3,Matching worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,3,2.00,3.00,Sandy Silt,Sandy Silt,61,160.00,
+TOMAS-OPPUS-CABASCAN-BH-1,Tomas Oppus,Cabascan,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Silty Sand with Gravel,Silty Sand with Gravel,15,44.45,"1.5 footing, 0.8 embedment"
+TOMAS-OPPUS-CABASCAN-BH-1,Tomas Oppus,Cabascan,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,3.00,Sandy Silt with Gravel,Sandy Silt with Gravel,30,44.45,
+TOMAS-OPPUS-CABASCAN-BH-1,Tomas Oppus,Cabascan,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,3.00,4.50,Silty Sand with Gravel,Silty Sand with Gravel,60,44.45,
+TOMAS-OPPUS-CABASCAN-BH-1,Tomas Oppus,Cabascan,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,4,4.50,6.00,Silty Sand,Silty Sand,38,44.45,
+TOMAS-OPPUS-CABASCAN-BH-1,Tomas Oppus,Cabascan,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,5,6.00,7.50,Silty Sand,Silty Sand,62,44.45,
+TOMAS-OPPUS-CABASCAN-BH-2,Tomas Oppus,Cabascan,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Silty Sand with Gravel,Silty Sand with Gravel,13,44.45,
+TOMAS-OPPUS-CABASCAN-BH-2,Tomas Oppus,Cabascan,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,3.00,Sandy Silt with Gravel,Sandy Silt with Gravel,31,44.45,
+TOMAS-OPPUS-CABASCAN-BH-2,Tomas Oppus,Cabascan,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,3,3.00,4.50,Silty Sand,Silty Sand,53,44.45,
+TOMAS-OPPUS-CABASCAN-BH-2,Tomas Oppus,Cabascan,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,4,4.50,6.00,Completely Weathered Siltstone,Completely Weathered Siltstone,39,44.45,
+TOMAS-OPPUS-CABASCAN-BH-2,Tomas Oppus,Cabascan,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,5,6.00,7.50,Completely Weathered Siltstone,Completely Weathered Siltstone,63,44.45,
+TOMAS-OPPUS-CARNAGA-BH-1,Tomas Oppus,Carnaga,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Sandy SILT,Sandy SILT,17,140.00,Applicable only for footing with widths less than or equal to 3
+TOMAS-OPPUS-CARNAGA-BH-1,Tomas Oppus,Carnaga,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,3.00,Sandy SILT,Sandy SILT,30,200.00,
+TOMAS-OPPUS-CARNAGA-BH-2,Tomas Oppus,Carnaga,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Sandy SILT,Sandy SILT,19,140.00,
+TOMAS-OPPUS-CARNAGA-BH-2,Tomas Oppus,Carnaga,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,3.00,Sandy SILT,Sandy SILT,29,200.00,
+TOMAS-OPPUS-CARNAGA-BH-3,Tomas Oppus,Carnaga,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,1,0.00,1.50,Sandy SILT,Sandy SILT,21,140.00,
+TOMAS-OPPUS-CARNAGA-BH-3,Tomas Oppus,Carnaga,DATA CONSOLIDATION,Confirmed source sheet for 6 December import,Imported on 2026-12-06,2,1.50,3.00,Sandy SILT,Sandy SILT,29,200.00,
+TOMAS-OPPUS-MASLOG-BH-1,Tomas Oppus,Maslog,DATA CONSOLIDATION; Sheet3,Possible worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,1,1.05,1.50,Clayey Silt,Clayey Silt,16,140.00,Foundation condition / type: Applicable only to a width of 3.0m equal or less
+TOMAS-OPPUS-MASLOG-BH-2,Tomas Oppus,Maslog,DATA CONSOLIDATION; Sheet3,Possible worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,1,1.05,1.50,Clayey Silt,Clayey Silt,17,140.00,Foundation condition / type: ISOLATED
+TOMAS-OPPUS-MASLOG-BH-3,Tomas Oppus,Maslog,Sheet3,Possible worksheet reference; original import sheet unconfirmed,Present in 2026-12-05 system export,1,1.05,1.50,Clayey Silt,Clayey Silt,19,140.00,

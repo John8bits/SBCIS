@@ -1,6 +1,8 @@
 <?php
 
+use App\Controllers\Admin\CompiledDataController;
 use App\Database\Connection;
+use App\Services\CompiledDataImport;
 use App\Services\CompiledDataService;
 use App\Support\AdminSession;
 use App\Support\View;
@@ -11,58 +13,126 @@ header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
 
 $escape = [View::class, 'escape'];
 $title = 'Compiled Data';
-$subtitle = 'Validated Excel records / Administration';
+$subtitle = 'Reference data / Administration';
 $activePage = 'compiled_data.php';
 $extraHead = '<link rel="stylesheet" href="../../src/css/compiled-data.css?v=' . filemtime(__DIR__ . '/../../src/css/compiled-data.css') . '">';
-$data = ['sheet' => ($_GET['sheet'] ?? '') === 'dp 1' ? 'dp 1' : 'Sheet3', 'search' => '', 'municipality' => '', 'sort' => 'municipality', 'direction' => 'ASC', 'pageSize' => 25, 'page' => 1, 'pages' => 1, 'total' => 0, 'rows' => []];
-$municipalities = [];
-$detail = null;
-$error = null;
+$data = ['search' => '', 'municipality' => '', 'sort' => 'municipality', 'direction' => 'ASC', 'pageSize' => 25, 'page' => 1, 'pages' => 1, 'total' => 0, 'rows' => []];
+$municipalities = $sheets = [];
+$detail = $sheet = $preview = $error = $loadError = null;
+$notice = $_SESSION['compiled_notice'] ?? null;
+unset($_SESSION['compiled_notice']);
+$_SESSION['compiled_csrf'] ??= bin2hex(random_bytes(32));
+if (isset($_SESSION['compiled_preview']) && $_SESSION['compiled_preview']['expires'] < time()) {
+    unset($_SESSION['compiled_preview']);
+}
+$mode = in_array($_GET['manage'] ?? null, ['new', 'replace', 'rename'], true) ? $_GET['manage'] : '';
+$scope = is_string($_GET['sheet_search'] ?? null) ? mb_substr(trim($_GET['sheet_search']), 0, 80) : '';
 try {
     $service = new CompiledDataService(Connection::get());
-    $data = $service->page($_GET);
-    $municipalities = $service->municipalities($data['sheet']);
-    $detailId = filter_var($_GET['record'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
-    if ($detailId) $detail = $service->detail($data['sheet'], $detailId);
+    $controller = new CompiledDataController($service);
+    if (($_GET['download'] ?? '') === 'template') $controller->downloadTemplate();
+    $sheets = $service->sheets();
+    $id = filter_var($_GET['sheet_id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+    $legacy = is_string($_GET['sheet'] ?? null) ? $_GET['sheet'] : '';
+    foreach ($sheets as $candidate) {
+        if (($id && (int) $candidate['sheet_id'] === $id) || (!$id && $candidate['sheet_key'] === $legacy)) {
+            $sheet = $candidate;
+            break;
+        }
+    }
+    if (!$id && !$sheet) $sheet = $sheets[0] ?? null;
+    if ($id && !$sheet) {
+        http_response_code(404);
+        $error = 'This sheet could not be found. Choose another sheet from the list.';
+    }
+
+    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
+        try {
+            if (!$_POST && !$_FILES && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) {
+                throw new DomainException('The upload exceeds the request size limit. Choose a smaller file.');
+            }
+            $result = $controller->submit($_POST, $_FILES, $sheet);
+            if (array_key_exists('redirect', $result)) {
+                $_SESSION['compiled_notice'] = $result['notice'];
+                $target = $result['redirect'] ?? ($sheet['sheet_id'] ?? null);
+                header('Location: compiled_data.php' . ($target ? '?sheet_id=' . (int) $target : ''), true, 303);
+                exit;
+            }
+            $preview = $result['preview'];
+        } catch (DomainException $exception) {
+            $error = $exception->getMessage();
+        } catch (Throwable $exception) {
+            error_log('Compiled data update: ' . $exception->getMessage());
+            $error = 'The changes could not be saved. Upload the file again to retry.';
+        }
+    }
+
+    if ($sheet) {
+        $data = $service->page($_GET, $sheet['sheet_key']);
+        $municipalities = $service->municipalities($sheet['sheet_key']);
+        $detailId = filter_var($_GET['record'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+        if ($detailId) $detail = $service->detail($sheet['sheet_key'], $detailId);
+    }
 } catch (Throwable $exception) {
     error_log('Compiled data page: ' . $exception->getMessage());
-    $error = 'Compiled records could not be loaded. Apply database/compiled_data_import.sql and retry.';
+    $loadError = 'Compiled records could not be loaded. Check the database and apply the Compiled Data migration.';
 }
-$query = static function (array $overrides = []) use ($data): string {
+$query = static function (array $overrides = []) use ($data, $sheet, $scope): string {
     return '?' . http_build_query(array_merge([
-        'sheet' => $data['sheet'], 'search' => $data['search'], 'municipality' => $data['municipality'],
+        'sheet_id' => $sheet['sheet_id'] ?? null, 'sheet_search' => $scope,
+        'search' => $data['search'], 'municipality' => $data['municipality'],
         'sort' => $data['sort'], 'dir' => $data['direction'], 'page_size' => $data['pageSize'], 'page' => $data['page'],
     ], $overrides));
 };
-$headings = [
-    'municipality' => 'Municipality', 'barangay' => 'Barangay', 'borehole_id' => 'Borehole ID',
-    'latitude' => 'Latitude', 'longitude' => 'Longitude', 'depth_m' => 'Depth (m)', 'soil_classification' => 'Soil Classification',
-    'spt_n_value' => 'SPT N-Value', 'bearing_capacity_kpa' => 'Soil Bearing Capacity (kPa)',
-    'foundation_condition' => 'Foundation Condition / Type',
-];
+$headings = CompiledDataImport::COLUMNS;
+$visibleSheets = array_filter($sheets, static fn (array $entry): bool => $scope === '' || mb_stripos($entry['sheet_label'], $scope) !== false);
 require __DIR__ . '/overview_shell.php';
 ?>
-<section class="compiled-page" aria-label="Compiled Excel data">
+<section class="compiled-page" aria-label="Compiled data">
     <div class="compiled-intro">
-        <div><span class="ov-eyebrow">REFERENCE DATA</span><h2>Compiled Data</h2><p>Complete records from the two selected workbook sheets, stored separately from map records.</p></div>
-        <span class="compiled-count"><?= number_format($data['total']) ?> records</span>
+        <div><h2><?= $escape($sheet['sheet_label'] ?? 'Compiled Data') ?></h2>
+            <?php if ($sheet): ?><p><?= number_format((int) $sheet['record_count']) ?> records<?php if ($sheet['imported_at']): ?> · Last imported <time datetime="<?= $escape(str_replace(' ', 'T', $sheet['imported_at']) . 'Z') ?>"><?= $escape(substr($sheet['imported_at'], 0, 16)) ?> UTC</time><?php endif; ?></p><?php endif; ?>
+        </div>
+        <?php if (!$loadError): ?><a class="ov-button" href="<?= $escape($query(['manage' => 'new'])) ?>">+ New Sheet</a><?php endif; ?>
     </div>
-    <nav class="compiled-tabs" aria-label="Workbook sheets">
-        <a href="<?= $escape($query(['sheet' => 'Sheet3', 'municipality' => '', 'page' => 1, 'record' => null])) ?>" class="<?= $data['sheet'] === 'Sheet3' ? 'active' : '' ?>" <?= $data['sheet'] === 'Sheet3' ? 'aria-current="page"' : '' ?>>Sheet 3</a>
-        <a href="<?= $escape($query(['sheet' => 'dp 1', 'municipality' => '', 'page' => 1, 'record' => null])) ?>" class="<?= $data['sheet'] === 'dp 1' ? 'active' : '' ?>" <?= $data['sheet'] === 'dp 1' ? 'aria-current="page"' : '' ?>>DP1</a>
-    </nav>
-    <?php if ($error): ?><div class="ov-alert" role="alert"><?= $escape($error) ?></div><?php endif; ?>
+    <?php if ($loadError || $error): ?><div class="ov-alert" role="alert"><?= $escape($loadError ?? $error) ?></div><?php endif; ?>
+    <?php if ($notice): ?><p class="compiled-notice" role="status"><?= $escape($notice) ?></p><?php endif; ?>
+    <?php if (!$loadError): ?>
+    <section class="compiled-sheets" aria-label="Sheets">
+        <form class="compiled-sheet-search" method="get">
+            <?php if ($sheet): ?><input type="hidden" name="sheet_id" value="<?= (int) $sheet['sheet_id'] ?>"><?php endif; ?>
+            <label>Find a sheet<input type="search" name="sheet_search" maxlength="80" value="<?= $escape($scope) ?>"></label>
+            <button class="ov-button secondary" type="submit">Search sheets</button>
+            <?php if ($scope !== ''): ?><a class="ov-button secondary" href="<?= $escape($query(['sheet_search' => null])) ?>">Clear</a><?php endif; ?>
+        </form>
+        <nav class="compiled-tabs" aria-label="Compiled data sheets">
+            <?php foreach ($visibleSheets as $entry): $selected = $sheet && $entry['sheet_id'] === $sheet['sheet_id']; ?>
+            <a href="?<?= $escape(http_build_query(['sheet_id' => $entry['sheet_id'], 'sheet_search' => $scope])) ?>"<?= $selected ? ' class="active" aria-current="page"' : '' ?>><?= $escape($entry['sheet_label']) ?></a>
+            <?php endforeach; ?>
+        </nav>
+        <?php if (!$visibleSheets): ?><p>No sheets match your search.</p><?php endif; ?>
+    </section>
+    <?php if ($sheet): ?>
+        <div class="compiled-actions">
+            <a class="ov-button secondary" href="<?= $escape($query(['manage' => 'rename'])) ?>">Rename Sheet</a>
+            <a class="ov-button secondary" href="<?= $escape($query(['manage' => 'replace'])) ?>">Replace Data</a>
+        </div>
+    <?php endif; ?>
+    <?php require __DIR__ . '/compiled_data_manage.php'; ?>
+    <?php endif; ?>
+    <?php if ($sheet && !$loadError): ?>
     <?php if ($detail): ?>
     <section class="compiled-detail" aria-labelledby="compiled-detail-title">
-        <div class="compiled-detail-head"><div><span class="ov-eyebrow"><?= $escape($data['sheet']) ?> · Excel row <?= $escape($detail['source_row']) ?></span><h3 id="compiled-detail-title"><?= $escape($detail['borehole_id']) ?> · <?= $escape($detail['barangay']) ?></h3></div><a href="<?= $escape($query(['record' => null])) ?>">Close details</a></div>
+        <div class="compiled-detail-head"><div><span class="ov-eyebrow"><?= $escape($sheet['sheet_label']) ?> · Source row <?= $escape($detail['source_row']) ?></span><h3 id="compiled-detail-title"><?= $escape($detail['borehole_id']) ?> · <?= $escape($detail['barangay']) ?></h3></div><a href="<?= $escape($query(['record' => null])) ?>">Close details</a></div>
         <dl><?php foreach ($headings as $key => $heading): ?>
             <div><dt><?= $escape($heading) ?></dt><dd><?= $escape($detail[$key]) ?></dd></div>
         <?php endforeach; ?></dl>
     </section>
     <?php endif; ?>
-    <section class="compiled-table-card" aria-label="<?= $escape($data['sheet']) ?> records">
+    <section class="compiled-table-card" aria-label="<?= $escape($sheet['sheet_label']) ?> records">
         <form class="compiled-filters" method="get" role="search">
-            <input type="hidden" name="sheet" value="<?= $escape($data['sheet']) ?>">
+            <input type="hidden" name="sheet_id" value="<?= (int) $sheet['sheet_id'] ?>">
+            <input type="hidden" name="sheet_search" value="<?= $escape($scope) ?>">
             <label>Search municipality, barangay, or borehole ID<input type="search" name="search" maxlength="100" value="<?= $escape($data['search']) ?>" placeholder="Search records"></label>
             <label>Municipality<select name="municipality"><option value="">All municipalities</option><?php foreach ($municipalities as $name): ?><option value="<?= $escape($name) ?>" <?= $data['municipality'] === $name ? 'selected' : '' ?>><?= $escape($name) ?></option><?php endforeach; ?></select></label>
             <label>Rows<select name="page_size"><?php foreach ([10, 25, 50, 100] as $size): ?><option value="<?= $size ?>" <?= $data['pageSize'] === $size ? 'selected' : '' ?>><?= $size ?></option><?php endforeach; ?></select></label>
@@ -82,8 +152,9 @@ require __DIR__ . '/overview_shell.php';
                 <td><a class="compiled-view" href="<?= $escape($query(['record' => $row['compiled_id']])) ?>#compiled-detail-title">View Details</a></td>
             </tr><?php endforeach; ?></tbody>
         </table></div>
-        <?php if (!$error && !$data['rows']): ?><p class="compiled-empty">No complete compiled records match these filters.</p><?php endif; ?>
+        <?php if (!$error && !$data['rows']): ?><p class="compiled-empty">No records match these filters.</p><?php endif; ?>
         <div class="compiled-pagination"><span>Page <?= $data['page'] ?> of <?= $data['pages'] ?></span><div><?php if ($data['page'] > 1): ?><a href="<?= $escape($query(['page' => $data['page'] - 1])) ?>">Previous</a><?php endif; ?><?php if ($data['page'] < $data['pages']): ?><a href="<?= $escape($query(['page' => $data['page'] + 1])) ?>">Next</a><?php endif; ?></div></div>
     </section>
+<?php endif; ?>
 </section>
 </main></div></body></html>
