@@ -15,7 +15,8 @@ $escape = [View::class, 'escape'];
 $title = 'Compiled Data';
 $subtitle = 'Reference data / Administration';
 $activePage = 'compiled_data.php';
-$extraHead = '<link rel="stylesheet" href="../../src/css/compiled-data.css?v=' . filemtime(__DIR__ . '/../../src/css/compiled-data.css') . '">';
+$bodyClass = 'compiled-data-page';
+$extraHead = '<link rel="stylesheet" href="../../src/css/compiled-data.css?v=' . filemtime(__DIR__ . '/../../src/css/compiled-data.css') . '"><script src="../../src/js/compiled-data.js?v=' . filemtime(__DIR__ . '/../../src/js/compiled-data.js') . '" defer></script>';
 $data = ['search' => '', 'municipality' => '', 'sort' => 'municipality', 'direction' => 'ASC', 'pageSize' => 25, 'page' => 1, 'pages' => 1, 'total' => 0, 'rows' => []];
 $municipalities = $sheets = [];
 $detail = $sheet = $preview = $error = $loadError = null;
@@ -44,6 +45,16 @@ try {
     if ($id && !$sheet) {
         http_response_code(404);
         $error = 'This sheet could not be found. Choose another sheet from the list.';
+    }
+    if (!$error && $scope !== '' && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET' &&
+        (!$sheet || mb_stripos($sheet['sheet_label'], $scope) === false)) {
+        $sheet = null;
+        foreach ($sheets as $candidate) {
+            if (mb_stripos($candidate['sheet_label'], $scope) !== false) {
+                $sheet = $candidate;
+                break;
+            }
+        }
     }
 
     if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
@@ -90,54 +101,50 @@ require __DIR__ . '/overview_shell.php';
 ?>
 <section class="compiled-page" aria-label="Compiled data">
     <div class="compiled-intro">
-        <div><h2><?= $escape($sheet['sheet_label'] ?? 'Compiled Data') ?></h2>
-            <?php if ($sheet): ?><p><?= number_format((int) $sheet['record_count']) ?> records<?php if ($sheet['imported_at']): ?> · Last imported <time datetime="<?= $escape(str_replace(' ', 'T', $sheet['imported_at']) . 'Z') ?>"><?= $escape(substr($sheet['imported_at'], 0, 16)) ?> UTC</time><?php endif; ?></p><?php endif; ?>
-        </div>
-        <?php if (!$loadError): ?><a class="ov-button" href="<?= $escape($query(['manage' => 'new'])) ?>">+ New Sheet</a><?php endif; ?>
+        <p>Manage and view compiled Excel records.</p>
+        <?php if (!$loadError): ?><a class="ov-button" href="<?= $escape($query(['manage' => 'new'])) ?>" data-open-dialog="compiled-new-dialog">+ New Sheet</a><?php endif; ?>
     </div>
-    <?php if ($loadError || $error): ?><div class="ov-alert" role="alert"><?= $escape($loadError ?? $error) ?></div><?php endif; ?>
+    <?php if ($loadError || ($error && ($mode === '' || $preview))): ?><div class="ov-alert" role="alert"><?= $escape($loadError ?? $error) ?></div><?php endif; ?>
     <?php if ($notice): ?><p class="compiled-notice" role="status"><?= $escape($notice) ?></p><?php endif; ?>
     <?php if (!$loadError): ?>
     <section class="compiled-sheets" aria-label="Sheets">
-        <form class="compiled-sheet-search" method="get">
-            <?php if ($sheet): ?><input type="hidden" name="sheet_id" value="<?= (int) $sheet['sheet_id'] ?>"><?php endif; ?>
-            <label>Find a sheet<input type="search" name="sheet_search" maxlength="80" value="<?= $escape($scope) ?>"></label>
-            <button class="ov-button secondary" type="submit">Search sheets</button>
-            <?php if ($scope !== ''): ?><a class="ov-button secondary" href="<?= $escape($query(['sheet_search' => null])) ?>">Clear</a><?php endif; ?>
-        </form>
-        <nav class="compiled-tabs" aria-label="Compiled data sheets">
+        <div class="compiled-sheet-bar"><nav class="compiled-tabs" aria-label="Compiled data sheets">
             <?php foreach ($visibleSheets as $entry): $selected = $sheet && $entry['sheet_id'] === $sheet['sheet_id']; ?>
             <a href="?<?= $escape(http_build_query(['sheet_id' => $entry['sheet_id'], 'sheet_search' => $scope])) ?>"<?= $selected ? ' class="active" aria-current="page"' : '' ?>><?= $escape($entry['sheet_label']) ?></a>
             <?php endforeach; ?>
-        </nav>
-        <?php if (!$visibleSheets): ?><p>No sheets match your search.</p><?php endif; ?>
+        </nav><div class="compiled-sheet-tools">
+            <form class="compiled-sheet-search" method="get" role="search">
+                <?php if ($sheet): ?><input type="hidden" name="sheet_id" value="<?= (int) $sheet['sheet_id'] ?>"><?php endif; ?>
+                <label class="compiled-visually-hidden" for="compiled-sheet-search">Find a sheet</label>
+                <input id="compiled-sheet-search" type="search" name="sheet_search" maxlength="80" value="<?= $escape($scope) ?>" placeholder="Find a sheet">
+                <button type="submit" aria-label="Search sheets"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+                <?php if ($scope !== ''): ?><a href="<?= $escape($query(['sheet_search' => null])) ?>" aria-label="Clear sheet search">&times;</a><?php endif; ?>
+            </form>
+            <?php if ($sheet): ?><details class="compiled-menu"><summary aria-label="Actions for <?= $escape($sheet['sheet_label']) ?>" title="Sheet actions"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i></summary><div class="compiled-menu-list"><a href="<?= $escape($query(['manage' => 'rename'])) ?>" data-open-dialog="compiled-rename-dialog">Rename Sheet</a><a href="<?= $escape($query(['manage' => 'replace'])) ?>" data-open-dialog="compiled-replace-dialog">Replace Data</a></div></details><?php endif; ?>
+        </div></div>
+        <?php if (!$visibleSheets): ?><p class="compiled-sheet-empty"><?= $scope !== '' ? 'No sheets match your search.' : 'No sheets have been added yet. Create one to get started.' ?></p><?php endif; ?>
     </section>
-    <?php if ($sheet): ?>
-        <div class="compiled-actions">
-            <a class="ov-button secondary" href="<?= $escape($query(['manage' => 'rename'])) ?>">Rename Sheet</a>
-            <a class="ov-button secondary" href="<?= $escape($query(['manage' => 'replace'])) ?>">Replace Data</a>
-        </div>
-    <?php endif; ?>
     <?php require __DIR__ . '/compiled_data_manage.php'; ?>
     <?php endif; ?>
     <?php if ($sheet && !$loadError): ?>
     <?php if ($detail): ?>
-    <section class="compiled-detail" aria-labelledby="compiled-detail-title">
-        <div class="compiled-detail-head"><div><span class="ov-eyebrow"><?= $escape($sheet['sheet_label']) ?> · Source row <?= $escape($detail['source_row']) ?></span><h3 id="compiled-detail-title"><?= $escape($detail['borehole_id']) ?> · <?= $escape($detail['barangay']) ?></h3></div><a href="<?= $escape($query(['record' => null])) ?>">Close details</a></div>
+    <dialog class="compiled-dialog compiled-detail-dialog" aria-labelledby="compiled-detail-title" open data-initial-open>
+        <div class="compiled-dialog-head"><div><span class="ov-eyebrow"><?= $escape($sheet['sheet_label']) ?> · Source row <?= $escape($detail['source_row']) ?></span><h2 id="compiled-detail-title"><?= $escape($detail['borehole_id']) ?> · <?= $escape($detail['barangay']) ?></h2></div><a href="<?= $escape($query(['record' => null])) ?>" class="compiled-dialog-close" data-close-dialog aria-label="Close details">&times;</a></div>
         <dl><?php foreach ($headings as $key => $heading): ?>
             <div><dt><?= $escape($heading) ?></dt><dd><?= $escape($detail[$key]) ?></dd></div>
         <?php endforeach; ?></dl>
-    </section>
+        <div class="compiled-dialog-actions"><a class="ov-button secondary" href="<?= $escape($query(['record' => null])) ?>" data-close-dialog>Close details</a></div>
+    </dialog>
     <?php endif; ?>
     <section class="compiled-table-card" aria-label="<?= $escape($sheet['sheet_label']) ?> records">
+        <div class="compiled-table-head"><div><strong><?= $escape($sheet['sheet_label']) ?> records</strong><?php if ($sheet['imported_at']): ?><span>Last imported <?= $escape(substr($sheet['imported_at'], 0, 16)) ?> UTC</span><?php endif; ?></div><span><?= number_format((int) $sheet['record_count']) ?> total</span></div>
         <form class="compiled-filters" method="get" role="search">
             <input type="hidden" name="sheet_id" value="<?= (int) $sheet['sheet_id'] ?>">
             <input type="hidden" name="sheet_search" value="<?= $escape($scope) ?>">
-            <label>Search municipality, barangay, or borehole ID<input type="search" name="search" maxlength="100" value="<?= $escape($data['search']) ?>" placeholder="Search records"></label>
-            <label>Municipality<select name="municipality"><option value="">All municipalities</option><?php foreach ($municipalities as $name): ?><option value="<?= $escape($name) ?>" <?= $data['municipality'] === $name ? 'selected' : '' ?>><?= $escape($name) ?></option><?php endforeach; ?></select></label>
-            <label>Rows<select name="page_size"><?php foreach ([10, 25, 50, 100] as $size): ?><option value="<?= $size ?>" <?= $data['pageSize'] === $size ? 'selected' : '' ?>><?= $size ?></option><?php endforeach; ?></select></label>
-            <button type="submit" class="ov-button">Apply</button>
-            <?php if ($data['search'] !== '' || $data['municipality'] !== ''): ?><a class="ov-button secondary" href="<?= $escape($query(['search' => '', 'municipality' => '', 'page' => 1])) ?>">Clear</a><?php endif; ?>
+            <label class="compiled-search-field"><span>Search records</span><input type="search" name="search" maxlength="100" value="<?= $escape($data['search']) ?>" placeholder="Municipality, barangay, or borehole ID"></label>
+            <label class="compiled-municipality-field"><span>Municipality</span><select name="municipality"><option value="">All municipalities</option><?php foreach ($municipalities as $name): ?><option value="<?= $escape($name) ?>" <?= $data['municipality'] === $name ? 'selected' : '' ?>><?= $escape($name) ?></option><?php endforeach; ?></select></label>
+            <label class="compiled-rows-field"><span>Rows</span><select name="page_size"><?php foreach ([10, 25, 50, 100] as $size): ?><option value="<?= $size ?>" <?= $data['pageSize'] === $size ? 'selected' : '' ?>><?= $size ?></option><?php endforeach; ?></select></label>
+            <button type="submit" class="ov-button">Apply</button><a class="ov-button secondary" href="<?= $escape($query(['search' => '', 'municipality' => '', 'page' => 1])) ?>">Reset Filters</a>
         </form>
         <div class="compiled-scroll"><table class="ov-table">
             <thead><tr><?php foreach ($headings as $key => $heading): ?>
@@ -152,8 +159,8 @@ require __DIR__ . '/overview_shell.php';
                 <td><a class="compiled-view" href="<?= $escape($query(['record' => $row['compiled_id']])) ?>#compiled-detail-title">View Details</a></td>
             </tr><?php endforeach; ?></tbody>
         </table></div>
-        <?php if (!$error && !$data['rows']): ?><p class="compiled-empty">No records match these filters.</p><?php endif; ?>
-        <div class="compiled-pagination"><span>Page <?= $data['page'] ?> of <?= $data['pages'] ?></span><div><?php if ($data['page'] > 1): ?><a href="<?= $escape($query(['page' => $data['page'] - 1])) ?>">Previous</a><?php endif; ?><?php if ($data['page'] < $data['pages']): ?><a href="<?= $escape($query(['page' => $data['page'] + 1])) ?>">Next</a><?php endif; ?></div></div>
+        <?php if (!$error && !$data['rows']): ?><div class="compiled-empty"><i class="fa-regular fa-folder-open" aria-hidden="true"></i><strong>No records found</strong><p><?= $data['search'] !== '' || $data['municipality'] !== '' ? 'Try another search or reset the filters.' : 'This sheet has no records yet.' ?></p></div><?php endif; ?>
+        <div class="compiled-pagination"><span>Showing <?= $data['total'] ? (($data['page'] - 1) * $data['pageSize'] + 1) : 0 ?>–<?= min($data['total'], $data['page'] * $data['pageSize']) ?> of <?= number_format($data['total']) ?> records</span><div><span>Page <?= $data['page'] ?> of <?= $data['pages'] ?></span><?php if ($data['page'] > 1): ?><a href="<?= $escape($query(['page' => $data['page'] - 1])) ?>">Previous</a><?php endif; ?><?php if ($data['page'] < $data['pages']): ?><a href="<?= $escape($query(['page' => $data['page'] + 1])) ?>">Next</a><?php endif; ?></div></div>
     </section>
 <?php endif; ?>
 </section>

@@ -171,6 +171,12 @@ try {
     foreach (['Sheet3', 'DP1', 'View Details', 'All municipalities', '28 records', '+ New Sheet', 'Replace Data', 'Download CSV template'] as $text) {
         compiledCheck($status === 200 && str_contains($html, $text), "Admin page missing $text.");
     }
+    compiledCheck(substr_count($html, '<h1>Compiled Data</h1>') === 1 &&
+        str_contains($html, 'class="compiled-menu"') && str_contains($html, 'class="compiled-filters"') &&
+        str_contains($html, 'id="compiled-new-dialog"'), 'Compiled Data layout or modal controls are missing.');
+    [, $emptySheetHtml] = compiledHttp($page . '?sheet_search=does-not-exist', $cookies);
+    compiledCheck(str_contains($emptySheetHtml, 'No sheets match your search.') &&
+        !str_contains($emptySheetHtml, 'compiled-table-card'), 'Sheet search should show its empty state.');
     $csrf = compiledToken($html, 'csrf');
     [$status, $template] = compiledHttp($page . '?download=template', $cookies);
     compiledCheck($status === 200 && str_contains($template, 'Municipality') && str_contains($template, 'Foundation Condition'), 'CSV template failed.');
@@ -240,7 +246,7 @@ try {
     $db->exec("ALTER TABLE compiled_data_records ADD CONSTRAINT simulated_failure CHECK (borehole_id <> 'BH-51')");
     [, $failureHtml] = $confirm($url, compiledToken($html, 'preview'));
     compiledCheck(str_contains($failureHtml, 'could not be saved') && $service->page([], $key)['total'] === 50, 'Write failure did not roll back all changes.');
-    $db->exec('ALTER TABLE compiled_data_records DROP CHECK simulated_failure');
+    $db->exec('ALTER TABLE compiled_data_records DROP CONSTRAINT simulated_failure');
 
     [, $html] = $upload($url . '&manage=replace', 'replace', $csv);
     [$status] = $confirm($url, compiledToken($html, 'preview'));
