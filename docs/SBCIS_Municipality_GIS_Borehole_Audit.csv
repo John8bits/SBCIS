@@ -1,0 +1,232 @@
+Municipality,Barangay,"Workbook Borehole ID","GIS Result","Review Note","Worksheet and Excel Rows","Source Layer Count","Saved Borehole Code"
+Anahawan,Capacuhan,BH-1,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","ANAHAWAN 1, 2, 3",3,ANAHAWAN-CAPACUHAN-BH-1
+Anahawan,Capacuhan,BH-2,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","ANAHAWAN 4, 5, 6",3,ANAHAWAN-CAPACUHAN-BH-2
+Anahawan,Capacuhan,BH-3,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","ANAHAWAN 7, 8, 9",3,ANAHAWAN-CAPACUHAN-BH-3
+Bontoc,Baugo,BH-1,Hold,"Coordinate is outside the assigned barangay polygon","BONTOC 2, 3, 4",3,
+Bontoc,Baugo,BH-2,Hold,"Coordinate is outside the assigned barangay polygon","BONTOC 5, 6, 7",3,
+Bontoc,Baugo,BH-3,Hold,"Coordinate is outside the assigned barangay polygon","BONTOC 8, 9, 10",3,
+Bontoc,Beniton,BH-1,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","BONTOC 11, 12, 13",3,BONTOC-BENITON-BH-1
+Bontoc,Beniton,BH-2,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","BONTOC 14, 15, 16",3,BONTOC-BENITON-BH-2
+Bontoc,Beniton,BH-3,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","BONTOC 17, 18, 19",3,BONTOC-BENITON-BH-3
+Bontoc,Divisoria,BH-1,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","BONTOC 95, 96, 97",3,BONTOC-DIVISORIA-BH-1
+Bontoc,Divisoria,BH-2,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","BONTOC 98, 99, 100",3,BONTOC-DIVISORIA-BH-2
+Bontoc,Divisoria,BH-3,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","BONTOC 101, 102, 103",3,BONTOC-DIVISORIA-BH-3
+Bontoc,Esperanza,BH-1,"Existing - mismatch","Coordinates exceed the database precision","BONTOC 86, 87, 88",3,BONTOC-ESPERANZA-BH-1
+Bontoc,Esperanza,BH-2,"Existing - mismatch","Coordinates exceed the database precision","BONTOC 89, 90, 91",3,BONTOC-ESPERANZA-BH-2
+Bontoc,Esperanza,BH-3,"Existing - mismatch","Coordinates exceed the database precision","BONTOC 92, 93, 94",3,BONTOC-ESPERANZA-BH-3
+Bontoc,Hitawos,BH-1,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","BONTOC 20, 21, 22",3,BONTOC-HITAWOS-BH-1
+Bontoc,Hitawos,BH-2,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","BONTOC 23, 24, 25",3,BONTOC-HITAWOS-BH-2
+Bontoc,Hitawos,BH-3,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","BONTOC 26, 27, 28",3,BONTOC-HITAWOS-BH-3
+Bontoc,Mahayahay,BH-1,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","BONTOC 29, 30, 31, 32, 33, 34, 35",7,BONTOC-MAHAYAHAY-BH-1
+Bontoc,Mahayahay,BH-2,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","BONTOC 36, 37, 38, 39, 40, 41, 42",7,BONTOC-MAHAYAHAY-BH-2
+Bontoc,Malbago,BH-1,Hold,"Invalid or partial coordinates in source copy","BONTOC 43, 44, 45, 46, 47, 48, 49, 50, 51, 52",10,
+Bontoc,Malbago,BH-2,Hold,"Invalid or partial coordinates in source copy","BONTOC 53, 54, 55, 56, 57, 58, 59, 60, 61, 62",10,
+Bontoc,Pacu,BH-1,Hold,"Municipality/barangay name did not resolve to one saved PSGC boundary","BONTOC 63, 64, 65, 66, 67, 68, 69",7,
+Bontoc,Pacu,BH-2,Hold,"Municipality/barangay name did not resolve to one saved PSGC boundary","BONTOC 70, 71, 72, 73, 74, 75, 76",7,
+Bontoc,Pangi,BH-1,"Existing - mismatch","Coordinates exceed the database precision","BONTOC 104, 105, 106",3,BONTOC-PANGI-BH-1
+Bontoc,Pangi,BH-2,"Existing - mismatch","Coordinates exceed the database precision","BONTOC 107, 108, 109",3,BONTOC-PANGI-BH-2
+Bontoc,Pangi,BH-3,"Existing - mismatch","Coordinates exceed the database precision","BONTOC 110, 111, 112",3,BONTOC-PANGI-BH-3
+Bontoc,"Santa Cruz",BH-1,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","BONTOC 77, 78, 79",3,BONTOC-SANTA-CRUZ-BH-1
+Bontoc,"Santa Cruz",BH-2,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","BONTOC 80, 81, 82",3,BONTOC-SANTA-CRUZ-BH-2
+Bontoc,"Santa Cruz",BH-3,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","BONTOC 83, 84, 85",3,BONTOC-SANTA-CRUZ-BH-3
+"City Of Maasin","125 Purok Taisay, Mantahan",BH-1,Hold,"Municipality/barangay name did not resolve to one saved PSGC boundary","MAASIN 60, 61, 62, 63, 64, 65, 66, 67, 68, 69",10,
+"City Of Maasin","Galo St.",BH-1,Hold,"Municipality/barangay name did not resolve to one saved PSGC boundary","MAASIN 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134",18,
+"City Of Maasin","Galo St.",BH-2,Hold,"Municipality/barangay name did not resolve to one saved PSGC boundary","MAASIN 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152",18,
+"City Of Maasin","Purok Sambag, Combado",BH-1,Hold,"Municipality/barangay name did not resolve to one saved PSGC boundary","MAASIN 26, 27, 28, 29, 30",5,
+"City Of Maasin","Purok Sambag, Combado",BH-2,Hold,"Municipality/barangay name did not resolve to one saved PSGC boundary","MAASIN 31, 32, 33, 34",4,
+"City Of Maasin","San Jose St., Mantahan",BH-1,Hold,"Municipality/barangay name did not resolve to one saved PSGC boundary","MAASIN 70, 71, 72, 73, 74, 75, 76",7,
+"City of Maasin","Abgao (Pob.)",BH-1,"Existing - mismatch","Coordinates exceed the database precision","MAASIN 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20",19,CITY-OF-MAASIN-ABGAO-POB-BH-1
+"City of Maasin",Asuncion,BH-1,Hold,"No coordinate pair for this borehole","MAASIN 21, 22, 23",3,
+"City of Maasin",Canturing,BH-1,Hold,"No coordinate pair for this borehole","MAASIN 24",1,
+"City of Maasin",Canturing,BH-2,Hold,"No coordinate pair for this borehole","MAASIN 25",1,
+"City of Maasin",Combado,BH-1,Hold,"No coordinate pair for this borehole","MAASIN 113",1,
+"City of Maasin",Lib-og,BH-1,Hold,"No coordinate pair for this borehole","MAASIN 114, 115, 116",3,
+"City of Maasin","Mambajao (Pob.)",BH-1,"Existing - mismatch","Coordinates exceed the database precision","MAASIN 35, 36, 37, 38, 39, 40, 41",7,CITY-OF-MAASIN-MAMBAJAO-POB-BH-1
+"City of Maasin","Mantahan (Pob.)",BH-1,"Existing - mismatch","Workbook coordinates unavailable","MAASIN 42, 43, 44, 45, 51, 52, 53, 54, 55, 56, 57, 58, 59",13,CITY-OF-MAASIN-MANTAHAN-POB-BH-1
+"City of Maasin","Mantahan (Pob.)",BH-2,Hold,"No coordinate pair for this borehole","MAASIN 46, 47, 48, 49, 50",5,
+"City of Maasin","Tagnipa (Pob.)",BH-1,Hold,"No coordinate pair for this borehole","MAASIN 77, 78, 79, 80, 81, 82, 83, 84, 85, 86",10,
+"City of Maasin","Tagnipa (Pob.)",BH-2,Hold,"No coordinate pair for this borehole","MAASIN 87, 88, 89, 90, 91, 92, 93, 94, 95, 96",10,
+"City of Maasin","Tunga-tunga (Pob.)",BH-1,Hold,"No coordinate pair for this borehole","MAASIN 97, 98, 99, 100, 101, 102, 103, 106, 107, 108, 109, 110, 111, 112",14,
+"City of Maasin","Tunga-tunga (Pob.)",BH-2,Hold,"No coordinate pair for this borehole","MAASIN 104, 105",2,
+Hinunangan,Canipaan,BH-1,Hold,"Conflicting workbook coordinates","HINUNANGAN 2, 3, 4, 5, 6, 7, 8, 16, 17, 18",10,
+Hinunangan,Canipaan,BH-2,Hold,"Conflicting workbook coordinates","HINUNANGAN 9, 10, 11, 12, 13, 14, 15, 19, 20, 21",10,
+Hinunangan,Canipaan,BH-3,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","HINUNANGAN 22, 23, 24",3,HINUNANGAN-CANIPAAN-BH-3
+Hinunangan,Nava,BH-1,"Existing - mismatch","Existing and workbook coordinates differ","HINUNANGAN 25, 26, 27, 28, 29, 30, 31",7,HINUNANGAN-NAVA-BH-1
+Hinunangan,Nava,BH-2,"Existing - mismatch","Existing and workbook coordinates differ","HINUNANGAN 32, 33, 34, 35, 36, 37, 38",7,HINUNANGAN-NAVA-BH-2
+Hinunangan,"Nueva Esperanza",BH-1,"Imported on localhost","Stored measurements and coordinates verified against the municipality worksheet","HINUNANGAN 39, 40, 41, 42, 43, 44",6,HINUNANGAN-NUEVA-ESPERANZA-BH-1
+Hinunangan,"Nueva Esperanza",BH-2,"Imported on localhost","Stored measurements and coordinates verified against the municipality worksheet","HINUNANGAN 45, 46, 47, 48, 49, 50",6,HINUNANGAN-NUEVA-ESPERANZA-BH-2
+Hinunangan,"San Pedro Island",BH-1,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","HINUNANGAN 51, 52, 53, 54",4,HINUNANGAN-SAN-PEDRO-ISLAND-BH-1
+Hinunangan,"San Pedro Island",BH-2,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","HINUNANGAN 55, 56, 57, 58",4,HINUNANGAN-SAN-PEDRO-ISLAND-BH-2
+Hinunangan,"Santo Nino Ii",BH-1,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","HINUNANGAN 59, 60, 61",3,HINUNANGAN-SANTO-NINO-II-BH-1
+Hinunangan,"Santo Nino Ii",BH-2,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","HINUNANGAN 62, 63, 64",3,HINUNANGAN-SANTO-NINO-II-BH-2
+Hinunangan,"Santo Nino Ii",BH-3,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","HINUNANGAN 65, 66, 67",3,HINUNANGAN-SANTO-NINO-II-BH-3
+Hinundayan,Amaga,BH-1,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","HINUNDAYAN 1, 2, 3, 4, 5, 6, 7",7,HINUNDAYAN-AMAGA-BH-1
+Hinundayan,Amaga,BH-2,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","HINUNDAYAN 8, 9, 10, 11, 12, 13, 14",7,HINUNDAYAN-AMAGA-BH-2
+Hinundayan,Ambao,BH-1,Hold,"SPT missing or non-integer","HINUNDAYAN 15, 16, 17, 18, 19, 20, 21",7,
+Hinundayan,Ambao,BH-2,Hold,"SPT missing or non-integer","HINUNDAYAN 22, 23, 24, 25, 26, 27, 28",7,
+Hinundayan,Ambao,BH-3,Hold,"SPT missing or non-integer","HINUNDAYAN 29, 30, 31, 32, 33, 34, 35",7,
+Hinundayan,An-an,BH-1,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","HINUNDAYAN 36, 37, 38",3,HINUNDAYAN-AN-AN-BH-1
+Hinundayan,An-an,BH-2,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","HINUNDAYAN 39, 40, 41",3,HINUNDAYAN-AN-AN-BH-2
+Hinundayan,An-an,BH-3,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","HINUNDAYAN 42, 43, 44",3,HINUNDAYAN-AN-AN-BH-3
+Hinundayan,Sagbok,BH-1,Hold,"Coordinates exceed the database precision","HINUNDAYAN 45, 46, 47",3,
+Hinundayan,Sagbok,BH-2,Hold,"Coordinates exceed the database precision","HINUNDAYAN 48, 49, 50",3,
+Hinundayan,Sagbok,BH-3,Hold,"Coordinates exceed the database precision","HINUNDAYAN 51, 52, 53",3,
+Libagon,Kawayan,BH-1,Hold,"Municipality/barangay name did not resolve to one saved PSGC boundary","LIBAGON 1, 2, 3, 4",4,
+Libagon,Kawayan,BH-2,Hold,"Municipality/barangay name did not resolve to one saved PSGC boundary","LIBAGON 5, 6, 7",3,
+Libagon,Magkasag,BH-1,Hold,"SPT missing or non-integer; Overlapping, repeated, or unsupported depths","LIBAGON 8, 9, 13, 14, 15",5,
+Libagon,Magkasag,BH-2,Hold,"Overlapping, repeated, or unsupported depths","LIBAGON 10, 11, 12, 16, 17, 18",6,
+Libagon,Magkasag,BH-3,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","LIBAGON 19, 20, 21",3,LIBAGON-MAGKASAG-BH-3
+Libagon,Nahaong,BH-1,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","LIBAGON 22, 23, 24, 25, 26, 27, 28",7,LIBAGON-NAHAONG-BH-1
+Libagon,Nahaong,BH-2,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","LIBAGON 29, 30, 31, 32, 33, 34, 35",7,LIBAGON-NAHAONG-BH-2
+Libagon,Nahulid,BH-1,Hold,"SPT missing or non-integer; Mixed interval and point depths","LIBAGON 36, 37, 38",3,
+Libagon,Nahulid,BH-2,Hold,"SPT missing or non-integer; Mixed interval and point depths","LIBAGON 39, 40, 41",3,
+Liloan,Calian,BH-1,Hold,"SPT missing or non-integer","LILOAN 1, 2, 3, 4, 5",5,
+Liloan,Calian,BH-2,Hold,"SPT missing or non-integer","LILOAN 6, 7, 8, 9, 10",5,
+Liloan,Calian,BH-3,Hold,"SPT missing or non-integer","LILOAN 11, 12, 13, 14, 15",5,
+Liloan,Caligangan,BH-1,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","LILOAN 16, 17",2,LILOAN-CALIGANGAN-BH-1
+Liloan,Caligangan,BH-2,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","LILOAN 18, 19, 20",3,LILOAN-CALIGANGAN-BH-2
+Liloan,Guintoylan,BH-1,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","LILOAN 21, 22, 23",3,LILOAN-GUINTOYLAN-BH-1
+Liloan,Guintoylan,BH-2,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","LILOAN 24, 25, 26",3,LILOAN-GUINTOYLAN-BH-2
+Liloan,Guintoylan,BH-3,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","LILOAN 27, 28, 29",3,LILOAN-GUINTOYLAN-BH-3
+Liloan,Ilag,BH-1,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","LILOAN 30, 31, 32",3,LILOAN-ILAG-BH-1
+Liloan,Ilag,BH-2,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","LILOAN 33, 34, 35",3,LILOAN-ILAG-BH-2
+Liloan,Ilag,BH-3,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","LILOAN 36, 37, 38",3,LILOAN-ILAG-BH-3
+Liloan,Magaupas,BH-1,Hold,"SPT missing or non-integer","LILOAN 39, 40, 41, 42, 43, 44, 45",7,
+Liloan,Magaupas,BH-2,Hold,"SPT missing or non-integer","LILOAN 46, 47, 48, 49, 50, 51, 52",7,
+Liloan,Magaupas,BH-3,Hold,"SPT missing or non-integer","LILOAN 53, 54, 55, 56, 57, 58, 59",7,
+Liloan,Molopolo,BH-1,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","LILOAN 67, 68, 69, 70, 71, 72, 73",7,LILOAN-MOLOPOLO-BH-1
+Liloan,Molopolo,BH-2,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","LILOAN 74, 75, 76, 77, 78, 79, 80",7,LILOAN-MOLOPOLO-BH-2
+Liloan,"New Malangsa",BH-1,Hold,"Municipality/barangay name did not resolve to one saved PSGC boundary","LILOAN 60, 61",2,
+Liloan,"New Malangsa",BH-2,Hold,"Municipality/barangay name did not resolve to one saved PSGC boundary","LILOAN 62, 63, 64, 65, 66",5,
+Liloan,"San Roque",BH-1,Hold,"Coordinate is outside the assigned barangay polygon","LILOAN 81, 82, 83, 84",4,
+Liloan,"San Roque",BH-2,Hold,"Coordinate is outside the assigned barangay polygon","LILOAN 85, 86",2,
+Macrohon,Aguinaldo,BH-1,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","MACROHON 70, 71, 72",3,MACROHON-AGUINALDO-BH-1
+Macrohon,Aguinaldo,BH-2,Hold,"Coordinate is outside the assigned barangay polygon","MACROHON 73, 74, 75",3,
+Macrohon,Aguinaldo,BH-3,Hold,"Coordinate is outside the assigned barangay polygon","MACROHON 76, 77, 78",3,
+Macrohon,Amparo,BH-1,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","MACROHON 79, 80, 81, 82, 83",5,MACROHON-AMPARO-BH-1
+Macrohon,Amparo,BH-2,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","MACROHON 84, 85, 86, 87",4,MACROHON-AMPARO-BH-2
+Macrohon,Ichon,BH-1,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","MACROHON 88, 89, 90, 91",4,MACROHON-ICHON-BH-1
+Macrohon,Ichon,BH-2,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","MACROHON 92, 93, 94",3,MACROHON-ICHON-BH-2
+Macrohon,Ilihan,BH-1,Hold,"Coordinates exceed the database precision","MACROHON 2, 3",2,
+Macrohon,Ilihan,BH-2,Hold,"Coordinates exceed the database precision","MACROHON 4, 5",2,
+Macrohon,Laray,BH-1,Hold,"No coordinate pair for this borehole","MACROHON 95, 96, 97, 98, 99, 100, 101",7,
+Macrohon,Laray,BH-2,Hold,"No coordinate pair for this borehole","MACROHON 102, 103, 104, 105, 106, 107, 108",7,
+Macrohon,Macrohon,BH-1,Hold,"Municipality/barangay name did not resolve to one saved PSGC boundary","MACROHON 6, 7",2,
+Macrohon,Macrohon,BH-2,Hold,"Municipality/barangay name did not resolve to one saved PSGC boundary","MACROHON 8, 9",2,
+Macrohon,Molopolo,BH-1,Hold,"SPT missing or non-integer","MACROHON 10",1,
+Macrohon,Molopolo,BH-2,Hold,"SPT missing or non-integer","MACROHON 11",1,
+Macrohon,Rizal,BH-1,Hold,"SPT missing or non-integer","MACROHON 12, 13, 14, 15",4,
+Macrohon,Rizal,BH-2,Hold,"SPT missing or non-integer","MACROHON 16, 17, 18, 19",4,
+Macrohon,"San Isidro",BH-1,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","MACROHON 20, 21, 22, 23, 24, 25",6,MACROHON-SAN-ISIDRO-BH-1
+Macrohon,"San Isidro",BH-2,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","MACROHON 26, 27, 28, 29, 30, 31, 32",7,MACROHON-SAN-ISIDRO-BH-2
+Macrohon,"San Joaquin",BH-1,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","MACROHON 33, 34, 35, 36, 37, 38, 39",7,MACROHON-SAN-JOAQUIN-BH-1
+Macrohon,"San Joaquin",BH-2,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","MACROHON 40, 41, 42, 43, 44, 45, 46",7,MACROHON-SAN-JOAQUIN-BH-2
+Macrohon,"San Roque",BH-1,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","MACROHON 47",1,MACROHON-SAN-ROQUE-BH-1
+Macrohon,"San Roque",BH-2,Hold,"Coordinate is outside the assigned barangay polygon","MACROHON 48",1,
+Macrohon,"Santolan-brgy. Ichon",BH-1,Hold,"Municipality/barangay name did not resolve to one saved PSGC boundary","MACROHON 109, 110, 111, 112, 113, 114, 115, 116, 117, 118",10,
+Macrohon,"Santolan-brgy. Ichon",BH-2,Hold,"Municipality/barangay name did not resolve to one saved PSGC boundary","MACROHON 119, 120, 121, 122, 123, 124, 125, 126, 127, 128",10,
+Macrohon,Sindangan,BH-1,Hold,"SPT missing or non-integer","MACROHON 49, 50, 51, 52",4,
+Macrohon,Sindangan,BH-2,Hold,"SPT missing or non-integer","MACROHON 53, 54, 55, 56",4,
+Macrohon,"Villa Jacinta",BH-1,Hold,"Municipality/barangay name did not resolve to one saved PSGC boundary","MACROHON 57, 58, 59, 60, 61, 62",6,
+Macrohon,"Villa Jacinta",BH-2,Hold,"Municipality/barangay name did not resolve to one saved PSGC boundary","MACROHON 63, 64, 65, 66, 67, 68, 69",7,
+Malitbog,Abgao,BH-1,Hold,"Coordinate is outside the assigned barangay polygon","MALITBOG 2, 3, 4, 5, 6, 7, 8",7,
+Malitbog,Abgao,BH-2,Hold,"SPT missing or non-integer","MALITBOG 9, 10, 11, 12, 13, 14, 15",7,
+Malitbog,Abgao,BH-3,Hold,"SPT missing or non-integer","MALITBOG 16, 17, 18, 19, 20, 21, 22",7,
+Malitbog,Cocepcion,BH-1,Hold,"Municipality/barangay name did not resolve to one saved PSGC boundary","MALITBOG 23, 24",2,
+Malitbog,Cocepcion,BH-2,Hold,"Municipality/barangay name did not resolve to one saved PSGC boundary","MALITBOG 25, 26",2,
+Malitbog,Kauswagan,BH-1,Hold,"SPT missing or non-integer","MALITBOG 41, 42, 43, 44, 45, 46, 47",7,
+Malitbog,Kauswagan,BH-2,Hold,"SPT missing or non-integer","MALITBOG 48, 49, 50, 51, 52, 53, 54",7,
+Malitbog,"San Vicente",BH-1,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","MALITBOG 27, 28, 29, 30, 31, 32, 33",7,MALITBOG-SAN-VICENTE-BH-1
+Malitbog,"San Vicente",BH-2,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","MALITBOG 34, 35, 36, 37, 38, 39, 40",7,MALITBOG-SAN-VICENTE-BH-2
+Malitbog,Tigbawan,BH-1,Hold,"Municipality/barangay name did not resolve to one saved PSGC boundary","MALITBOG 55, 56, 57, 58, 59, 60, 61, 62, 63, 64",10,
+Malitbog,Tigbawan,BH-2,Hold,"Municipality/barangay name did not resolve to one saved PSGC boundary","MALITBOG 65, 66, 67, 68, 69, 70, 71, 72, 73, 74",10,
+"Padre Burgos",Dinahugan,BH-1,Hold,"Coordinate is outside the assigned barangay polygon","PADRE BURGOS 20, 21, 22, 23, 24, 25, 26, 27, 28, 29",10,
+"Padre Burgos",Dinahugan,BH-2,"Existing - mismatch","Invalid or partial coordinates in source copy","PADRE BURGOS 30, 31, 32, 33, 34, 35, 36, 37, 38, 39",10,PADRE-BURGOS-DINAHUGAN-BH-2
+"Padre Burgos",Lungsodaan,BH-1,Hold,"Overlapping, repeated, or unsupported depths","PADRE BURGOS 11, 12, 13, 14, 15, 16, 17",7,
+"Padre Burgos",Lungsodaan,BH-2,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","PADRE BURGOS 18, 19",2,PADRE-BURGOS-LUNGSODAAN-BH-2
+"Padre Burgos","Santo Rosario",BH-1,"Existing - mismatch","Coordinates exceed the database precision","PADRE BURGOS 2, 3, 4",3,PADRE-BURGOS-SANTO-ROSARIO-BH-1
+"Padre Burgos","Santo Rosario",BH-2,"Existing - mismatch","Coordinates exceed the database precision","PADRE BURGOS 5, 6, 7",3,PADRE-BURGOS-SANTO-ROSARIO-BH-2
+"Padre Burgos","Santo Rosario",BH-3,"Existing - mismatch","Coordinates exceed the database precision","PADRE BURGOS 8, 9, 10",3,PADRE-BURGOS-SANTO-ROSARIO-BH-3
+Pintuyan,Cogon,BH-1,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","PINTUYAN 3, 4, 5",3,PINTUYAN-COGON-BH-1
+Pintuyan,Cogon,BH-2,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","PINTUYAN 6, 7, 8",3,PINTUYAN-COGON-BH-2
+Pintuyan,Cogon,BH-3,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","PINTUYAN 9, 10, 11",3,PINTUYAN-COGON-BH-3
+Pintuyan,Manglit,BH-1,"Existing - mismatch","Coordinates exceed the database precision","PINTUYAN 12, 13, 14",3,PINTUYAN-MANGLIT-BH-1
+Pintuyan,Manglit,BH-2,"Existing - mismatch","Coordinates exceed the database precision","PINTUYAN 15, 16, 17",3,PINTUYAN-MANGLIT-BH-2
+Pintuyan,Manglit,BH-3,"Existing - mismatch","Coordinates exceed the database precision","PINTUYAN 18, 19, 20",3,PINTUYAN-MANGLIT-BH-3
+Pintuyan,Pintuyan,BH-1,Hold,"Municipality/barangay name did not resolve to one saved PSGC boundary","PINTUYAN 1",1,
+Pintuyan,Pintuyan,BH-2,Hold,"Municipality/barangay name did not resolve to one saved PSGC boundary","PINTUYAN 2",1,
+"Saint Bernard",Atuyan,BH-1,Hold,"No coordinate pair for this borehole","SAINT BERNARD 1, 2, 3",3,
+"Saint Bernard",Atuyan,BH-2,Hold,"No coordinate pair for this borehole","SAINT BERNARD 4, 5, 6",3,
+"Saint Bernard",Atuyan,BH-3,Hold,"No coordinate pair for this borehole","SAINT BERNARD 7, 8, 9",3,
+"Saint Bernard",Ayahag,BH-1,Hold,"No coordinate pair for this borehole","SAINT BERNARD 10, 11, 12, 13, 14, 15, 16",7,
+"Saint Bernard",Ayahag,BH-2,Hold,"No coordinate pair for this borehole","SAINT BERNARD 17, 18, 19, 20, 21, 22, 23",7,
+"Saint Bernard",Carnaga,BH-1,Hold,"No coordinate pair for this borehole","SAINT BERNARD 24, 25, 26",3,
+"Saint Bernard",Carnaga,BH-2,Hold,"No coordinate pair for this borehole","SAINT BERNARD 27, 28, 29",3,
+"Saint Bernard",Catmon,BH-1,Hold,"Coordinates exceed the database precision","SAINT BERNARD 30, 31, 32, 33, 34, 35, 36, 37, 38",9,
+"Saint Bernard",Catmon,BH-2,Hold,"Coordinates exceed the database precision","SAINT BERNARD 39, 40, 41, 42, 43, 44, 45",7,
+"Saint Bernard",Catmon,BH-3,Hold,"Coordinates exceed the database precision","SAINT BERNARD 46, 47, 48, 49, 50, 51, 52",7,
+"Saint Bernard",Guinsaugon,BH-1,Hold,"No coordinate pair for this borehole","SAINT BERNARD 53, 54, 55",3,
+"Saint Bernard",Guinsaugon,BH-2,Hold,"No coordinate pair for this borehole","SAINT BERNARD 56, 57, 58",3,
+"Saint Bernard",Himos-onan,BH-1,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","SAINT BERNARD 59, 60, 61, 62, 63, 64, 65",7,SAINT-BERNARD-HIMOS-ONAN-BH-1
+"Saint Bernard",Laca,BH-1,Hold,"Municipality/barangay name did not resolve to one saved PSGC boundary","SAINT BERNARD 112, 113",2,
+"Saint Bernard",Laca,BH-2,Hold,"Municipality/barangay name did not resolve to one saved PSGC boundary","SAINT BERNARD 114",1,
+"Saint Bernard",Mahayahay,BH-1,Hold,"No coordinate pair for this borehole","SAINT BERNARD 66, 67, 68",3,
+"Saint Bernard",Mahayahay,BH-2,Hold,"No coordinate pair for this borehole","SAINT BERNARD 69, 70, 71",3,
+"Saint Bernard",Mahayahay,BH-3,Hold,"No coordinate pair for this borehole","SAINT BERNARD 72, 73, 74",3,
+"Saint Bernard",Panian,BH-1,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","SAINT BERNARD 75, 76, 77",3,SAINT-BERNARD-PANIAN-BH-1
+"Saint Bernard",Panian,BH-2,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","SAINT BERNARD 78, 79, 80",3,SAINT-BERNARD-PANIAN-BH-2
+"Saint Bernard",Panian,BH-3,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","SAINT BERNARD 81, 82, 83",3,SAINT-BERNARD-PANIAN-BH-3
+"Saint Bernard","San Isidro",BH-1,Hold,"No coordinate pair for this borehole","SAINT BERNARD 84, 85, 86, 87",4,
+"Saint Bernard","San Isidro",BH-2,Hold,"No coordinate pair for this borehole","SAINT BERNARD 88, 89, 90, 91",4,
+"Saint Bernard","Tambis L",BH-1,Hold,"Municipality/barangay name did not resolve to one saved PSGC boundary","SAINT BERNARD 92, 93, 94, 95, 96, 97, 98",7,
+"Saint Bernard","Tambis L",BH-2,Hold,"Municipality/barangay name did not resolve to one saved PSGC boundary","SAINT BERNARD 99, 100, 101, 102, 103, 104, 105",7,
+"Saint Bernard","Tambis Ll",BH-1,Hold,"Municipality/barangay name did not resolve to one saved PSGC boundary","SAINT BERNARD 106, 107, 108",3,
+"Saint Bernard","Tambis Ll",BH-2,Hold,"Municipality/barangay name did not resolve to one saved PSGC boundary","SAINT BERNARD 109, 110, 111",3,
+"San Francisco","Central (Pob.)",BH-1,"Existing - mismatch","Coordinates exceed the database precision","SAN FRANCISCO 1, 2, 3",3,SAN-FRANCISCO-CENTRAL-POB-BH-1
+"San Francisco","Central (Pob.)",BH-2,"Existing - mismatch","Coordinates exceed the database precision","SAN FRANCISCO 4, 5, 6",3,SAN-FRANCISCO-CENTRAL-POB-BH-2
+"San Francisco","Central (Pob.)",BH-3,"Existing - mismatch","Coordinates exceed the database precision","SAN FRANCISCO 7, 8, 9",3,SAN-FRANCISCO-CENTRAL-POB-BH-3
+"San Juan",Pong-oy,BH-1,Hold,"Coordinates exceed the database precision","SAN JUAN 10",1,
+"San Juan",Pong-oy,BH-2,Hold,"Coordinates exceed the database precision","SAN JUAN 11",1,
+"San Juan",Pong-oy,BH-3,Hold,"Coordinates exceed the database precision","SAN JUAN 12",1,
+"San Juan","Santa Filomena",BH-1,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","SAN JUAN 1, 2, 3",3,SAN-JUAN-SANTA-FILOMENA-BH-1
+"San Juan","Santa Filomena",BH-2,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","SAN JUAN 4, 5, 6",3,SAN-JUAN-SANTA-FILOMENA-BH-2
+"San Juan","Santa Filomena",BH-3,Hold,"Invalid or partial coordinates in source copy","SAN JUAN 7, 8, 9",3,
+"San Ricardo",Benit,BH-1,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","SAN RICARDO 1, 2, 3",3,SAN-RICARDO-BENIT-BH-1
+"San Ricardo",Benit,BH-2,Hold,"Coordinate is outside the assigned barangay polygon","SAN RICARDO 4, 5, 6, 7",4,
+"San Ricardo",Poblacion,BH-1,Hold,"Overlapping, repeated, or unsupported depths","SAN RICARDO 8, 9, 10, 11, 12, 13, 14",7,
+"San Ricardo",Poblacion,BH-2,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","SAN RICARDO 15, 16",2,SAN-RICARDO-POBLACION-BH-2
+Silago,Awayon,BH-1,Hold,"Municipality/barangay name did not resolve to one saved PSGC boundary","SILAGO 23, 24, 25",3,
+Silago,Awayon,BH-2,Hold,"Municipality/barangay name did not resolve to one saved PSGC boundary","SILAGO 26, 27, 28",3,
+Silago,Awayon,BH-3,Hold,"Municipality/barangay name did not resolve to one saved PSGC boundary","SILAGO 29, 30, 31",3,
+Silago,Katipunan,BH-1,Hold,"SPT missing or non-integer","SILAGO 9, 10, 11, 12, 13, 14, 15",7,
+Silago,Katipunan,BH-2,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","SILAGO 16, 17, 18, 19, 20, 21, 22",7,SILAGO-KATIPUNAN-BH-2
+Silago,Lagoma,BH-1,Hold,"Municipality/barangay name did not resolve to one saved PSGC boundary","SILAGO 1, 2, 3, 4, 5, 6",6,
+Silago,Mercedes,BH-1,"Existing - mismatch","Coordinates exceed the database precision","SILAGO 7, 32",2,SILAGO-MERCEDES-BH-1
+Silago,Mercedes,BH-2,"Existing - mismatch","Coordinates exceed the database precision","SILAGO 8, 33",2,SILAGO-MERCEDES-BH-2
+Sogod,Concepcion,BH-1,"Existing - mismatch","Coordinates exceed the database precision","SOGOD 14, 15, 16",3,SOGOD-CONCEPCION-BH-1
+Sogod,Concepcion,BH-2,Hold,"Coordinates exceed the database precision","SOGOD 17, 18, 19",3,
+Sogod,Concepcion,BH-3,"Existing - mismatch","Coordinates exceed the database precision","SOGOD 20, 21, 22",3,SOGOD-CONCEPCION-BH-3
+Sogod,Kanangkaan,BH-1,Hold,"Coordinates exceed the database precision","SOGOD 1, 2, 5, 6, 7",5,
+Sogod,Kanangkaan,BH-2,Hold,"Coordinates exceed the database precision","SOGOD 3, 4, 8, 9, 10",5,
+Sogod,Kanangkaan,BH-3,"Existing - mismatch","Coordinates exceed the database precision","SOGOD 11, 12, 13",3,SOGOD-KANANGKAAN-BH-3
+Sogod,Libas,BH-1,Hold,"Coordinate is outside the assigned barangay polygon","SOGOD 45, 46, 47",3,
+Sogod,Libas,BH-2,Hold,"Coordinate is outside the assigned barangay polygon","SOGOD 48, 49, 50",3,
+Sogod,Libas,BH-3,Hold,"Coordinate is outside the assigned barangay polygon","SOGOD 51, 52, 53",3,
+Sogod,Magatas,BH-1,Hold,"Invalid or partial coordinates in source copy","SOGOD 23, 24, 25",3,
+Sogod,Magatas,BH-2,Hold,"SPT missing or non-integer","SOGOD 26, 27, 28, 29",4,
+Sogod,"Pandan-san Miguel",BH-1,Hold,"Municipality/barangay name did not resolve to one saved PSGC boundary","SOGOD 30, 31, 32, 33, 34",5,
+Sogod,"Pandan-san Miguel",BH-2,Hold,"Municipality/barangay name did not resolve to one saved PSGC boundary","SOGOD 35, 36, 37, 38, 39",5,
+Sogod,"Pandan-san Miguel",BH-3,Hold,"Municipality/barangay name did not resolve to one saved PSGC boundary","SOGOD 40, 41, 42, 43, 44",5,
+"Tomas Oppus",Cabascan,BH-1,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","TOMAS OPPUS 1, 2, 3, 4, 5",5,TOMAS-OPPUS-CABASCAN-BH-1
+"Tomas Oppus",Cabascan,BH-2,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","TOMAS OPPUS 6, 7, 8, 9, 10",5,TOMAS-OPPUS-CABASCAN-BH-2
+"Tomas Oppus",Carnaga,BH-1,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","TOMAS OPPUS 11, 12",2,TOMAS-OPPUS-CARNAGA-BH-1
+"Tomas Oppus",Carnaga,BH-2,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","TOMAS OPPUS 13, 14",2,TOMAS-OPPUS-CARNAGA-BH-2
+"Tomas Oppus",Carnaga,BH-3,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","TOMAS OPPUS 15, 16",2,TOMAS-OPPUS-CARNAGA-BH-3
+"Tomas Oppus",Hinagtikan,BH-1,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","TOMAS OPPUS 29, 30, 31",3,TOMAS-OPPUS-HINAGTIKAN-BH-1
+"Tomas Oppus",Hinagtikan,BH-2,Hold,"Coordinate is outside the assigned barangay polygon","TOMAS OPPUS 32, 33, 34",3,
+"Tomas Oppus",Maslog,BH-1,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","TOMAS OPPUS 17, 18, 19",3,TOMAS-OPPUS-MASLOG-BH-1
+"Tomas Oppus",Maslog,BH-2,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","TOMAS OPPUS 20, 21, 22",3,TOMAS-OPPUS-MASLOG-BH-2
+"Tomas Oppus",Rizal,BH-1,Hold,"Coordinate is outside the assigned barangay polygon","TOMAS OPPUS 23, 24, 25",3,
+"Tomas Oppus",Rizal,BH-2,Hold,"Coordinate is outside the assigned barangay polygon","TOMAS OPPUS 26, 27, 28",3,
+"Tomas Oppus","San Isidro",BH-1,"Existing - verified","Coordinates and all saved measured layers match a workbook copy","TOMAS OPPUS 35, 36, 37, 38, 39, 40, 41",7,TOMAS-OPPUS-SAN-ISIDRO-BH-1
+"Tomas Oppus","San Isidro",BH-2,Hold,"Invalid or partial coordinates in source copy","TOMAS OPPUS 42, 43, 44, 45, 46, 47, 48",7,

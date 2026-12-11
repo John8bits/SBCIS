@@ -19,6 +19,9 @@ $bodyClass = 'compiled-data-page';
 $extraHead = '<link rel="stylesheet" href="../../src/css/compiled-data.css?v=' . filemtime(__DIR__ . '/../../src/css/compiled-data.css') . '"><script src="../../src/js/compiled-data.js?v=' . filemtime(__DIR__ . '/../../src/js/compiled-data.js') . '" defer></script>';
 $data = ['search' => '', 'municipality' => '', 'sort' => 'municipality', 'direction' => 'ASC', 'pageSize' => 25, 'page' => 1, 'pages' => 1, 'total' => 0, 'rows' => []];
 $municipalities = $sheets = [];
+$workbookSheets = [];
+$navigationSheets = [];
+$showWorkbookSummary = false;
 $detail = $sheet = $preview = $error = $loadError = null;
 $notice = $_SESSION['compiled_notice'] ?? null;
 unset($_SESSION['compiled_notice']);
@@ -35,13 +38,21 @@ try {
     $sheets = $service->sheets();
     $id = filter_var($_GET['sheet_id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
     $legacy = is_string($_GET['sheet'] ?? null) ? $_GET['sheet'] : '';
+    $workbookSheets = array_filter($sheets, static fn (array $item): bool => str_starts_with($item['sheet_key'], 'muni-'));
+    $navigationSheets = $sheets;
+    if ($workbookSheets) {
+        $navigationSheets = $workbookSheets + array_filter($sheets, static fn (array $item): bool =>
+            !in_array($item['sheet_key'], ['Sheet3', 'dp 1', 'Consolidation'], true) &&
+            !str_ends_with($item['sheet_label'], ' (previous import)'));
+    }
+    $showWorkbookSummary = $workbookSheets && !$id && $legacy === '' && $scope === '';
     foreach ($sheets as $candidate) {
         if (($id && (int) $candidate['sheet_id'] === $id) || (!$id && $candidate['sheet_key'] === $legacy)) {
             $sheet = $candidate;
             break;
         }
     }
-    if (!$id && !$sheet) $sheet = $sheets[0] ?? null;
+    if (!$id && !$sheet && !$showWorkbookSummary) $sheet = ($workbookSheets ? reset($workbookSheets) : ($sheets[0] ?? null));
     if ($id && !$sheet) {
         http_response_code(404);
         $error = 'This sheet could not be found. Choose another sheet from the list.';
@@ -49,7 +60,7 @@ try {
     if (!$error && $scope !== '' && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET' &&
         (!$sheet || mb_stripos($sheet['sheet_label'], $scope) === false)) {
         $sheet = null;
-        foreach ($sheets as $candidate) {
+        foreach ($navigationSheets as $candidate) {
             if (mb_stripos($candidate['sheet_label'], $scope) !== false) {
                 $sheet = $candidate;
                 break;
@@ -95,8 +106,15 @@ $query = static function (array $overrides = []) use ($data, $sheet, $scope): st
         'sort' => $data['sort'], 'dir' => $data['direction'], 'page_size' => $data['pageSize'], 'page' => $data['page'],
     ], $overrides));
 };
+$workbookSheet = $sheet && str_starts_with($sheet['sheet_key'], 'muni-');
 $headings = CompiledDataImport::COLUMNS;
-$visibleSheets = array_filter($sheets, static fn (array $entry): bool => $scope === '' || mb_stripos($entry['sheet_label'], $scope) !== false);
+if ($workbookSheet) {
+    $allowable = in_array($sheet['source_worksheet'], ['MACROHON', 'MALITBOG'], true);
+    $headings['bearing_capacity_kpa'] = $allowable ? 'Allowable SBC (kPa)' : 'SBC (kPa)';
+    $headings['foundation_condition'] = $allowable ? 'Foundation Condition' : 'Foundation Condition / Foundation Type';
+}
+$hasSourceNumber = $workbookSheet && !in_array($sheet['source_worksheet'], ['ANAHAWAN', 'HINUNDAYAN', 'LILOAN', 'PADRE BURGOS', 'SAINT BERNARD', 'SAN FRANCISCO'], true);
+$visibleSheets = array_filter($navigationSheets, static fn (array $entry): bool => $scope === '' || mb_stripos($entry['sheet_label'], $scope) !== false);
 require __DIR__ . '/overview_shell.php';
 ?>
 <section class="compiled-page" aria-label="Compiled data">
@@ -109,6 +127,7 @@ require __DIR__ . '/overview_shell.php';
     <?php if (!$loadError): ?>
     <section class="compiled-sheets" aria-label="Sheets">
         <div class="compiled-sheet-bar"><nav class="compiled-tabs" aria-label="Compiled data sheets">
+            <?php if ($workbookSheets): ?><a href="compiled_data.php"<?= $showWorkbookSummary ? ' class="active" aria-current="page"' : '' ?>>Summary of Borehole Records</a><?php endif; ?>
             <?php foreach ($visibleSheets as $entry): $selected = $sheet && $entry['sheet_id'] === $sheet['sheet_id']; ?>
             <a href="?<?= $escape(http_build_query(['sheet_id' => $entry['sheet_id'], 'sheet_search' => $scope])) ?>"<?= $selected ? ' class="active" aria-current="page"' : '' ?>><?= $escape($entry['sheet_label']) ?></a>
             <?php endforeach; ?>
@@ -126,6 +145,20 @@ require __DIR__ . '/overview_shell.php';
     </section>
     <?php require __DIR__ . '/compiled_data_manage.php'; ?>
     <?php endif; ?>
+    <?php if ($showWorkbookSummary && !$loadError): ?>
+    <section class="compiled-table-card compiled-workbook" aria-label="Summary of Borehole Records">
+        <div class="compiled-table-head"><div><strong>Summary of Borehole Records</strong></div></div>
+        <p class="compiled-workbook-note">Counts are from the Excel summary. Select a municipality to view its verified imported measurements.</p>
+        <div class="compiled-scroll"><table class="ov-table compiled-workbook-summary">
+            <thead><tr><th scope="col">Municipality</th><th scope="col">No. of Barangays Covered</th><th scope="col">Total Boreholes</th></tr></thead>
+            <tbody><?php foreach ($workbookSheets as $entry): ?><tr>
+                <th scope="row"><a href="?sheet_id=<?= (int) $entry['sheet_id'] ?>"><?= $escape($entry['sheet_label']) ?></a></th>
+                <td><?= (int) $entry['workbook_barangays'] ?></td><td><?= (int) $entry['workbook_boreholes'] ?></td>
+            </tr><?php endforeach; ?></tbody>
+            <tfoot><tr><th scope="row">TOTAL</th><td><?= array_sum(array_column($workbookSheets, 'workbook_barangays')) ?></td><td><?= array_sum(array_column($workbookSheets, 'workbook_boreholes')) ?></td></tr></tfoot>
+        </table></div>
+    </section>
+    <?php endif; ?>
     <?php if ($sheet && !$loadError): ?>
     <?php if ($detail): ?>
     <dialog class="compiled-dialog compiled-detail-dialog" aria-labelledby="compiled-detail-title" open data-initial-open>
@@ -136,7 +169,7 @@ require __DIR__ . '/overview_shell.php';
         <div class="compiled-dialog-actions"><a class="ov-button secondary" href="<?= $escape($query(['record' => null])) ?>" data-close-dialog>Close details</a></div>
     </dialog>
     <?php endif; ?>
-    <section class="compiled-table-card" aria-label="<?= $escape($sheet['sheet_label']) ?> records">
+    <section class="compiled-table-card<?= $workbookSheet ? ' compiled-workbook' : '' ?>" aria-label="<?= $escape($sheet['sheet_label']) ?> records">
         <div class="compiled-table-head"><div><strong><?= $escape($sheet['sheet_label']) ?> records</strong><?php if ($sheet['imported_at']): ?><span>Last imported <?= $escape(substr($sheet['imported_at'], 0, 16)) ?> UTC</span><?php endif; ?></div><span><?= number_format((int) $sheet['record_count']) ?> total</span></div>
         <form class="compiled-filters" method="get" role="search">
             <input type="hidden" name="sheet_id" value="<?= (int) $sheet['sheet_id'] ?>">
@@ -147,16 +180,18 @@ require __DIR__ . '/overview_shell.php';
             <button type="submit" class="ov-button">Apply</button><a class="ov-button secondary" href="<?= $escape($query(['search' => '', 'municipality' => '', 'page' => 1])) ?>">Reset Filters</a>
         </form>
         <div class="compiled-scroll"><table class="ov-table">
-            <thead><tr><?php foreach ($headings as $key => $heading): ?>
+            <thead><tr><?php if ($hasSourceNumber): ?><th scope="col">No.</th><?php endif; ?><?php foreach ($headings as $key => $heading): ?>
+                <?php if ($workbookSheet && $key === 'borehole_id'): ?><th scope="col"><?= $allowable ? 'Projects' : 'Project' ?></th><?php endif; ?>
                 <?php $nextDir = $data['sort'] === $key && $data['direction'] === 'ASC' ? 'DESC' : 'ASC'; ?>
                 <th scope="col" <?= $data['sort'] === $key ? 'aria-sort="' . ($data['direction'] === 'ASC' ? 'ascending' : 'descending') . '"' : '' ?>><a href="<?= $escape($query(['sort' => $key, 'dir' => $nextDir, 'page' => 1, 'record' => null])) ?>"><?= $escape($heading) ?><span aria-hidden="true"><?= $data['sort'] === $key ? ($data['direction'] === 'ASC' ? ' ↑' : ' ↓') : ' ↕' ?></span></a></th>
-            <?php endforeach; ?><th scope="col">Details</th></tr></thead>
+            <?php endforeach; ?><?php if (!$workbookSheet): ?><th scope="col">Details</th><?php endif; ?></tr></thead>
             <tbody><?php foreach ($data['rows'] as $row): ?><tr>
-                <td><?= $escape($row['municipality']) ?></td><td><?= $escape($row['barangay']) ?></td><td><strong><?= $escape($row['borehole_id']) ?></strong></td>
+                <?php if ($hasSourceNumber): ?><td><?= $escape($row['source_number'] ?? '') ?></td><?php endif; ?>
+                <td><?= $escape($row['municipality']) ?></td><td><?= $escape($row['barangay']) ?></td><?php if ($workbookSheet): ?><td><?= $escape($row['source_project'] ?? '') ?></td><?php endif; ?><td><?php if ($workbookSheet): ?><a class="compiled-record-link" href="<?= $escape($query(['record' => $row['compiled_id']])) ?>#compiled-detail-title"><?= $escape($row['borehole_id']) ?></a><?php else: ?><strong><?= $escape($row['borehole_id']) ?></strong><?php endif; ?></td>
                 <td><?= $escape($row['latitude']) ?></td><td><?= $escape($row['longitude']) ?></td>
                 <td><?= $escape($row['depth_m']) ?></td><td><?= $escape($row['soil_classification']) ?></td><td><?= $escape($row['spt_n_value']) ?></td>
                 <td><?= $escape($row['bearing_capacity_kpa']) ?></td><td class="compiled-foundation"><?= $escape($row['foundation_condition']) ?></td>
-                <td><a class="compiled-view" href="<?= $escape($query(['record' => $row['compiled_id']])) ?>#compiled-detail-title">View Details</a></td>
+                <?php if (!$workbookSheet): ?><td><a class="compiled-view" href="<?= $escape($query(['record' => $row['compiled_id']])) ?>#compiled-detail-title">View Details</a></td><?php endif; ?>
             </tr><?php endforeach; ?></tbody>
         </table></div>
         <?php if (!$error && !$data['rows']): ?><div class="compiled-empty"><i class="fa-regular fa-folder-open" aria-hidden="true"></i><strong>No records found</strong><p><?= $data['search'] !== '' || $data['municipality'] !== '' ? 'Try another search or reset the filters.' : 'This sheet has no records yet.' ?></p></div><?php endif; ?>
