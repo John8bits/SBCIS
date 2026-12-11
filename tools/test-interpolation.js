@@ -30,6 +30,8 @@ const absent = {status:'unavailable',result:null};
 const adminStatus = status => ({status, eligible_count:0,excluded_count:2,exclusion_reasons:{outside_study_boundary:2},
     outside_borehole_count:2,source_hash:'fixture',variable:null,method:null,last_generated_at:null});
 (async () => {
+    const legendElements = new Map(['#gisSurfaceLegend','#gisSurfaceLegendMin','#gisSurfaceLegendMax','#gisSurfaceLegendUnit','#gisSurfaceGradient'].map(key => [key,new Element()]));
+    global.document = { querySelector: key => legendElements.get(key) || null, createElement: () => new Element() };
     const root = new Element(); root.dataset.mode = 'public';
     const viewer = new Interpolation(map,{root});
     const old = requests.shift();
@@ -49,9 +51,6 @@ const adminStatus = status => ({status, eligible_count:0,excluded_count:2,exclus
     assert.ok(viewer.element('legend').textContent.includes('Surface range: 0–10 test units'));
     assert.equal(viewer.surfaceColor(5), '#d73027', 'Server-owned classification color is applied');
     assert.equal(viewer.classification(null), null, 'Missing value classified as zero');
-    const legendElements = new Map(['#gisSurfaceLegend','#gisSurfaceLegendMin','#gisSurfaceLegendMax','#gisSurfaceLegendUnit','#gisSurfaceGradient'].map(key => [key,new Element()]));
-    global.document = { querySelector: key => legendElements.get(key) || null, createElement: () => new Element() };
-    viewer.updateFloatingLegend(published.result.legend);
     const category = legendElements.get('#gisSurfaceGradient').children[0];
     assert.equal(category.children[0].style.backgroundColor, '#d73027', 'Legend swatch differs from map category');
     assert.ok(category.children[1].textContent.includes('< 100'), 'Legend hides fixed classification threshold');

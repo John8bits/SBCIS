@@ -365,7 +365,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (!layers.length) content.textContent = 'Not recorded';
             if (layers.length > 1) {
                 content.setAttribute('role', 'list');
-                content.setAttribute('aria-label', 'Soil types by layer');
+                content.setAttribute('aria-label', 'Saved measurements by depth');
                 content.tabIndex = 0;
             }
             layers.forEach((layer, index) => {
@@ -375,20 +375,22 @@ document.addEventListener('DOMContentLoaded', async () => {
                     ? type + ' (' + classification + ')' : type || classification || 'Not recorded';
                 const row = document.createElement('div');
                 row.className = 'gis-popup-soil-layer';
-                let label = '';
-                if (layers.length > 1) {
-                    row.setAttribute('role', 'listitem');
-                    label = 'Layer ' + (layer.layer_number ?? index + 1);
-                    const depths = [layer.depth_from_m, layer.depth_to_m];
-                    if (depths.every(value => value !== null && value !== undefined && String(value).trim() !== '' && Number.isFinite(Number(value)))) {
-                        label += ' (' + depths.map(value => Number(value).toLocaleString()).join('–') + ' m)';
-                    }
-                    label += ': ';
-                }
-                row.textContent = label + soil;
+                if (layers.length > 1) row.setAttribute('role', 'listitem');
+                const details = document.createElement('span');
+                details.textContent = `Layer ${layer.layer_number ?? index + 1} (${depthInterval(layer)}) · ${soil}`;
+                const measurements = document.createElement('span');
+                measurements.textContent = 'SPT N-value ' + (layer.spt_n_value ?? 'not recorded') +
+                    ' · Bearing capacity ' + formatMetric(layer.bearing_capacity_kpa, 'kPa');
+                row.append(details, measurements);
                 content.append(row);
             });
             return content;
+        }
+
+        function depthInterval(layer) {
+            const depths = [layer.depth_from_m, layer.depth_to_m];
+            return depths.every(value => value != null && String(value).trim() !== '' && Number.isFinite(Number(value)))
+                ? depths.map(value => Number(value).toLocaleString()).join('–') + ' m' : 'depth not recorded';
         }
 
         function boreholePopup(borehole) {
@@ -399,15 +401,16 @@ document.addEventListener('DOMContentLoaded', async () => {
             const title = document.createElement('h3');
             title.textContent = borehole.borehole_code || 'Borehole';
             const location = document.createElement('p');
-            location.textContent = [borehole.barangay_name, borehole.municipality_name].filter(Boolean).join(', ') || 'Southern Leyte';
+            const place = [borehole.barangay_name, borehole.municipality_name].filter(Boolean).join(', ') || 'Southern Leyte';
+            location.textContent = 'Measured borehole · ' + place;
             const grid = document.createElement('div');
             grid.className = 'soil-popup-grid';
             const values = [
                 ['Coordinates', Number(borehole.latitude).toFixed(5) + ', ' + Number(borehole.longitude).toFixed(5)],
                 ['Depth', formatMetric(borehole.borehole_depth_m, 'm')],
-                ['SPT N-value', firstLayer?.spt_n_value ?? 'Not recorded'],
-                ['Bearing capacity', formatMetric(window.SBCIS_BEARING_CAPACITY.boreholeValue(borehole), 'kPa')],
-                ['Capacity classification', capacityClass.label]
+                ['SPT N-value (first layer)', firstLayer?.spt_n_value ?? 'Not recorded'],
+                ['Bearing capacity (first layer)', formatMetric(window.SBCIS_BEARING_CAPACITY.boreholeValue(borehole), 'kPa')],
+                ['Capacity class (first layer)', capacityClass.label]
             ];
             values.forEach(([label, value]) => {
                 const item = document.createElement('span');
@@ -418,9 +421,10 @@ document.addEventListener('DOMContentLoaded', async () => {
                 item.append(heading, content);
                 grid.append(item);
             });
-            const soilItem = document.createElement('span');
+            const soilItem = document.createElement('div');
+            soilItem.className = 'gis-popup-measurements';
             const soilHeading = document.createElement('strong');
-            soilHeading.textContent = 'Soil type / classification';
+            soilHeading.textContent = 'Saved measurements by depth';
             soilItem.append(soilHeading, boreholeSoils(borehole));
             grid.append(soilItem);
             popup.append(title, location, grid);
@@ -684,14 +688,12 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (!Array.isArray(surfaceFeatures)) return [];
             const property = type === 'barangay' ? 'GID_3' : 'GID_2';
             const identifier = feature.properties?.[property];
-            let matches = identifier ? surfaceFeatures.filter(surface => surface.properties?.[property] === identifier) : [];
-            if (!matches.length) {
-                matches = surfaceFeatures.filter(surface => {
-                    const point = representativePoint(surface.geometry);
-                    return point && pointInFeature(point[0], point[1], feature);
-                });
-            }
-            return matches;
+            return surfaceFeatures.filter(surface => {
+                if (!window.SbcisInterpolation.hasEstimate(surface)) return false;
+                if (identifier) return surface.properties?.[property] === identifier;
+                const point = representativePoint(surface.geometry);
+                return point && pointInFeature(point[0], point[1], feature);
+            });
         }
 
         function estimatedValueFor(feature, type) {
@@ -700,8 +702,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         function supportDistanceFor(feature, type) {
             const distances = surfaceMatchesFor(feature, type)
-                .map(surface => Number(surface.properties?.support_distance_km))
-                .filter(Number.isFinite);
+                .map(surface => surface.properties?.support_distance_km)
+                .filter(distance => distance != null && String(distance).trim() !== '')
+                .map(Number)
+                .filter(distance => Number.isFinite(distance) && distance >= 0);
             return distances.length ? Math.max(...distances) : null;
         }
 
@@ -710,21 +714,27 @@ document.addEventListener('DOMContentLoaded', async () => {
             selectedCapacityType = type;
             const value = estimatedValueFor(feature, type);
             const supportDistance = supportDistanceFor(feature, type);
+            const isBarangay = type === 'barangay';
             const name = feature.properties?.NAME_3 || feature.properties?.NAME_2 || 'Selected area';
             const classification = value === null ? null :
                 window.SBCIS_INTERPOLATION_VIEWER?.classification(value);
-            document.getElementById('gisCapacityScope').textContent = type === 'barangay' ? 'BARANGAY ESTIMATE' : 'MUNICIPALITY / CITY ESTIMATE';
+            document.getElementById('gisCapacityScope').textContent = isBarangay ? 'BARANGAY AREA ESTIMATE' : 'MUNICIPALITY / CITY AGGREGATE';
             document.getElementById('gisCapacityName').textContent = name;
             document.getElementById('gisCapacityValue').textContent = value === null ? '—' : formatMetric(value, 'kPa');
-            document.getElementById('gisCapacityClass').textContent = classification?.label || 'No estimate';
-            document.getElementById('gisCapacityRange').textContent = classification
-                ? classification.label + ' (' + classification.range + ' kPa) · ' +
-                    (type === 'barangay' ? 'Estimate at the barangay prediction point' : 'Mean of supported barangay estimates; equal weight per supported barangay') +
-                    (supportDistance === null ? '' : (type === 'barangay' ? ' · nearest support ' : ' · largest nearest-support distance among supported barangays ') + supportDistance.toFixed(1) + ' km') +
-                    (window.SBCIS_ACTIVE_INTERPOLATION?.surface?.features?.[0]?.properties?.observation_count ?
-                        ' · based on ' + window.SBCIS_ACTIVE_INTERPOLATION.surface.features[0].properties.observation_count + ' boreholes' : '')
-                : 'No supported interpolation is available for this area.';
-            document.getElementById('gisCapacitySwatch').style.backgroundColor = classification?.color || '#d9e2dd';
+            document.getElementById('gisCapacityClass').textContent = classification?.label || (value === null ? 'No estimate' : 'Unclassified');
+            document.getElementById('gisCapacityRange').textContent = value === null
+                ? 'No supported estimate is available for this area.'
+                : isBarangay ? 'Estimated at the barangay prediction point.'
+                    : 'Average of supported barangay estimates, weighted equally.';
+            document.getElementById('gisCapacitySwatch').style.backgroundColor = classification?.color || 'transparent';
+            const support = document.getElementById('gisCapacitySupport');
+            support.hidden = value === null || supportDistance === null;
+            support.textContent = support.hidden ? '' :
+                (isBarangay ? 'Nearest measurement to the prediction point · ' : 'Farthest nearest measurement across supported barangays · ') + formatMetric(supportDistance, 'km');
+            const count = window.SbcisInterpolation.measurementLocationCount(window.SBCIS_ACTIVE_INTERPOLATION?.surface?.features || []);
+            const sources = document.getElementById('gisCapacitySources');
+            sources.hidden = value === null || count === null;
+            sources.textContent = sources.hidden ? '' : `Model input · ${count.toLocaleString()} measurement ${count === 1 ? 'location' : 'locations'}`;
             capacityRecords.hidden = boreholesIn(feature).length === 0;
             capacityCard.hidden = false;
         }
@@ -756,7 +766,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 const name = document.createElement('strong');
                 name.textContent = 'Layer ' + layer.layer_number + ': ' + (layer.soil_type || 'Unrecorded soil type');
                 const values = document.createElement('span');
-                values.textContent = layer.depth_from_m + '–' + layer.depth_to_m + ' m · SPT ' +
+                values.textContent = depthInterval(layer) + ' · SPT N-value ' +
                     (layer.spt_n_value ?? 'not recorded') + ' · ' + formatMetric(layer.bearing_capacity_kpa, 'kPa');
                 row.append(name, values);
                 layers.append(row);
@@ -793,7 +803,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             document.getElementById('modalEstimatedValue').textContent = estimate === null ?
                 'No approved estimated value is available for this area.' :
                 formatMetric(estimate, active?.legend?.unit || '') + ' · ' + (active?.method || 'Interpolated surface') +
-                (supportDistance === null ? '' : (type === 'barangay' ? ' · nearest supporting borehole ' : ' · largest nearest-support distance across supported barangays ') + supportDistance.toFixed(1) + ' km');
+                (type === 'barangay' ? '' : ' · Average of equally weighted supported barangay estimates') +
+                (supportDistance === null ? '' : (type === 'barangay' ? ' · nearest measurement to the prediction point ' : ' · farthest nearest measurement across supported barangays ') + formatMetric(supportDistance, 'km'));
             const records = document.getElementById('gisDataModalRecords');
             records.replaceChildren();
             matchingBoreholes.forEach(borehole => records.append(recordCard(borehole)));
@@ -1009,7 +1020,6 @@ document.addEventListener('DOMContentLoaded', async () => {
                 surfaceToggle.setAttribute('aria-label', visible ? 'Hide interpolation colors' : 'Show interpolation colors');
                 surfaceToggle.querySelector('span').textContent = visible ? 'Surface' : 'Show surface';
                 document.querySelector('.gis-surface-legend').hidden = !visible;
-                document.querySelector('#gisSurfaceLegend').hidden = !visible;
             });
         } catch (error) {
             const estimateStatus = document.querySelector('#gisInterpolation [data-interpolation="status"]');
