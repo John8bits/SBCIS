@@ -15,6 +15,10 @@
   </button>
 
   <div class="gis-map-actions" aria-label="Map controls">
+    <button id="toggleBasemap" class="gis-panel-toggle gis-basemap-toggle" type="button" aria-label="Satellite basemap" aria-pressed="true" title="Switch to Street Map" disabled>
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="m12 4 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 17l9 5 9-5"></path></svg>
+      <span>Satellite</span>
+    </button>
     <button id="quickResetMap" class="gis-panel-toggle gis-quick-reset" type="button" aria-label="Reset map view" disabled>
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 1 0 2.34-5.66L4 8.7M4 4v4.7h4.7"></path></svg>
       <span>Reset</span>
@@ -37,6 +41,11 @@
       <svg class="gis-fullscreen-exit" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M3 8h5V3M21 8h-5V3M3 16h5v5M21 16h-5v5"></path></svg>
       <span>Fullscreen</span>
     </button>
+  </div>
+  <p id="gisBasemapStatus" class="gis-basemap-status" role="status" hidden></p>
+  <div id="gisImageryDetail" class="gis-imagery-detail" hidden>
+    <span role="status">Satellite image enlarged</span>
+    <button id="gisNativeImagery" type="button">View at native zoom</button>
   </div>
 
   <section id="gisMeasurePanel" class="gis-measure-panel" aria-labelledby="gisMeasureTitle" hidden>
