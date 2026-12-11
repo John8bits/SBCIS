@@ -71,12 +71,17 @@
 
   <section id="gisSurfaceLegend" class="gis-surface-legend-card" aria-label="Soil bearing capacity legend" hidden>
     <div class="gis-surface-legend-heading">
-      <div><span>INTERPOLATED SURFACE</span><strong>Soil bearing capacity</strong></div>
-      <em>Estimate</em>
+      <strong>Soil bearing capacity</strong>
     </div>
-    <div id="gisSurfaceGradient" class="gis-surface-gradient" aria-hidden="true"></div>
+    <div class="gis-model-keys"><span><i class="gis-observed-key" aria-hidden="true"></i>Measured borehole</span><span><i class="gis-estimate-key" aria-hidden="true"></i>Area estimate</span></div>
+    <div id="gisSurfaceGradient" class="gis-surface-gradient"></div>
     <div class="gis-surface-legend-scale"><span id="gisSurfaceLegendMin">&mdash;</span><span id="gisSurfaceLegendMax">&mdash;</span></div>
     <p id="gisSurfaceLegendUnit">Published range</p>
+    <div class="gis-estimate-opacity">
+      <label for="gisEstimateOpacity">Estimate opacity</label>
+      <output id="gisEstimateOpacityValue" for="gisEstimateOpacity">40%</output>
+      <input id="gisEstimateOpacity" type="range" min="0" max="100" step="5" value="40" aria-valuetext="40%">
+    </div>
   </section>
 
   <aside id="gisExplorer" class="gis-sidebar" aria-label="Location search">
@@ -140,12 +145,12 @@
         <div class="gis-model-summary-heading"><span class="gis-model-live" aria-hidden="true"></span><strong>Published interpolation model</strong><span data-interpolation="generated" class="gis-model-time">Checking&hellip;</span></div>
         <p class="gis-model-description">A spatial estimate built from recorded borehole measurements. It is not a substitute for a site investigation.</p>
         <div class="gis-model-metrics">
-          <div><span>Input points</span><strong data-interpolation="observations">&mdash;</strong></div>
+          <div><span>Model input locations</span><strong data-interpolation="observations">&mdash;</strong></div>
           <div><span>Model</span><strong data-interpolation="model">Checking&hellip;</strong></div>
           <div><span>Output range</span><strong data-interpolation="output-range">&mdash;</strong></div>
           <div><span>Mapped areas</span><strong data-interpolation="coverage">&mdash;</strong></div>
         </div>
-        <div class="gis-model-keys"><span><i class="gis-observed-key" aria-hidden="true"></i>Observed borehole</span><span><i class="gis-estimate-key" aria-hidden="true"></i>Interpolated estimate</span></div>
+        <div class="gis-model-keys"><span><i class="gis-observed-key" aria-hidden="true"></i>Measured borehole</span><span><i class="gis-estimate-key" aria-hidden="true"></i>Area estimate</span></div>
       </section>
       <section class="gis-info-section" aria-labelledby="areaTitle">
         <div class="gis-section-heading"><div><span class="gis-section-eyebrow">SELECTED</span><h3 id="areaTitle">Map area</h3></div></div>
@@ -189,6 +194,8 @@
     </div>
     <div class="gis-capacity-value"><strong id="gisCapacityValue">—</strong><span id="gisCapacityClass">No estimate</span></div>
     <p id="gisCapacityRange">Click a colored area to inspect its interpolation range.</p>
+    <p id="gisCapacitySupport" hidden></p>
+    <p id="gisCapacitySources" hidden></p>
     <button id="gisCapacityRecords" class="gis-capacity-records" type="button">View borehole records</button>
   </section>
 

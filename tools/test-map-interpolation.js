@@ -45,6 +45,7 @@ async function testMap(mobile, base, capacity = 135, expectedColor = '#FF7043', 
     document.getElementById('gisInterpolation').dataset.mode = base === '../../' ? 'admin' : 'public';
     document.getElementById('gisDataModal').hidden = true;
     document.getElementById('gisCapacityCard').hidden = true;
+    document.getElementById('toggleSurface').setAttribute('aria-pressed', 'true');
     window.SBCIS_BEARING_CAPACITY_CLASSES = palette[0];
     window.SBCIS_UNKNOWN_BEARING_CAPACITY = palette[1];
     window.SBCIS_BOREHOLES = [{ borehole_code: 'Fixture', latitude: 10.15, longitude:124.85,
@@ -86,6 +87,7 @@ async function testMap(mobile, base, capacity = 135, expectedColor = '#FF7043', 
     };
     const geoJSON = (data, options = {}) => {
         const group = makeLayer();
+        group.options = options;
         const addFeatures = payload => {
             for (const feature of payload?.features || []) {
                 if (options.onEachFeature) {
@@ -122,7 +124,7 @@ async function testMap(mobile, base, capacity = 135, expectedColor = '#FF7043', 
             assert.ok(url.startsWith(base));
             if (url.endsWith('action=result')) return {status:'current',result:{variable:'bearing_capacity_kpa',method:'IDW fixture',
                 legend:{min:145,max:145,unit:'kPa',classes:palette[0]},surface:{type:'FeatureCollection',features:[{
-                    ...feature, properties:{...feature.properties,value:145}
+                    ...feature, properties:{...feature.properties,value:145,support_distance_km:0,observation_count:33}
                 }]}}};
             return {status:'no_data',source_hash:'fixture',eligible_count:0,excluded_count:1,
                 outside_borehole_count:1,exclusion_reasons:{outside_study_boundary:1},available_variables:[]};
@@ -176,6 +178,14 @@ async function testMap(mobile, base, capacity = 135, expectedColor = '#FF7043', 
     const basemap = get('toggleBasemap');
     const beforeBasemap = map.fitCount;
     const surfaceVisible = get('toggleSurface').getAttribute('aria-pressed');
+    const viewer = window.SBCIS_INTERPOLATION_VIEWER;
+    assert.equal(viewer.pane.style.opacity, '0.4');
+    assert.equal(viewer.layer.options.filter({ properties: { value: null } }), false, 'Unsupported polygons remain unfilled');
+    get('gisEstimateOpacity').value = '25';
+    get('gisEstimateOpacity').fire('input');
+    assert.equal(get('gisEstimateOpacityValue').textContent, '25%');
+    assert.equal(get('gisEstimateOpacity').getAttribute('aria-valuetext'), '25%');
+    assert.equal(viewer.pane.style.opacity, '0.25');
     assert.equal(basemap.getAttribute('aria-pressed'), 'true');
     assert.ok(map.hasLayer(satellite));
     assert.match(satellite.options.attribution, /Esri/);
@@ -197,6 +207,13 @@ async function testMap(mobile, base, capacity = 135, expectedColor = '#FF7043', 
     assert.equal(map.fitCount, beforeBasemap);
     assert.equal(get('locationName').textContent, 'Test Barangay');
     assert.equal(get('toggleSurface').getAttribute('aria-pressed'), surfaceVisible);
+    assert.equal(viewer.pane.style.opacity, '0.25', 'Basemap switching preserves opacity');
+    get('toggleSurface').events.click();
+    assert.equal(viewer.pane.style.display, 'none');
+    assert.equal(get('gisSurfaceLegend').hidden, true);
+    get('toggleSurface').events.click();
+    assert.equal(viewer.pane.style.display, '');
+    assert.equal(viewer.pane.style.opacity, '0.25', 'Visibility switching preserves opacity');
     basemap.events.click();
     satellite.events.loading();
     satellite.events.tileload();
@@ -221,16 +238,17 @@ async function testMap(mobile, base, capacity = 135, expectedColor = '#FF7043', 
     const popupFields = boreholePin.popup.children[2].children;
     assert.equal(popupFields[3].children[1].textContent, capacity === null ? 'Not recorded' : `${capacity} kPa`);
     assert.equal(popupFields[4].children[1].textContent, expectedClass);
-    assert.equal(popupFields[4].children[0].textContent, 'Capacity classification');
-    assert.equal(popupFields[5].children[0].textContent, 'Soil type / classification');
+    assert.equal(popupFields[4].children[0].textContent, 'Capacity class (first layer)');
+    assert.equal(popupFields[5].children[0].textContent, 'Saved measurements by depth');
     const soils = popupFields[5].children[1];
     if (capacity === null) assert.equal(soils.textContent, 'Not recorded', 'Missing layers have a clear fallback');
-    else if (capacity === 275) assert.equal(soils.children[0].textContent, 'OH', 'Recorded soil classification is used when type is absent');
+    else if (capacity === 275) assert.match(soils.children[0].children[0].textContent, /· OH$/, 'Recorded soil classification is used when type is absent');
     else {
         assert.equal(soils.children.length, 3, 'Every recorded layer is represented');
-        assert.equal(soils.children[0].textContent, 'Layer 3 (0–2 m): Clay (CL)');
-        assert.equal(soils.children[1].textContent, 'Layer 7 (2–4 m): Sand (SP)');
-        assert.equal(soils.children[2].textContent, 'Layer 9: Not recorded');
+        assert.equal(soils.children[0].children[0].textContent, 'Layer 3 (0–2 m) · Clay (CL)');
+        assert.equal(soils.children[1].children[0].textContent, 'Layer 7 (2–4 m) · Sand (SP)');
+        assert.match(soils.children[1].children[1].textContent, /Bearing capacity 300 kPa/);
+        assert.equal(soils.children[2].children[0].textContent, 'Layer 9 (depth not recorded) · Not recorded');
     }
     boreholePin.events.mouseover({ originalEvent: { pointerType: 'mouse' } });
     assert.equal(boreholePin.popupOpen, true, 'Hover opens the existing popup without a click');
@@ -292,12 +310,24 @@ async function testMap(mobile, base, capacity = 135, expectedColor = '#FF7043', 
     assert.equal(get('gisCapacityClass').textContent, 'Low');
     assert.equal(get('gisCapacityValue').textContent, '145 kPa');
     assert.equal(get('gisCapacitySwatch').style.backgroundColor, '#FF7043');
-    assert.equal(get('gisSurfaceGradient').children.length, 6, 'Legend includes missing borehole data');
+    assert.equal(get('gisSurfaceGradient').children.length, 6, 'Legend includes unsupported areas');
+    assert.equal(get('gisSurfaceGradient').children[5].children[1].textContent, 'No estimate');
     assert.equal(get('gisSurfaceGradient').children[1].children[0].style.backgroundColor, '#FF7043');
     const fitBeforeBarangay = map.fitCount;
     map.events.click({ latlng: { lat: 10.15, lng: 124.85 } });
     assert.ok(map.fitCount > fitBeforeBarangay, 'Barangay map-area click zooms closer to the selected barangay');
     assert.equal(get('locationName').textContent, 'Test Barangay');
+    assert.match(get('gisCapacitySupport').textContent, /0 km$/, 'A zero support distance is meaningful');
+    assert.match(get('gisCapacitySources').textContent, /33 measurement locations/);
+    const published = window.SBCIS_ACTIVE_INTERPOLATION;
+    const [publishedFeature] = published.surface.features;
+    published.surface.features = [{ ...publishedFeature, properties: { ...publishedFeature.properties, GID_3: 'other' } }];
+    window.dispatchEvent({ type: 'sbcis:interpolation-updated' });
+    assert.equal(get('gisCapacityClass').textContent, 'No estimate', 'A nearby estimate is never assigned to an unsupported barangay');
+    assert.equal(get('gisCapacitySupport').hidden, true);
+    assert.equal(get('gisCapacitySources').hidden, true);
+    published.surface.features = [publishedFeature];
+    window.dispatchEvent({ type: 'sbcis:interpolation-updated' });
     assert.equal(get('gisDataModal').hidden, true, 'Barangay layer click does not open the records modal');
     get('gisCapacityRecords').fire('click');
     assert.equal(get('gisDataModal').hidden, false, 'Capacity readout retains access to borehole records');

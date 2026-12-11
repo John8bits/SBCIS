@@ -59,6 +59,16 @@
 .compiled-pagination div{display:flex;align-items:center;gap:14px}
 .compiled-pagination a{color:#176647;font-weight:700;text-decoration:none}
 .compiled-pagination a:hover{text-decoration:underline}
+.compiled-workbook-note{margin:12px 16px;color:#53675b;font-size:12px}
+.compiled-workbook .ov-table{font-size:12px}
+.compiled-workbook .ov-table th,.compiled-workbook .ov-table td{border:1px solid #d8e0da;padding:7px 10px;color:#23382c}
+.compiled-workbook .ov-table thead th{background:#f5f7f5;font-size:11px;color:#23382c}
+.compiled-workbook .ov-table td{max-width:none;overflow:visible;text-overflow:clip}
+.compiled-workbook .ov-table .compiled-foundation{max-width:290px;white-space:normal;overflow-wrap:anywhere}
+.compiled-workbook .compiled-workbook-summary{width:100%;min-width:420px}
+.compiled-workbook-summary th,.compiled-workbook-summary td,.compiled-workbook .compiled-workbook-summary thead th{text-align:center}
+.compiled-workbook-summary tfoot th,.compiled-workbook-summary tfoot td{border-top:2px solid #23382c;font-weight:700}
+.compiled-workbook-summary a,.compiled-record-link{color:#176647;text-decoration:underline;text-underline-offset:2px}
 .compiled-visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 /* Native dialogs keep the existing POST and import-preview flow. */

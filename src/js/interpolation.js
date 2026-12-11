@@ -36,32 +36,24 @@ class SbcisInterpolation {
         this.listeners = [];
         this.destroyed = false;
         this.busy = false;
-        this.shadowPane = map.createPane('interpolationShadowPane');
         this.pane = map.createPane('interpolationPane');
-        Object.assign(this.shadowPane.style, {
-            zIndex: '340', pointerEvents: 'none', opacity: '0.42',
-            transform: 'translate3d(2px, 3px, 0)'
-        });
-        Object.assign(this.pane.style, {
-            zIndex: '350', pointerEvents: 'none', opacity: '0.82',
-            filter: 'drop-shadow(0 1px 1px rgba(19, 61, 47, .12))'
-        });
-        this.shadowLayer = L.geoJSON(null, {
-            pane: 'interpolationShadowPane',
-            interactive: false,
-            style: { color: '#173f2d', weight: 1.8, opacity: .5, fillColor: '#173f2d', fillOpacity: .16 }
-        }).addTo(map);
+        Object.assign(this.pane.style, { zIndex: '350', pointerEvents: 'none' });
+        this.visible = true;
+        if (typeof document !== 'undefined') {
+            this.opacityInput = document.querySelector('#gisEstimateOpacity');
+            this.opacityOutput = document.querySelector('#gisEstimateOpacityValue');
+            this.floatingLegend = document.querySelector('#gisSurfaceLegend');
+        }
+        this.setOpacity(this.opacityInput?.value || 40);
+        if (this.opacityInput) this.on(this.opacityInput, 'input', () => this.setOpacity(this.opacityInput.value));
         this.layer = L.geoJSON(null, {
             pane: 'interpolationPane',
             interactive: false,
+            filter: feature => SbcisInterpolation.hasEstimate(feature),
             style: feature => ({
-                color: this.surfaceColor(feature.properties.value),
-                // Low-contrast joins keep the categorical surface readable
-                // without presenting barangay estimates as contour lines.
-                weight: 0.15,
-                opacity: 0.12,
+                stroke: false,
                 fillColor: this.surfaceColor(feature.properties.value),
-                fillOpacity: 0.68
+                fillOpacity: 1
             })
         }).addTo(map);
         if (this.admin) {
@@ -135,7 +127,6 @@ class SbcisInterpolation {
                 this.colorScale = this.createColorScale(result.legend);
                 result.surface = surface;
                 window.SBCIS_ACTIVE_INTERPOLATION = result;
-                this.shadowLayer.addData(result.surface);
                 this.layer.addData(result.surface);
                 this.element('measurement').textContent = this.variableLabel(result.variable);
                 this.element('method').textContent = result.method;
@@ -143,15 +134,11 @@ class SbcisInterpolation {
                 this.element('generated').textContent = generated && !Number.isNaN(generated.valueOf())
                     ? 'Updated ' + generated.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })
                     : 'Current published model';
-                const visibleCount = typeof document === 'undefined'
-                    ? '—'
-                    : (document.querySelector('#visibleBoreholeCount')?.textContent || '—');
                 const features = result.surface.features;
-                const inputCount = Number(features[0]?.properties?.observation_count);
-                this.element('observations').textContent = Number.isInteger(inputCount)
-                    ? inputCount + ' valid'
-                    : visibleCount + ' recorded';
-                this.element('coverage').textContent = features.length + ' barangay' + (features.length === 1 ? '' : 's');
+                const inputCount = SbcisInterpolation.measurementLocationCount(features);
+                this.element('observations').textContent = inputCount === null ? '—' : this.number(inputCount);
+                const supported = features.filter(SbcisInterpolation.hasEstimate).length;
+                this.element('coverage').textContent = supported + ' barangay' + (supported === 1 ? '' : 's');
                 this.element('model').textContent = result.method?.startsWith('IDW')
                     ? 'IDW estimate'
                     : (result.method || 'Published');
@@ -190,15 +177,11 @@ class SbcisInterpolation {
 
     clearPublication() {
         this.layer.clearLayers();
-        this.shadowLayer.clearLayers();
         this.legend = null;
         this.colorScale = null;
         window.SBCIS_ACTIVE_INTERPOLATION = null;
         for (const name of ['generated', 'observations', 'coverage', 'model', 'output-range']) this.element(name).textContent = '—';
-        if (typeof document !== 'undefined') {
-            const card = document.querySelector('#gisSurfaceLegend');
-            if (card) card.hidden = true;
-        }
+        if (this.floatingLegend) this.floatingLegend.hidden = true;
         if (typeof window.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
             window.dispatchEvent(new CustomEvent('sbcis:interpolation-updated', { detail: null }));
         }
@@ -225,23 +208,45 @@ class SbcisInterpolation {
         gradient.style.background = 'none';
         gradient.classList.add('gis-category-legend');
         gradient.replaceChildren();
-        const bands = [...(legend.classes || [])];
-        if (window.SBCIS_UNKNOWN_BEARING_CAPACITY) bands.push(window.SBCIS_UNKNOWN_BEARING_CAPACITY);
+        const bands = [...(legend.classes || []), { key: 'unsupported', label: 'No estimate' }];
         for (const band of bands) {
             const row = document.createElement('div');
             const swatch = document.createElement('i');
-            swatch.style.backgroundColor = band.color;
+            swatch.setAttribute('aria-hidden', 'true');
+            swatch.style.backgroundColor = band.color || 'transparent';
+            if (!band.color) swatch.className = 'gis-no-estimate-key';
             const label = document.createElement('span');
-            label.textContent = `${band.label}: ${band.range}${band.key === 'unknown' ? '' : ' ' + legend.unit}`;
+            label.textContent = band.range ? `${band.label} · ${band.range} ${legend.unit}` : band.label;
             row.append(swatch, label);
             gradient.append(row);
         }
-        card.hidden = false;
+        card.hidden = !this.visible;
+    }
+
+    setOpacity(value) {
+        const percent = Number(value);
+        if (!Number.isFinite(percent)) return;
+        const opacity = Math.max(0, Math.min(100, percent));
+        this.pane.style.opacity = String(opacity / 100);
+        if (this.opacityOutput) this.opacityOutput.textContent = opacity + '%';
+        this.opacityInput?.setAttribute('aria-valuetext', opacity + '%');
     }
 
     setVisible(visible) {
+        this.visible = visible;
         this.pane.style.display = visible ? '' : 'none';
-        this.shadowPane.style.display = visible ? '' : 'none';
+        if (this.floatingLegend) this.floatingLegend.hidden = !visible || !this.legend;
+    }
+
+    static measurementLocationCount(features) {
+        const count = features.find(feature => feature.properties?.observation_count != null)?.properties.observation_count;
+        const numeric = Number(count);
+        return count != null && String(count).trim() !== '' && Number.isInteger(numeric) && numeric >= 0 ? numeric : null;
+    }
+
+    static hasEstimate(feature) {
+        const value = feature.properties?.value;
+        return value != null && String(value).trim() !== '' && Number.isFinite(Number(value));
     }
 
     createColorScale(legend) {
@@ -375,8 +380,6 @@ class SbcisInterpolation {
         this.destroyed = true;
         this.requestId++;
         this.abort?.abort();
-        this.shadowLayer.clearLayers();
-        this.shadowLayer.remove();
         this.layer.clearLayers();
         this.layer.remove();
         this.listeners.forEach(remove => remove());

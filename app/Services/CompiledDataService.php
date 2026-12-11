@@ -140,7 +140,9 @@ final class CompiledDataService
         $search = mb_substr(trim($option('search')), 0, 100);
         $municipality = mb_substr(trim($option('municipality')), 0, 120);
         $requestedSort = $option('sort');
-        $sort = array_key_exists($requestedSort, self::SORTS) ? $requestedSort : 'municipality';
+        $workbookSheet = str_starts_with($sheet, 'muni-');
+        $sortFields = $workbookSheet ? self::SORTS + ['source_row' => 'source_row'] : self::SORTS;
+        $sort = array_key_exists($requestedSort, $sortFields) ? $requestedSort : ($workbookSheet ? 'source_row' : 'municipality');
         $direction = strtoupper($option('dir', 'ASC')) === 'DESC' ? 'DESC' : 'ASC';
         $pageSize = (int) $option('page_size', '25');
         if (!in_array($pageSize, [10, 25, 50, 100], true)) $pageSize = 25;
@@ -164,11 +166,12 @@ final class CompiledDataService
         $total = (int) $count->fetchColumn();
         $pages = max(1, (int) ceil($total / $pageSize));
         $page = min($pages, max(1, (int) $option('page', '1')));
+        $workbookColumns = $workbookSheet ? ', source_number, source_project ' : ' ';
         $query = $this->database->prepare(
             'SELECT compiled_id, source_row, municipality, barangay, borehole_id, latitude, longitude, depth_m, '
-            . 'soil_classification, spt_n_value, bearing_capacity_kpa, foundation_condition '
+            . 'soil_classification, spt_n_value, bearing_capacity_kpa, foundation_condition' . $workbookColumns
             . 'FROM compiled_data_records WHERE ' . $where
-            . ' ORDER BY ' . self::SORTS[$sort] . ' ' . $direction . ', source_row ASC, compiled_id ASC LIMIT :limit OFFSET :offset'
+            . ' ORDER BY ' . $sortFields[$sort] . ' ' . $direction . ', source_row ASC, compiled_id ASC LIMIT :limit OFFSET :offset'
         );
         foreach ($parameters as $name => $value) $query->bindValue($name, $value);
         $query->bindValue(':limit', $pageSize, PDO::PARAM_INT);
