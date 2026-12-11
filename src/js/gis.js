@@ -27,6 +27,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     const closeCapacityCard = document.querySelector('#closeCapacityCard');
     const capacityRecords = document.querySelector('#gisCapacityRecords');
     const surfaceToggle = document.querySelector('#toggleSurface');
+    const basemapToggle = document.querySelector('#toggleBasemap');
+    const basemapStatus = document.querySelector('#gisBasemapStatus');
+    const imageryDetail = document.querySelector('#gisImageryDetail');
+    const nativeImageryButton = document.querySelector('#gisNativeImagery');
     const fullscreenToggle = document.querySelector('#toggleFullscreen');
     const fullscreenTarget = document.querySelector('.admin-map-workspace') || workspace;
     let modalReturnFocus = null;
@@ -153,12 +157,14 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     try {
         if (!window.L) throw new Error('The map library could not load. Check your internet connection and retry.');
+        const maximumMapZoom = 21;
+        const nativeImageryZoom = 18;
         const map = L.map('gisMap', {
             // SVG panes with disabled pointer events let the map receive the click
             // consistently, then resolve the selected boundary from its coordinates.
             preferCanvas: false,
             minZoom: 8,
-            maxZoom: 19,
+            maxZoom: maximumMapZoom,
             zoomControl: false,
             scrollWheelZoom: !document.body.classList.contains('gis-embedded')
         });
@@ -167,20 +173,42 @@ document.addEventListener('DOMContentLoaded', async () => {
         const provincePane = map.createPane('provinceBoundaryPane');
         const selectionPane = map.createPane('selectionPane');
         const availabilityPane = map.createPane('availabilityPane');
+        const referencePane = map.createPane('basemapReferencePane');
 
         Object.assign(barangayPane.style, { zIndex: '400', pointerEvents: 'none' });
         Object.assign(municipalityPane.style, { zIndex: '410', pointerEvents: 'none' });
         Object.assign(provincePane.style, { zIndex: '420', pointerEvents: 'none' });
         Object.assign(selectionPane.style, { zIndex: '430', pointerEvents: 'none' });
         Object.assign(availabilityPane.style, { zIndex: '450', pointerEvents: 'auto' });
+        Object.assign(referencePane.style, { zIndex: '380', pointerEvents: 'none' });
 
         L.control.zoom({ position: 'bottomright' }).addTo(map);
-        const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        const streetTiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
             tileSize: 256,
-            maxZoom: 19,
+            maxNativeZoom: 19,
+            maxZoom: maximumMapZoom,
+            zIndex: 0,
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        }).addTo(map);
-        tiles.on('tileerror', () => { status.textContent = 'Background map unavailable. Boundary and data layers remain usable.'; });
+        });
+        const esri = 'https://services.arcgisonline.com/ArcGIS/rest/services';
+        // Esri normally returns a gray HTTP 200 image when a tile is missing.
+        // Request a 404 so Leaflet keeps optional labels transparent and can fall back for imagery.
+        const esriTiles = service => esri + '/' + service + '/MapServer/tile/{z}/{y}/{x}?blankTile=false';
+        const satelliteTiles = L.tileLayer(esriTiles('World_Imagery'), {
+            maxZoom: maximumMapZoom,
+            maxNativeZoom: nativeImageryZoom,
+            zIndex: 1,
+            attribution: 'Imagery: <a href="https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9">Esri</a>, Vantor, Earthstar Geographics, and the GIS User Community'
+        });
+        const referenceTiles = L.layerGroup(['World_Boundaries_and_Places', 'World_Transportation'].map(service =>
+            L.tileLayer(esriTiles('Reference/' + service), {
+                pane: 'basemapReferencePane',
+                maxNativeZoom: service === 'World_Boundaries_and_Places' ? 15 : 18,
+                // Place names are printed on the tiles. Hide this layer before the text becomes oversized.
+                maxZoom: service === 'World_Boundaries_and_Places' ? 16 : 19,
+                attribution: 'Reference: Esri, HERE, Garmin, and OpenStreetMap contributors'
+            })
+        ));
         L.control.scale({ imperial: false }).addTo(map);
 
         const datasets = await Promise.all(['boundary', 'municipalities', 'barangays'].map(async name => {
@@ -204,11 +232,28 @@ document.addEventListener('DOMContentLoaded', async () => {
         const barangayById = new Map(barangays.features.map(feature => [feature.properties.GID_3, feature]));
         const municipalityStyle = { color: '#17624b', weight: 1.55, opacity: .82, fill: false };
         const barangayStyle = { color: '#365e52', weight: .7, opacity: .48, dashArray: '3 4', fill: false };
+        const provinceStyle = { color: '#164e3b', weight: 2.5, opacity: .9, fill: false };
+        const selectionStyle = { color: '#0f766e', weight: 2.6, opacity: .96, fillColor: '#5fa98d', fillOpacity: .12 };
+        let satelliteActive = false;
+        let selectedMunicipalityBoundary = null;
+        function updateImageryDetail() {
+            if (!imageryDetail || !map.getZoom) return;
+            imageryDetail.hidden = !satelliteActive || !(map.getZoom() > nativeImageryZoom);
+        }
+        map.on('zoomend', updateImageryDetail);
+        nativeImageryButton?.addEventListener('click', () => {
+            if (!satelliteActive || !(map.getZoom() > nativeImageryZoom)) return;
+            map.setZoom(nativeImageryZoom);
+            basemapToggle?.focus();
+        });
+        const activeSelectionStyle = () => satelliteActive
+            ? { ...selectionStyle, color: '#66f7d1', fillOpacity: .06 }
+            : selectionStyle;
         const provinceLayer = L.geoJSON(province, {
             pane: 'provinceBoundaryPane', interactive: false,
-            style: { color: '#164e3b', weight: 2.5, opacity: .9, fill: false }
+            style: provinceStyle
         }).addTo(map);
-        L.geoJSON(municipalities, {
+        const municipalityLayer = L.geoJSON(municipalities, {
             pane: 'municipalityBoundaryPane', interactive: false,
             style: municipalityStyle,
             onEachFeature: (feature, layer) => {
@@ -228,8 +273,63 @@ document.addEventListener('DOMContentLoaded', async () => {
         }).addTo(map);
         const selection = L.geoJSON(null, {
             pane: 'selectionPane', interactive: false,
-            style: { color: '#0f766e', weight: 2.6, opacity: .96, fillColor: '#5fa98d', fillOpacity: .12 }
+            style: activeSelectionStyle
         }).addTo(map);
+
+        function styleBarangays() {
+            barangayLayer.setStyle(feature => ({
+                ...barangayStyle,
+                color: satelliteActive ? '#f0f6ec' : barangayStyle.color,
+                opacity: selectedMunicipalityBoundary && feature.properties.GID_2 !== selectedMunicipalityBoundary
+                    ? .28 : satelliteActive ? .72 : .48
+            }));
+        }
+
+        function setBasemap(satellite, message = '') {
+            satelliteActive = satellite;
+            const hide = satellite ? [streetTiles] : [referenceTiles, satelliteTiles];
+            for (const layer of hide) if (map.hasLayer(layer)) map.removeLayer(layer);
+            const show = satellite ? [satelliteTiles, referenceTiles] : [streetTiles];
+            for (const layer of show) if (!map.hasLayer(layer)) layer.addTo(map);
+            if (basemapToggle) {
+                basemapToggle.setAttribute('aria-pressed', String(satellite));
+                basemapToggle.title = satellite ? 'Switch to Street Map' : 'Switch to Satellite';
+                basemapToggle.querySelector('span').textContent = satellite ? 'Satellite' : 'Street Map';
+            }
+            if (basemapStatus) {
+                basemapStatus.textContent = message;
+                basemapStatus.hidden = !message;
+            }
+            provinceLayer.setStyle(satellite ? { ...provinceStyle, color: '#fff4d1', weight: 2.8 } : provinceStyle);
+            municipalityLayer.setStyle(satellite ? { ...municipalityStyle, color: '#b8e8d3', weight: 1.8 } : municipalityStyle);
+            selection.setStyle(activeSelectionStyle);
+            styleBarangays();
+            updateImageryDetail();
+        }
+
+        let satelliteLoaded = 0;
+        let satelliteFailed = 0;
+        satelliteTiles.on('loading', () => { satelliteLoaded = satelliteFailed = 0; });
+        satelliteTiles.on('tileload', () => { satelliteLoaded++; });
+        satelliteTiles.on('tileerror', () => { satelliteFailed++; });
+        satelliteTiles.on('load', () => {
+            if (!satelliteActive || !satelliteFailed) return;
+            if (!satelliteLoaded) {
+                setBasemap(false, 'Satellite imagery is unavailable. Showing Street Map.');
+            } else if (!map.hasLayer(streetTiles)) {
+                // Keep the surviving imagery above a street basemap that fills local gaps.
+                streetTiles.addTo(map);
+            }
+        });
+        streetTiles.on('tileerror', () => {
+            if (!satelliteActive && basemapStatus && basemapStatus.hidden) {
+                basemapStatus.textContent = 'Street Map tiles are unavailable.';
+                basemapStatus.hidden = false;
+            }
+        });
+        basemapToggle?.addEventListener('click', () => setBasemap(!satelliteActive));
+        if (basemapToggle) basemapToggle.disabled = false;
+        setBasemap(true);
         const availabilityLayer = L.layerGroup().addTo(map);
         const placeLabelLayer = L.layerGroup().addTo(map);
         const boreholeLayer = L.layerGroup().addTo(map);
@@ -774,10 +874,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             const children = directory.barangays.filter(row => row.municipalityCode === code);
             setOptions(barangaySelect, children, record ? 'All barangays' : 'Select a municipality first');
             barangaySelect.disabled = !record;
-            barangayLayer.setStyle(candidate => ({
-                ...barangayStyle,
-                opacity: record && candidate.properties.GID_2 !== record.boundaryId ? .24 : .48
-            }));
+            selectedMunicipalityBoundary = record?.boundaryId || null;
+            styleBarangays();
             if (!record) {
                 renderAvailabilityMarkers();
                 details('PROVINCE', 'Southern Leyte', directory.municipalities.length + ' municipalities / cities, ' + directory.barangays.length + ' barangays. Click a colored area to check its bearing-capacity range.');

@@ -1,0 +1,469 @@
+﻿Sheet,SQL Source Row,Municipality,Barangay,Source Borehole ID,Depth (m),Workbook Match,Matching Workbook Rows,Coordinate Verification,Foundation Note Verification,SQL to Local DB
+dp 1,12,Padre Burgos,Dinahugan,BH-2,1.5,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+dp 1,13,Padre Burgos,Dinahugan,BH-2,3.0,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+dp 1,14,Padre Burgos,Dinahugan,BH-2,4.5,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+dp 1,15,Padre Burgos,Dinahugan,BH-2,6.0,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+dp 1,16,Padre Burgos,Dinahugan,BH-2,7.5,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+dp 1,17,Padre Burgos,Dinahugan,BH-2,9.0,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+dp 1,18,Padre Burgos,Dinahugan,BH-2,10.5,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+dp 1,19,Padre Burgos,Dinahugan,BH-2,12.0,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+dp 1,20,Padre Burgos,Dinahugan,BH-2,13.5,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+dp 1,21,Padre Burgos,Dinahugan,BH-2,15.0,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+dp 1,111,Maasin City,St. Nino,BH-1,10.5,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+dp 1,123,Maasin City,St. Nino,BH-1,28.5,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+dp 1,124,Maasin City,St. Nino,BH-1,30.0,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+dp 1,125,Maasin City,St. Nino,BH-2,1.5,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+dp 1,132,Maasin City,St. Nino,BH-2,10.5,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+dp 1,142,Maasin City,St. Nino,BH-2,25.5,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+dp 1,143,Maasin City,St. Nino,BH-2,27.0,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+dp 1,144,Maasin City,St. Nino,BH-2,28.5,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+dp 1,145,Maasin City,St. Nino,BH-2,30.0,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,3,Bontoc,Baugo,BH-1,1.5,Measurement match on a different workbook row,31,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,4,Bontoc,Baugo,BH-1,2.0,Measurement match on a different workbook row,32,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,5,Bontoc,Baugo,BH-1,3.0,Measurement match on a different workbook row,33,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,6,Bontoc,Baugo,BH-2,1.5,Measurement match on a different workbook row,34,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,7,Bontoc,Baugo,BH-2,2.0,Measurement match on a different workbook row,35,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,8,Bontoc,Baugo,BH-2,3.0,Measurement match on a different workbook row,36,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,9,Bontoc,Baugo,BH-3,1.5,Measurement match on a different workbook row,37,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,10,Bontoc,Baugo,BH-3,2.0,Measurement match on a different workbook row,38,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,11,Bontoc,Baugo,BH-3,3.0,Measurement match on a different workbook row,39,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,12,Bontoc,Beniton,BH-1,1.5,Measurement match on a different workbook row,40,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,13,Bontoc,Beniton,BH-1,2.0,Measurement match on a different workbook row,41,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,14,Bontoc,Beniton,BH-1,3.0,Measurement match on a different workbook row,42,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,15,Bontoc,Beniton,BH-2,1.5,Measurement match on a different workbook row,43,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,16,Bontoc,Beniton,BH-2,2.0,Measurement match on a different workbook row,44,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,17,Bontoc,Beniton,BH-2,3.0,Measurement match on a different workbook row,45,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,18,Bontoc,Beniton,BH-3,1.5,Measurement match on a different workbook row,46,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,19,Bontoc,Beniton,BH-3,2.0,Measurement match on a different workbook row,47,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,20,Bontoc,Beniton,BH-3,3.0,Measurement match on a different workbook row,48,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,33,Bontoc,Hitawos,BH-1,1.5,Measurement match on a different workbook row,67,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,34,Bontoc,Hitawos,BH-1,2.0,Measurement match on a different workbook row,68,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,35,Bontoc,Hitawos,BH-1,3.0,Measurement match on a different workbook row,69,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,36,Bontoc,Hitawos,BH-2,1.5,Measurement match on a different workbook row,70,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,37,Bontoc,Hitawos,BH-2,2.0,Measurement match on a different workbook row,71,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,38,Bontoc,Hitawos,BH-2,3.0,Measurement match on a different workbook row,72,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,39,Bontoc,Hitawos,BH-3,1.5,Measurement match on a different workbook row,73,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,40,Bontoc,Hitawos,BH-3,2.0,Measurement match on a different workbook row,74,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,41,Bontoc,Hitawos,BH-3,3.0,Measurement match on a different workbook row,75,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,44,Bontoc,Mahayahay,BH-1,1.5,Measurement match on a different workbook row,76,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,45,Bontoc,Mahayahay,BH-1,3.0,Measurement match on a different workbook row,77,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,46,Bontoc,Mahayahay,BH-1,4.5,Measurement match on a different workbook row,78,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,47,Bontoc,Mahayahay,BH-1,6.0,Measurement match on a different workbook row,79,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,48,Bontoc,Mahayahay,BH-1,7.5,Measurement match on a different workbook row,80,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,49,Bontoc,Mahayahay,BH-1,9.0,Measurement match on a different workbook row,81,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,50,Bontoc,Mahayahay,BH-1,10.0,Measurement match on a different workbook row,82,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,51,Bontoc,Mahayahay,BH-2,1.5,Measurement match on a different workbook row,83,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,52,Bontoc,Mahayahay,BH-2,3.0,Measurement match on a different workbook row,84,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,53,Bontoc,Mahayahay,BH-2,4.5,Measurement match on a different workbook row,85,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,54,Bontoc,Mahayahay,BH-2,6.0,Measurement match on a different workbook row,86,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,55,Bontoc,Mahayahay,BH-2,7.5,Measurement match on a different workbook row,87,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,56,Bontoc,Mahayahay,BH-2,9.0,Measurement match on a different workbook row,88,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,57,Bontoc,Mahayahay,BH-2,10.0,Measurement match on a different workbook row,89,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,79,Bontoc,Pacu,BH-1,1.5,Measurement match on a different workbook row,110,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,80,Bontoc,Pacu,BH-1,3.0,Measurement match on a different workbook row,111,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,81,Bontoc,Pacu,BH-1,4.5,Measurement match on a different workbook row,112,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,82,Bontoc,Pacu,BH-1,6.0,Measurement match on a different workbook row,113,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,83,Bontoc,Pacu,BH-1,7.5,Measurement match on a different workbook row,114,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,84,Bontoc,Pacu,BH-1,9.0,Measurement match on a different workbook row,115,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,85,Bontoc,Pacu,BH-1,10.0,Measurement match on a different workbook row,116,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,86,Bontoc,Pacu,BH-2,1.5,Measurement match on a different workbook row,117,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,87,Bontoc,Pacu,BH-2,3.0,Measurement match on a different workbook row,118,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,88,Bontoc,Pacu,BH-2,4.5,Measurement match on a different workbook row,119,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,89,Bontoc,Pacu,BH-2,6.0,Measurement match on a different workbook row,120,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,90,Bontoc,Pacu,BH-2,7.5,Measurement match on a different workbook row,121,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,91,Bontoc,Pacu,BH-2,9.0,Measurement match on a different workbook row,122,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,92,Bontoc,Pacu,BH-2,10.0,Measurement match on a different workbook row,123,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,99,Bontoc,Santa Cruz,BH-1,1.5,Measurement match on a different workbook row,133,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,100,Bontoc,Santa Cruz,BH-1,2.0,Measurement match on a different workbook row,134,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,101,Bontoc,Santa Cruz,BH-1,3.0,Measurement match on a different workbook row,135,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,102,Bontoc,Santa Cruz,BH-2,1.5,Measurement match on a different workbook row,136,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,103,Bontoc,Santa Cruz,BH-2,2.0,Measurement match on a different workbook row,137,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,104,Bontoc,Santa Cruz,BH-2,3.0,Measurement match on a different workbook row,138,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,105,Bontoc,Santa Cruz,BH-3,1.5,Measurement match on a different workbook row,139,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,106,Bontoc,Santa Cruz,BH-3,2.0,Measurement match on a different workbook row,140,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,107,Bontoc,Santa Cruz,BH-3,3.0,Measurement match on a different workbook row,141,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,127,Hinunangan,Canipaan,BH-1,1.5,Measurement match on a different workbook row,142,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,128,Hinunangan,Canipaan,BH-1,3.0,Measurement match on a different workbook row,143,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,129,Hinunangan,Canipaan,BH-1,4.5,Measurement match on a different workbook row,144,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,130,Hinunangan,Canipaan,BH-1,6.0,Measurement match on a different workbook row,145,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,131,Hinunangan,Canipaan,BH-1,7.5,Measurement match on a different workbook row,146,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,132,Hinunangan,Canipaan,BH-1,9.0,Measurement match on a different workbook row,147,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,133,Hinunangan,Canipaan,BH-1,10.5,Measurement match on a different workbook row,148,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,134,Hinunangan,Canipaan,BH-2,1.5,Measurement match on a different workbook row,149,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,135,Hinunangan,Canipaan,BH-2,3.0,Measurement match on a different workbook row,150,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,136,Hinunangan,Canipaan,BH-2,4.5,Measurement match on a different workbook row,151,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,137,Hinunangan,Canipaan,BH-2,6.0,Measurement match on a different workbook row,152,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,138,Hinunangan,Canipaan,BH-2,7.5,Measurement match on a different workbook row,153,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,139,Hinunangan,Canipaan,BH-2,9.0,Measurement match on a different workbook row,154,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,140,Hinunangan,Canipaan,BH-2,10.5,Measurement match on a different workbook row,155,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,141,Hinunangan,Canipaan,BH-1,1.5,Measurement match on a different workbook row,156,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,142,Hinunangan,Canipaan,BH-1,2.0,Measurement match on a different workbook row,157,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,143,Hinunangan,Canipaan,BH-1,3.0,Measurement match on a different workbook row,158,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,144,Hinunangan,Canipaan,BH-2,1.5,Measurement match on a different workbook row,159,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,145,Hinunangan,Canipaan,BH-2,2.0,Measurement match on a different workbook row,160,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,146,Hinunangan,Canipaan,BH-2,3.0,Measurement match on a different workbook row,161,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,147,Hinunangan,Canipaan,BH-3,1.5,Measurement match on a different workbook row,162,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,148,Hinunangan,Canipaan,BH-3,2.0,Measurement match on a different workbook row,163,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,149,Hinunangan,Canipaan,BH-3,3.0,Measurement match on a different workbook row,164,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,157,Hinunangan,Nava,BH-1,1.5,Measurement match on a different workbook row,168,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,158,Hinunangan,Nava,BH-1,3.0,Measurement match on a different workbook row,169,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,159,Hinunangan,Nava,BH-1,4.5,Measurement match on a different workbook row,170,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,160,Hinunangan,Nava,BH-1,6.0,Measurement match on a different workbook row,171,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,163,Hinunangan,Nava,BH-1,10.5,Measurement match on a different workbook row,174,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,164,Hinunangan,Nava,BH-2,1.5,Measurement match on a different workbook row,175,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,165,Hinunangan,Nava,BH-2,3.0,Measurement match on a different workbook row,176,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,171,Hinunangan,Nueva Esperanza,BH-1,1.5,Measurement match on a different workbook row,182,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,172,Hinunangan,Nueva Esperanza,BH-1,3.0,Measurement match on a different workbook row,183,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,173,Hinunangan,Nueva Esperanza,BH-1,4.5,Measurement match on a different workbook row,184,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,174,Hinunangan,Nueva Esperanza,BH-1,6.0,Measurement match on a different workbook row,185,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,175,Hinunangan,Nueva Esperanza,BH-1,7.5,Measurement match on a different workbook row,186,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,176,Hinunangan,Nueva Esperanza,BH-1,9.0,Measurement match on a different workbook row,187,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,177,Hinunangan,Nueva Esperanza,BH-2,1.5,Measurement match on a different workbook row,188,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,178,Hinunangan,Nueva Esperanza,BH-2,3.0,Measurement match on a different workbook row,189,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,179,Hinunangan,Nueva Esperanza,BH-2,4.5,Measurement match on a different workbook row,190,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,180,Hinunangan,Nueva Esperanza,BH-2,6.0,Measurement match on a different workbook row,191,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,181,Hinunangan,Nueva Esperanza,BH-2,7.5,Measurement match on a different workbook row,192,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,182,Hinunangan,Nueva Esperanza,BH-2,9.0,Measurement match on a different workbook row,193,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,192,Hinunangan,San Pedro Island,BH-1,1.5,Measurement match on a different workbook row,194,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,193,Hinunangan,San Pedro Island,BH-1,3.0,Measurement match on a different workbook row,195,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,194,Hinunangan,San Pedro Island,BH-1,4.5,Measurement match on a different workbook row,196,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,195,Hinunangan,San Pedro Island,BH-1,6.0,Measurement match on a different workbook row,197,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,196,Hinunangan,San Pedro Island,BH-2,1.5,Measurement match on a different workbook row,198,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,197,Hinunangan,San Pedro Island,BH-2,3.0,Measurement match on a different workbook row,199,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,198,Hinunangan,San Pedro Island,BH-2,4.5,Measurement match on a different workbook row,200,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,199,Hinunangan,San Pedro Island,BH-2,6.0,Measurement match on a different workbook row,201,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,201,Hinunangan,Santo Nino II,BH-1,1.5,Measurement match on a different workbook row,223,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,202,Hinunangan,Santo Nino II,BH-1,2.0,Measurement match on a different workbook row,224,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,203,Hinunangan,Santo Nino II,BH-1,3.0,Measurement match on a different workbook row,225,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,204,Hinunangan,Santo Nino II,BH-2,1.5,Measurement match on a different workbook row,226,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,205,Hinunangan,Santo Nino II,BH-2,2.0,Measurement match on a different workbook row,227,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,206,Hinunangan,Santo Nino II,BH-2,3.0,Measurement match on a different workbook row,228,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,207,Hinunangan,Santo Nino II,BH-3,1.5,Measurement match on a different workbook row,229,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,208,Hinunangan,Santo Nino II,BH-3,2.0,Measurement match on a different workbook row,230,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,209,Hinunangan,Santo Nino II,BH-3,3.0,Measurement match on a different workbook row,231,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,218,Hinundayan,Amaga,BH-1,1.5,Measurement match on a different workbook row,232,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,219,Hinundayan,Amaga,BH-1,3.0,Measurement match on a different workbook row,233,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,220,Hinundayan,Amaga,BH-1,4.5,Measurement match on a different workbook row,234,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,221,Hinundayan,Amaga,BH-1,6.0,Measurement match on a different workbook row,235,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,222,Hinundayan,Amaga,BH-1,7.5,Measurement match on a different workbook row,236,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,223,Hinundayan,Amaga,BH-1,9.0,Measurement match on a different workbook row,237,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,224,Hinundayan,Amaga,BH-1,10.5,Measurement match on a different workbook row,238,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,225,Hinundayan,Amaga,BH-2,1.5,Measurement match on a different workbook row,239,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,226,Hinundayan,Amaga,BH-2,3.0,Measurement match on a different workbook row,240,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,227,Hinundayan,Amaga,BH-2,4.5,Measurement match on a different workbook row,241,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,228,Hinundayan,Amaga,BH-2,6.0,Measurement match on a different workbook row,242,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,229,Hinundayan,Amaga,BH-2,7.5,Measurement match on a different workbook row,243,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,230,Hinundayan,Amaga,BH-2,9.0,Measurement match on a different workbook row,244,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,231,Hinundayan,Amaga,BH-2,10.5,Measurement match on a different workbook row,245,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,232,Hinundayan,Ambao,BH-1,1.05-1.50,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,233,Hinundayan,Ambao,BH-1,2.55-3.00,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,234,Hinundayan,Ambao,BH-1,4.05-4.50,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,235,Hinundayan,Ambao,BH-1,5.55-6.00,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,236,Hinundayan,Ambao,BH-1,7.05-7.50,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,237,Hinundayan,Ambao,BH-1,8.55-9.00,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,239,Hinundayan,Ambao,BH-2,1.05-1.50,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,240,Hinundayan,Ambao,BH-2,2.55-3.00,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,241,Hinundayan,Ambao,BH-2,4.05-4.50,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,242,Hinundayan,Ambao,BH-2,5.55-6.00,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,243,Hinundayan,Ambao,BH-2,7.05-7.50,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,244,Hinundayan,Ambao,BH-2,8.55-9.00,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,246,Hinundayan,Ambao,BH-3,1.05-1.50,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,247,Hinundayan,Ambao,BH-3,2.55-3.00,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,248,Hinundayan,Ambao,BH-3,4.05-4.50,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,249,Hinundayan,Ambao,BH-3,5.55-6.00,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,250,Hinundayan,Ambao,BH-3,7.05-7.50,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,251,Hinundayan,Ambao,BH-3,8.55-9.00,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,253,Hinundayan,An-An,BH-1,1.5,Measurement match on a different workbook row,267,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,254,Hinundayan,An-An,BH-1,2.0,Measurement match on a different workbook row,268,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,255,Hinundayan,An-An,BH-1,3.0,Measurement match on a different workbook row,269,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,256,Hinundayan,An-An,BH-2,1.5,Measurement match on a different workbook row,270,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,257,Hinundayan,An-An,BH-2,2.0,Measurement match on a different workbook row,271,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,258,Hinundayan,An-An,BH-2,3.0,Measurement match on a different workbook row,272,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,259,Hinundayan,An-An,BH-3,1.5,Measurement match on a different workbook row,273,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,260,Hinundayan,An-An,BH-3,2.0,Measurement match on a different workbook row,274,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,261,Hinundayan,An-An,BH-3,3.0,Measurement match on a different workbook row,275,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,288,Hinundayan,Sagbok,BH-1,1.5,Measurement match on a different workbook row,290,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,289,Hinundayan,Sagbok,BH-1,2.0,Measurement match on a different workbook row,291,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,290,Hinundayan,Sagbok,BH-1,3.0,Measurement match on a different workbook row,292,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,291,Hinundayan,Sagbok,BH-2,1.5,Measurement match on a different workbook row,293,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,292,Hinundayan,Sagbok,BH-2,2.0,Measurement match on a different workbook row,294,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,293,Hinundayan,Sagbok,BH-2,3.0,Measurement match on a different workbook row,295,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,294,Hinundayan,Sagbok,BH-3,1.5,Measurement match on a different workbook row,296,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,295,Hinundayan,Sagbok,BH-3,2.0,Measurement match on a different workbook row,297,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,296,Hinundayan,Sagbok,BH-3,3.0,Measurement match on a different workbook row,298,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,299,Libagon,Kawayan,BH-1,1.5,Exact workbook row match,299,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,300,Libagon,Kawayan,BH-1,3.0,Exact workbook row match,300,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,301,Libagon,Kawayan,BH-1,4.5,Exact workbook row match,301,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,302,Libagon,Kawayan,BH-1,6.0,Exact workbook row match,302,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,303,Libagon,Kawayan,BH-2,1.5,Exact workbook row match,303,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,304,Libagon,Kawayan,BH-2,3.0,Exact workbook row match,304,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,305,Libagon,Kawayan,BH-2,4.5,Exact workbook row match,305,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,312,Libagon,Magkasag,BH-2,4.5,Measurement match on a different workbook row,310,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,314,Libagon,Magkasag,BH-1,2.0,Measurement match on a different workbook row,312,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,315,Libagon,Magkasag,BH-1,3.0,Measurement match on a different workbook row,313,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,317,Libagon,Magkasag,BH-2,2.0,Measurement match on a different workbook row,315,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,319,Libagon,Magkasag,BH-3,1.5,Measurement match on a different workbook row,317,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,320,Libagon,Magkasag,BH-3,2.0,Measurement match on a different workbook row,318,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,321,Libagon,Magkasag,BH-3,3.0,Measurement match on a different workbook row,319,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,323,Libagon,Nahaong,BH-1,1.5,Measurement match on a different workbook row,320,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,324,Libagon,Nahaong,BH-1,3.0,Measurement match on a different workbook row,321,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,325,Libagon,Nahaong,BH-1,4.5,Measurement match on a different workbook row,322,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,326,Libagon,Nahaong,BH-1,6.0,Measurement match on a different workbook row,323,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,327,Libagon,Nahaong,BH-1,7.5,Measurement match on a different workbook row,324,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,328,Libagon,Nahaong,BH-1,9.0,Measurement match on a different workbook row,325,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,329,Libagon,Nahaong,BH-1,10.5,Measurement match on a different workbook row,326,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,330,Libagon,Nahaong,BH-2,1.5,Measurement match on a different workbook row,327,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,331,Libagon,Nahaong,BH-2,3.0,Measurement match on a different workbook row,328,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,332,Libagon,Nahaong,BH-2,4.5,Measurement match on a different workbook row,329,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,333,Libagon,Nahaong,BH-2,6.0,Measurement match on a different workbook row,330,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,334,Libagon,Nahaong,BH-2,7.5,Measurement match on a different workbook row,331,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,335,Libagon,Nahaong,BH-2,9.0,Measurement match on a different workbook row,332,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,336,Libagon,Nahaong,BH-2,10.5,Measurement match on a different workbook row,333,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,337,Libagon,Nahulid,BH-1,1.5,Measurement match on a different workbook row,334,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,338,Libagon,Nahulid,BH-1,3.0,Measurement match on a different workbook row,335,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,340,Libagon,Nahulid,BH-2,1.5,Measurement match on a different workbook row,337,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,341,Libagon,Nahulid,BH-2,3.0,Measurement match on a different workbook row,338,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,368,Liloan,Calian,BH-1,1.05-1.50,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,369,Liloan,Calian,BH-1,2.55-3.00,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,370,Liloan,Calian,BH-1,4.05-4.50,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,373,Liloan,Calian,BH-2,1.05-1.50,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,374,Liloan,Calian,BH-2,2.55-3.00,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,375,Liloan,Calian,BH-2,4.05-4.50,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,378,Liloan,Calian,BH-3,1.05-1.50,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,379,Liloan,Calian,BH-3,2.55-3.00,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,380,Liloan,Calian,BH-3,4.05-4.50,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,383,Liloan,Caligangan,BH-1,1.5,Measurement match on a different workbook row,377,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,385,Liloan,Caligangan,BH-2,1.5,Measurement match on a different workbook row,379,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,386,Liloan,Caligangan,BH-2,3.0,Measurement match on a different workbook row,380,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,391,Liloan,Guintoylan,BH-1,1.5,Measurement match on a different workbook row,383,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,392,Liloan,Guintoylan,BH-1,2.0,Measurement match on a different workbook row,384,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,393,Liloan,Guintoylan,BH-1,3.0,Measurement match on a different workbook row,385,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,394,Liloan,Guintoylan,BH-2,1.5,Measurement match on a different workbook row,386,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,395,Liloan,Guintoylan,BH-2,2.0,Measurement match on a different workbook row,387,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,396,Liloan,Guintoylan,BH-2,3.0,Measurement match on a different workbook row,388,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,397,Liloan,Guintoylan,BH-3,1.5,Measurement match on a different workbook row,389,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,398,Liloan,Guintoylan,BH-3,2.0,Measurement match on a different workbook row,390,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,399,Liloan,Guintoylan,BH-3,3.0,Measurement match on a different workbook row,391,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,401,Liloan,Ilag,BH-1,1.5,Measurement match on a different workbook row,392,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,402,Liloan,Ilag,BH-1,2.0,Measurement match on a different workbook row,393,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,403,Liloan,Ilag,BH-1,3.0,Measurement match on a different workbook row,394,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,404,Liloan,Ilag,BH-2,1.5,Measurement match on a different workbook row,395,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,405,Liloan,Ilag,BH-2,2.0,Measurement match on a different workbook row,396,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,406,Liloan,Ilag,BH-2,3.0,Measurement match on a different workbook row,397,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,407,Liloan,Ilag,BH-3,1.5,Measurement match on a different workbook row,398,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,408,Liloan,Ilag,BH-3,2.0,Measurement match on a different workbook row,399,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,409,Liloan,Ilag,BH-3,3.0,Measurement match on a different workbook row,400,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,410,Liloan,Magaupas,BH-1,1.05-1.50,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,411,Liloan,Magaupas,BH-1,2.55-3.00,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,412,Liloan,Magaupas,BH-1,4.05-4.50,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,413,Liloan,Magaupas,BH-1,5.55-6.00,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,414,Liloan,Magaupas,BH-1,7.05-7.50,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,417,Liloan,Magaupas,BH-2,1.05-1.50,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,418,Liloan,Magaupas,BH-2,2.55-3.00,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,419,Liloan,Magaupas,BH-2,4.05-4.50,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,420,Liloan,Magaupas,BH-2,5.55-6.00,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,421,Liloan,Magaupas,BH-2,7.05-7.50,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,424,Liloan,Magaupas,BH-3,1.05-1.50,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,425,Liloan,Magaupas,BH-3,2.55-3.00,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,426,Liloan,Magaupas,BH-3,4.05-4.50,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,427,Liloan,Magaupas,BH-3,5.55-6.00,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,428,Liloan,Magaupas,BH-3,7.05-7.50,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,431,Liloan,New Malangsa,BH-1,1.5,Measurement match on a different workbook row,422,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,433,Liloan,New Malangsa,BH-2,1.5,Measurement match on a different workbook row,424,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,434,Liloan,New Malangsa,BH-2,3.0,Measurement match on a different workbook row,425,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,435,Liloan,New Malangsa,BH-2,4.5,Measurement match on a different workbook row,426,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,436,Liloan,New Malangsa,BH-2,6.0,Measurement match on a different workbook row,427,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,439,Liloan,Molopolo,BH-1,1.5,Measurement match on a different workbook row,429,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,440,Liloan,Molopolo,BH-1,3.0,Measurement match on a different workbook row,430,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,441,Liloan,Molopolo,BH-1,4.5,Measurement match on a different workbook row,431,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,442,Liloan,Molopolo,BH-1,6.0,Measurement match on a different workbook row,432,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,443,Liloan,Molopolo,BH-1,7.5,Measurement match on a different workbook row,433,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,444,Liloan,Molopolo,BH-1,9.0,Measurement match on a different workbook row,434,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,445,Liloan,Molopolo,BH-1,10.5,Measurement match on a different workbook row,435,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,446,Liloan,Molopolo,BH-2,1.5,Measurement match on a different workbook row,436,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,447,Liloan,Molopolo,BH-2,3.0,Measurement match on a different workbook row,437,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,448,Liloan,Molopolo,BH-2,4.5,Measurement match on a different workbook row,438,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,449,Liloan,Molopolo,BH-2,6.0,Measurement match on a different workbook row,439,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,450,Liloan,Molopolo,BH-2,7.5,Measurement match on a different workbook row,440,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,451,Liloan,Molopolo,BH-2,9.0,Measurement match on a different workbook row,441,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,452,Liloan,Molopolo,BH-2,10.5,Measurement match on a different workbook row,442,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,542,Maasin City,Mambajao,BH-1,1.5,Measurement match on a different workbook row,576,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,543,Maasin City,Mambajao,BH-1,3.0,Measurement match on a different workbook row,577,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,544,Maasin City,Mambajao,BH-1,4.0,Measurement match on a different workbook row,578,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,545,Maasin City,Mambajao,BH-1,6.0,Measurement match on a different workbook row,579,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,546,Maasin City,Mambajao,BH-1,7.5,Measurement match on a different workbook row,580,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,547,Maasin City,Mambajao,BH-1,9.0,Measurement match on a different workbook row,581,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,548,Maasin City,Mambajao,BH-1,10.5,Measurement match on a different workbook row,582,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,746,Macrohon,Rizal,BH-1,1.5,Measurement match on a different workbook row,761,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,747,Macrohon,Rizal,BH-1,3.0,Measurement match on a different workbook row,762,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,748,Macrohon,Rizal,BH-1,4.5,Measurement match on a different workbook row,763,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,750,Macrohon,Rizal,BH-2,1.5,Measurement match on a different workbook row,765,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,751,Macrohon,Rizal,BH-2,3.0,Measurement match on a different workbook row,766,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,752,Macrohon,Rizal,BH-2,4.5,Measurement match on a different workbook row,767,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,755,Macrohon,San Isidro,BH-1,1.5,Measurement match on a different workbook row,769,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,756,Macrohon,San Isidro,BH-1,3.0,Measurement match on a different workbook row,770,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,757,Macrohon,San Isidro,BH-1,4.5,Measurement match on a different workbook row,771,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,758,Macrohon,San Isidro,BH-1,6.0,Measurement match on a different workbook row,772,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,759,Macrohon,San Isidro,BH-1,7.5,Measurement match on a different workbook row,773,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,760,Macrohon,San Isidro,BH-1,10.5,Measurement match on a different workbook row,774,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,761,Macrohon,San Isidro,BH-2,1.5,Measurement match on a different workbook row,775,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,762,Macrohon,San Isidro,BH-2,3.0,Measurement match on a different workbook row,776,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,763,Macrohon,San Isidro,BH-2,4.5,Measurement match on a different workbook row,777,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,764,Macrohon,San Isidro,BH-2,6.0,Measurement match on a different workbook row,778,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,765,Macrohon,San Isidro,BH-2,7.5,Measurement match on a different workbook row,779,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,766,Macrohon,San Isidro,BH-2,9.0,Measurement match on a different workbook row,780,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,767,Macrohon,San Isidro,BH-2,10.5,Measurement match on a different workbook row,781,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,768,Macrohon,San Joaquin,BH-1,1.5,Measurement match on a different workbook row,782,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,769,Macrohon,San Joaquin,BH-1,3.0,Measurement match on a different workbook row,783,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,770,Macrohon,San Joaquin,BH-1,4.5,Measurement match on a different workbook row,784,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,771,Macrohon,San Joaquin,BH-1,6.0,Measurement match on a different workbook row,785,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,772,Macrohon,San Joaquin,BH-1,7.5,Measurement match on a different workbook row,786,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,773,Macrohon,San Joaquin,BH-1,9.0,Measurement match on a different workbook row,787,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,774,Macrohon,San Joaquin,BH-1,10.5,Measurement match on a different workbook row,788,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,775,Macrohon,San Joaquin,BH-2,1.5,Measurement match on a different workbook row,789,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,776,Macrohon,San Joaquin,BH-2,3.0,Measurement match on a different workbook row,790,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,777,Macrohon,San Joaquin,BH-2,4.5,Measurement match on a different workbook row,791,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,778,Macrohon,San Joaquin,BH-2,6.0,Measurement match on a different workbook row,792,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,779,Macrohon,San Joaquin,BH-2,7.5,Measurement match on a different workbook row,793,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,780,Macrohon,San Joaquin,BH-2,9.0,Measurement match on a different workbook row,794,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,781,Macrohon,San Joaquin,BH-2,10.5,Measurement match on a different workbook row,795,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,782,Macrohon,San Roque,BH-1,1.5,Measurement match on a different workbook row,796,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,783,Macrohon,San Roque,BH-2,1.5,Measurement match on a different workbook row,797,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,784,Macrohon,Sindangan,BH-1,1.5,Measurement match on a different workbook row,801,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,785,Macrohon,Sindangan,BH-1,3.0,Measurement match on a different workbook row,802,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,787,Macrohon,Sindangan,BH-1,9.0,Measurement match on a different workbook row,804,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,788,Macrohon,Sindangan,BH-2,1.5,Measurement match on a different workbook row,805,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,789,Macrohon,Sindangan,BH-2,3.0,Measurement match on a different workbook row,806,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,791,Macrohon,Sindangan,BH-2,9.0,Measurement match on a different workbook row,808,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,792,Macrohon,Villa Jacinta,BH-1,1.5,Measurement match on a different workbook row,809,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,793,Macrohon,Villa Jacinta,BH-1,3.0,Measurement match on a different workbook row,810,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,794,Macrohon,Villa Jacinta,BH-1,4.5,Measurement match on a different workbook row,811,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,795,Macrohon,Villa Jacinta,BH-1,7.5,Measurement match on a different workbook row,812,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,796,Macrohon,Villa Jacinta,BH-1,9.0,Measurement match on a different workbook row,813,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,797,Macrohon,Villa Jacinta,BH-1,10.0,Measurement match on a different workbook row,814,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,798,Macrohon,Villa Jacinta,BH-2,1.5,Measurement match on a different workbook row,815,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,799,Macrohon,Villa Jacinta,BH-2,3.0,Measurement match on a different workbook row,816,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,800,Macrohon,Villa Jacinta,BH-2,4.5,Measurement match on a different workbook row,817,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,801,Macrohon,Villa Jacinta,BH-2,6.0,Measurement match on a different workbook row,818,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,802,Macrohon,Villa Jacinta,BH-2,7.5,Measurement match on a different workbook row,819,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,803,Macrohon,Villa Jacinta,BH-2,9.0,Measurement match on a different workbook row,820,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,804,Macrohon,Villa Jacinta,BH-2,10.5,Measurement match on a different workbook row,821,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,942,Padre Burgos,Santo Rosario,BH-1,1.5,Measurement match on a different workbook row,972,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,943,Padre Burgos,Santo Rosario,BH-1,2.0,Measurement match on a different workbook row,973,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,944,Padre Burgos,Santo Rosario,BH-1,3.0,Measurement match on a different workbook row,974,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,945,Padre Burgos,Santo Rosario,BH-2,1.5,Measurement match on a different workbook row,975,Coordinates blank on matching workbook borehole,Note unverified,Matched
+DATA CONSOLIDATION,946,Padre Burgos,Santo Rosario,BH-2,2.0,Measurement match on a different workbook row,976,Coordinates blank on matching workbook borehole,Note unverified,Matched
+DATA CONSOLIDATION,947,Padre Burgos,Santo Rosario,BH-2,3.0,Measurement match on a different workbook row,977,Coordinates blank on matching workbook borehole,Note unverified,Matched
+DATA CONSOLIDATION,948,Padre Burgos,Santo Rosario,BH-3,1.5,Measurement match on a different workbook row,978,Coordinates blank on matching workbook borehole,Note unverified,Matched
+DATA CONSOLIDATION,949,Padre Burgos,Santo Rosario,BH-3,2.0,Measurement match on a different workbook row,979,Coordinates blank on matching workbook borehole,Note unverified,Matched
+DATA CONSOLIDATION,950,Padre Burgos,Santo Rosario,BH-3,3.0,Measurement match on a different workbook row,980,Coordinates blank on matching workbook borehole,Note unverified,Matched
+DATA CONSOLIDATION,1010,Saint Bernard,Catmon,BH-1,1.05-1.50,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,1011,Saint Bernard,Catmon,BH-1,2.55-3.00,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,1012,Saint Bernard,Catmon,BH-1,4.05-4.50,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,1013,Saint Bernard,Catmon,BH-1,5.55-6.00,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,1014,Saint Bernard,Catmon,BH-1,7.05-7.50,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,1017,Saint Bernard,Catmon,BH-2,1.05-1.50,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,1018,Saint Bernard,Catmon,BH-2,2.55-3.00,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,1019,Saint Bernard,Catmon,BH-2,4.05-4.50,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,1020,Saint Bernard,Catmon,BH-2,5.55-6.00,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,1021,Saint Bernard,Catmon,BH-2,7.05-7.50,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,1024,Saint Bernard,Catmon,BH-3,1.05-1.50,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,1025,Saint Bernard,Catmon,BH-3,2.55-3.00,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,1026,Saint Bernard,Catmon,BH-3,4.05-4.50,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,1027,Saint Bernard,Catmon,BH-3,5.55-6.00,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,1028,Saint Bernard,Catmon,BH-3,7.05-7.50,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,1039,Saint Bernard,Himos-onan,BH-1,1.5,Measurement match on a different workbook row,1074,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,1040,Saint Bernard,Himos-onan,BH-1,3.0,Measurement match on a different workbook row,1075,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,1041,Saint Bernard,Himos-onan,BH-1,4.5,Measurement match on a different workbook row,1076,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,1042,Saint Bernard,Himos-onan,BH-1,6.0,Measurement match on a different workbook row,1077,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,1043,Saint Bernard,Himos-onan,BH-1,7.5,Measurement match on a different workbook row,1078,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,1044,Saint Bernard,Himos-onan,BH-1,9.0,Measurement match on a different workbook row,1079,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,1045,Saint Bernard,Himos-onan,BH-1,10.5,Measurement match on a different workbook row,1080,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,1063,Saint Bernard,Panian,BH-1,1.5,Measurement match on a different workbook row,1093,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,1064,Saint Bernard,Panian,BH-1,2.0,Measurement match on a different workbook row,1094,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,1065,Saint Bernard,Panian,BH-1,3.0,Measurement match on a different workbook row,1095,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,1066,Saint Bernard,Panian,BH-2,1.5,Measurement match on a different workbook row,1096,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,1067,Saint Bernard,Panian,BH-2,2.0,Measurement match on a different workbook row,1097,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,1068,Saint Bernard,Panian,BH-2,3.0,Measurement match on a different workbook row,1098,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,1069,Saint Bernard,Panian,BH-3,1.5,Measurement match on a different workbook row,1099,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,1070,Saint Bernard,Panian,BH-3,2.0,Measurement match on a different workbook row,1100,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,1071,Saint Bernard,Panian,BH-3,3.0,Measurement match on a different workbook row,1101,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,1139,San Juan,Santa Filomena,BH-1,1.5,Measurement match on a different workbook row,1186,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,1140,San Juan,Santa Filomena,BH-1,2.0,Measurement match on a different workbook row,1187,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,1141,San Juan,Santa Filomena,BH-1,3.0,Measurement match on a different workbook row,1188,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,1142,San Juan,Santa Filomena,BH-2,1.5,Measurement match on a different workbook row,1189,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,1143,San Juan,Santa Filomena,BH-2,2.0,Measurement match on a different workbook row,1190,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,1144,San Juan,Santa Filomena,BH-2,3.0,Measurement match on a different workbook row,1191,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,1145,San Juan,Santa Filomena,BH-3,1.5,Measurement match on a different workbook row,1192,Coordinates blank on matching workbook borehole,Note unverified,Matched
+DATA CONSOLIDATION,1146,San Juan,Santa Filomena,BH-3,2.0,Measurement match on a different workbook row,1193,Coordinates blank on matching workbook borehole,Note unverified,Matched
+DATA CONSOLIDATION,1147,San Juan,Santa Filomena,BH-3,3.0,Measurement match on a different workbook row,1194,Coordinates blank on matching workbook borehole,Note unverified,Matched
+DATA CONSOLIDATION,1150,San Juan,Pong-oy,BH-1,1.5,Measurement match on a different workbook row,1195,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,1176,San Ricardo,Benit,BH-1,1.5,Measurement match on a different workbook row,1212,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,1177,San Ricardo,Benit,BH-1,3.0,Measurement match on a different workbook row,1213,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,1178,San Ricardo,Benit,BH-1,4.5,Measurement match on a different workbook row,1214,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,1179,San Ricardo,Benit,BH-2,1.5,Measurement match on a different workbook row,1215,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,1180,San Ricardo,Benit,BH-2,3.0,Measurement match on a different workbook row,1216,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,1181,San Ricardo,Benit,BH-2,4.5,Measurement match on a different workbook row,1217,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,1182,San Ricardo,Benit,BH-2,6.0,Measurement match on a different workbook row,1218,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,1230,Silago,Mercedes,BH-1,1.5,Measurement match on a different workbook row,1260,Workbook coordinates differ,Matches source row,Matched
+DATA CONSOLIDATION,1231,Silago,Mercedes,BH-2,1.5,Measurement match on a different workbook row,1261,Workbook coordinates differ,Note unverified,Matched
+DATA CONSOLIDATION,1265,Sogod,Kanangkaan,BH-1,1.5,Measurement match on a different workbook row,1276,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,1266,Sogod,Kanangkaan,BH-1,3.0,Measurement match on a different workbook row,1277,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,1267,Sogod,Kanangkaan,BH-2,1.5,Measurement match on a different workbook row,1278,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,1268,Sogod,Kanangkaan,BH-2,3.0,Measurement match on a different workbook row,1279,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,1269,Sogod,Kanangkaan,BH-1,1.5,Measurement match on a different workbook row,1280,Workbook coordinates differ,Matches source row,Matched
+DATA CONSOLIDATION,1270,Sogod,Kanangkaan,BH-1,2.0,Measurement match on a different workbook row,1281,Workbook coordinates differ,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,1271,Sogod,Kanangkaan,BH-1,3.0,Measurement match on a different workbook row,1282,Workbook coordinates differ,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,1272,Sogod,Kanangkaan,BH-2,1.5,Measurement match on a different workbook row,1283,Workbook coordinates differ,Note unverified,Matched
+DATA CONSOLIDATION,1273,Sogod,Kanangkaan,BH-2,2.0,Measurement match on a different workbook row,1284,Workbook coordinates differ,Note unverified,Matched
+DATA CONSOLIDATION,1274,Sogod,Kanangkaan,BH-2,3.0,Measurement match on a different workbook row,1285,Workbook coordinates differ,Note unverified,Matched
+DATA CONSOLIDATION,1275,Sogod,Kanangkaan,BH-3,1.5,Measurement match on a different workbook row,1286,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,1276,Sogod,Kanangkaan,BH-3,2.0,Measurement match on a different workbook row,1287,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,1277,Sogod,Kanangkaan,BH-3,3.0,Measurement match on a different workbook row,1288,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,1280,Sogod,Concepcion,BH-1,1.5,Measurement match on a different workbook row,1298,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,1281,Sogod,Concepcion,BH-1,2.0,Measurement match on a different workbook row,1299,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,1282,Sogod,Concepcion,BH-1,3.0,Measurement match on a different workbook row,1300,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,1283,Sogod,Concepcion,BH-2,1.5,Measurement match on a different workbook row,1301,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,1285,Sogod,Concepcion,BH-2,3.0,Measurement match on a different workbook row,1303,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,1286,Sogod,Concepcion,BH-3,1.5,Measurement match on a different workbook row,1304,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,1287,Sogod,Concepcion,BH-3,2.0,Measurement match on a different workbook row,1305,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,1288,Sogod,Concepcion,BH-3,3.0,Measurement match on a different workbook row,1306,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,1293,Sogod,Magatas,BH-1,1.5,Measurement match on a different workbook row,1307,Coordinates blank on matching workbook borehole,Matches source row,Matched
+DATA CONSOLIDATION,1296,Sogod,Magatas,BH-2,1.5,Measurement match on a different workbook row,1310,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,1297,Sogod,Magatas,BH-2,3.0,Measurement match on a different workbook row,1311,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,1305,Sogod,Pandan-San Miguel,BH-1,1.05-1.50,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,1306,Sogod,Pandan-San Miguel,BH-1,2.55-3.00,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,1307,Sogod,Pandan-San Miguel,BH-1,4.05-4.50,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,1310,Sogod,Pandan-San Miguel,BH-2,1.05-1.50,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,1311,Sogod,Pandan-San Miguel,BH-2,2.55-3.00,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,1312,Sogod,Pandan-San Miguel,BH-2,4.05-4.50,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,1315,Sogod,Pandan-San Miguel,BH-3,1.05-1.50,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,1316,Sogod,Pandan-San Miguel,BH-3,2.55-3.00,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,1317,Sogod,Pandan-San Miguel,BH-3,4.05-4.50,No workbook row match,,Coordinates unverified: no workbook row match,Note unverified,Matched
+DATA CONSOLIDATION,1370,Tomas Oppus,Cabascan,BH-1,1.5,Measurement match on a different workbook row,1382,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,1371,Tomas Oppus,Cabascan,BH-1,3.0,Measurement match on a different workbook row,1383,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,1372,Tomas Oppus,Cabascan,BH-1,4.5,Measurement match on a different workbook row,1384,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,1373,Tomas Oppus,Cabascan,BH-1,6.0,Measurement match on a different workbook row,1385,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,1374,Tomas Oppus,Cabascan,BH-1,7.5,Measurement match on a different workbook row,1386,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,1375,Tomas Oppus,Cabascan,BH-2,1.5,Measurement match on a different workbook row,1387,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,1376,Tomas Oppus,Cabascan,BH-2,3.0,Measurement match on a different workbook row,1388,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,1377,Tomas Oppus,Cabascan,BH-2,4.5,Measurement match on a different workbook row,1389,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,1378,Tomas Oppus,Cabascan,BH-2,6.0,Measurement match on a different workbook row,1390,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,1379,Tomas Oppus,Cabascan,BH-2,7.5,Measurement match on a different workbook row,1391,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,1383,Tomas Oppus,Carnaga,BH-1,1.5,Measurement match on a different workbook row,1406,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,1384,Tomas Oppus,Carnaga,BH-1,3.0,Measurement match on a different workbook row,1407,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,1385,Tomas Oppus,Carnaga,BH-2,1.5,Measurement match on a different workbook row,1408,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,1386,Tomas Oppus,Carnaga,BH-2,3.0,Measurement match on a different workbook row,1409,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,1387,Tomas Oppus,Carnaga,BH-3,1.5,Measurement match on a different workbook row,1410,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,1388,Tomas Oppus,Carnaga,BH-3,3.0,Measurement match on a different workbook row,1411,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,1402,Tomas Oppus,Maslog,BH-1,1.5,Measurement match on a different workbook row,1418,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,1403,Tomas Oppus,Maslog,BH-1,3.0,Measurement match on a different workbook row,1419,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,1404,Tomas Oppus,Maslog,BH-1,4.5,Measurement match on a different workbook row,1420,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,1405,Tomas Oppus,Maslog,BH-2,1.5,Measurement match on a different workbook row,1421,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,1406,Tomas Oppus,Maslog,BH-2,3.0,Measurement match on a different workbook row,1422,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,1407,Tomas Oppus,Maslog,BH-2,4.5,Measurement match on a different workbook row,1423,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,1409,Tomas Oppus,Rizal,BH-1,1.5,Measurement match on a different workbook row,1424,Workbook coordinates match,Matches source row,Matched
+DATA CONSOLIDATION,1410,Tomas Oppus,Rizal,BH-1,3.0,Measurement match on a different workbook row,1425,Workbook coordinates match,Matches note elsewhere in same borehole,Matched
+DATA CONSOLIDATION,1412,Tomas Oppus,Rizal,BH-2,1.5,Measurement match on a different workbook row,1427,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,1413,Tomas Oppus,Rizal,BH-2,3.0,Measurement match on a different workbook row,1428,Workbook coordinates match,Note unverified,Matched
+DATA CONSOLIDATION,1414,Tomas Oppus,Rizal,BH-2,4.5,Measurement match on a different workbook row,1429,Workbook coordinates match,Note unverified,Matched

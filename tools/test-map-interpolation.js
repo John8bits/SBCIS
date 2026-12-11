@@ -53,7 +53,7 @@ async function testMap(mobile, base, capacity = 135, expectedColor = '#FF7043', 
             : [{ bearing_capacity_kpa: capacity, layer_number: 3, soil_type: 'Clay', soil_classification: 'CL', depth_from_m: 0, depth_to_m: 2 },
                 { bearing_capacity_kpa: 300, layer_number: 7, soil_type: 'Sand', soil_classification: 'SP', depth_from_m: 2, depth_to_m: 4 },
                 { layer_number: 9, soil_type: '   ', soil_classification: null }] }];
-    const layers = new Set(), markers = [], featureLayers = [];
+    const layers = new Set(), markers = [], featureLayers = [], tileLayers = [];
     const makeLayer = () => ({ children: new Set(), addTo(parent) { layers.add(this); parent.children?.add(this); this.parent = parent; return this; },
         remove() { layers.delete(this); }, events: {},
         on(key, fn) { const previous = this.events[key]; this.events[key] = (...args) => { previous?.(...args); return fn(...args); }; return this; },
@@ -97,7 +97,13 @@ async function testMap(mobile, base, capacity = 135, expectedColor = '#FF7043', 
         addFeatures(data);
         return group;
     };
-    const L = { map: (id, options) => { map.options = options; return map; }, tileLayer: makeLayer, geoJSON, layerGroup: makeLayer, canvas: () => ({}), DomEvent: { stopPropagation() {} },
+    const L = { map: (id, options) => { map.options = options; return map; },
+        tileLayer: (url, options) => {
+            const layer = Object.assign(makeLayer(), { url, options });
+            tileLayers.push(layer);
+            return layer;
+        },
+        geoJSON, layerGroup: makeLayer, canvas: () => ({}), DomEvent: { stopPropagation() {} },
         divIcon: options => options,
         latLng: (lat, lng) => ({ lat, lng }),
         polyline: (positions, options) => { const line = makeLayer(); line.positions = positions; line.options = options; return line; },
@@ -165,6 +171,46 @@ async function testMap(mobile, base, capacity = 135, expectedColor = '#FF7043', 
     assert.ok(map.fitCount > fitBeforeSurfaceBarangay, 'Second click zooms to its barangay');
     assert.equal(get('locationName').textContent, 'Test Barangay');
     assert.equal(get('gisDataModal').hidden, true);
+    const satellite = tileLayers.find(layer => layer.url.includes('World_Imagery'));
+    const streets = tileLayers.find(layer => layer.url.includes('openstreetmap.org'));
+    const basemap = get('toggleBasemap');
+    const beforeBasemap = map.fitCount;
+    const surfaceVisible = get('toggleSurface').getAttribute('aria-pressed');
+    assert.equal(basemap.getAttribute('aria-pressed'), 'true');
+    assert.ok(map.hasLayer(satellite));
+    assert.match(satellite.options.attribution, /Esri/);
+    assert.equal(satellite.options.maxNativeZoom, 18);
+    assert.equal(satellite.options.maxZoom, 21);
+    assert.equal(streets.options.maxNativeZoom, 19);
+    assert.equal(streets.options.maxZoom, 21);
+    assert.equal(map.options.maxZoom, 21);
+    const references = tileLayers.filter(layer => layer.url.includes('/Reference/'));
+    assert.equal(references.length, 2);
+    assert.equal(references[0].options.maxNativeZoom, 15);
+    assert.equal(references[0].options.maxZoom, 16);
+    assert.equal(references[1].options.maxNativeZoom, 18);
+    assert.equal(references[1].options.maxZoom, 19);
+    for (const layer of [satellite, ...references]) assert.match(layer.url, /\?blankTile=false$/);
+    basemap.events.click();
+    assert.ok(map.hasLayer(streets));
+    assert.ok(!map.hasLayer(satellite));
+    assert.equal(map.fitCount, beforeBasemap);
+    assert.equal(get('locationName').textContent, 'Test Barangay');
+    assert.equal(get('toggleSurface').getAttribute('aria-pressed'), surfaceVisible);
+    basemap.events.click();
+    satellite.events.loading();
+    satellite.events.tileload();
+    satellite.events.tileerror();
+    satellite.events.load();
+    assert.ok(map.hasLayer(satellite), 'Some missing tiles do not force a fallback');
+    assert.ok(map.hasLayer(streets), 'Street tiles fill gaps below partial imagery');
+    assert.ok(streets.options.zIndex < satellite.options.zIndex);
+    satellite.events.loading();
+    satellite.events.tileerror();
+    satellite.events.load();
+    assert.ok(map.hasLayer(streets), 'A failed imagery view falls back to streets');
+    assert.equal(get('gisBasemapStatus').hidden, false);
+    assert.equal(basemap.getAttribute('aria-pressed'), 'false');
     const boreholePin = markers.find(marker => marker.options.title === 'Fixture: view soil record');
     assert.ok(boreholePin, 'Borehole point is rendered above the interpolation map');
     assert.ok(boreholePin.popup, 'Borehole point opens a data popup');

@@ -1,5 +1,6 @@
 /config/database.local.php
 /config/email.local.php
+/config/interpolation-exclusions.local.json
 /.env
 /.env.*
 !/config/database.local.example.php

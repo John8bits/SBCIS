@@ -1575,6 +1575,61 @@
   position: static;
 }
 
+.gis-basemap-toggle[aria-pressed="true"] {
+  background: #e1f2ea;
+  border-color: #7eb29c;
+}
+
+.gis-imagery-detail:not([hidden]) {
+  position: absolute;
+  top: 70px;
+  right: 18px;
+  z-index: 462;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  max-width: calc(100% - 36px);
+  padding: 4px 8px 4px 12px;
+  border: 1px solid #b2cebf;
+  border-radius: 10px;
+  color: #244738;
+  background: #f5faf6;
+  box-shadow: 0 2px 8px #102b2433;
+  font-size: 12px;
+}
+
+.gis-imagery-detail button {
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 6px;
+  color: #104c39;
+  background: #e0f0e7;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gis-map-shell:has(.gis-measure-panel:not([hidden])) .gis-imagery-detail {
+  display: none;
+}
+
+.gis-basemap-status {
+  position: absolute;
+  inset: auto 62px 58px auto;
+  z-index: 465;
+  max-width: min(290px, calc(100% - 86px));
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: #173c2e;
+  background: #f5faf6;
+  box-shadow: 0 2px 8px #102b2433;
+  font-size: 12px;
+  pointer-events: none;
+}
+
 .gis-fullscreen-exit {
   display: none;
 }
@@ -1813,6 +1868,7 @@
 
   .gis-fullscreen-toggle span,
   .gis-insights-toggle span,
+  .gis-basemap-toggle span,
   .gis-quick-reset span {
     display: none;
   }
@@ -1837,7 +1893,7 @@
 
   .gis-capacity-card {
     right: 12px;
-    bottom: 18px;
+    bottom: 52px;
     left: 12px;
     width: auto;
     transform: none;
@@ -1913,15 +1969,20 @@
 @media (max-width: 800px) {
   .gis-measure-toggle span { display: none; }
   .gis-map-shell .gis-measure-panel { top: 68px; left: 12px; width: min(310px, calc(100% - 24px)); max-height: calc(100% - 84px); }
+  .gis-basemap-status { inset: 68px 12px auto auto; }
 }
 @media (max-width: 480px) {
   .gis-explorer-toggle .toggle-label { display: none; }
   .gis-explorer-toggle { width: 44px; justify-content: center; padding-inline: 0; }
   .gis-map-actions { gap: 6px; }
 }
-@media (max-width: 360px) {
+@media (max-width: 390px) {
   .gis-map-actions { max-width: calc(100% - 76px); flex-wrap: wrap; justify-content: flex-end; }
   .gis-map-shell .gis-measure-panel { top: 116px; max-height: calc(100% - 132px); }
+  .gis-basemap-status { top: 116px; }
+}
+@media (max-width: 374px) {
+  .gis-imagery-detail:not([hidden]) { top: 116px; right: 12px; }
 }
 
 .gis-local-qa-notice { position: absolute; z-index: 470; top: 48px; left: 12px; max-width: calc(100% - 90px); padding: 7px 10px; background: #fff4cf; color: #614600; font-size: 11px; pointer-events: none; }

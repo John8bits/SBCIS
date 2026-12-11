@@ -10,8 +10,8 @@ final class InterpolationPublicationPolicy
     {
         $validation = $output['validation'] ?? [];
         $reasons = [];
-        if (($input['outside_borehole_count'] ?? 0) > 0) {
-            $reasons[] = 'One or more source rows are outside the study boundary and were quarantined.';
+        if (($input['unreviewed_outside_borehole_count'] ?? $input['outside_borehole_count'] ?? 0) > 0) {
+            $reasons[] = 'Review the quarantined boreholes outside the study boundary.';
         }
         if (($input['conflicting_coordinate_group_count'] ?? 0) > 0) {
             $reasons[] = 'Observations at the same coordinates have conflicting values or depth intervals.';

@@ -8,7 +8,7 @@ use InvalidArgumentException;
 
 final class InterpolationConfig
 {
-    public const PUBLICATION_POLICY_VERSION = 6;
+    public const PUBLICATION_POLICY_VERSION = 7;
     // Non-field records remain detectable so they can never enter a published
     // engineering-reference surface, even if legacy data is imported.
     public const NON_FIELD_CODE_PREFIXES = ['SYNTH-DEMO-'];
@@ -69,13 +69,34 @@ final class InterpolationConfig
             (PHP_SAPI === 'cli' || in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true));
     }
 
+    /** Coordinates for records reviewed for exclusion, keyed by their exact borehole codes. */
+    public static function reviewedOutsideCoordinates(): array
+    {
+        $path = __DIR__ . '/interpolation-exclusions.local.json';
+        if (!is_file($path)) return [];
+        $json = file_get_contents($path);
+        if ($json === false) throw new \RuntimeException('Cannot read interpolation exclusions.');
+        $settings = json_decode($json, false, 512, JSON_THROW_ON_ERROR);
+        if (!$settings instanceof \stdClass) throw new \RuntimeException('Invalid interpolation exclusions.');
+        $coordinates = (array) $settings;
+        foreach ($coordinates as $code => $point) {
+            if (!is_string($code) || trim($code) !== $code || $code === '' || !is_string($point) ||
+                !preg_match('/^-?\d{1,2}\.\d{7},-?\d{1,3}\.\d{7}$/D', $point)) {
+                throw new \RuntimeException('Invalid reviewed interpolation exclusion.');
+            }
+        }
+        ksort($coordinates, SORT_STRING);
+        return $coordinates;
+    }
+
     /** Cheap enough for cached reads; changes revoke incompatible publications. */
     public static function publicationFingerprint(): string
     {
         $settings = [self::PUBLICATION_POLICY_VERSION, self::qaPublicationEnabled(), self::BEARING_CAPACITY_CLASSES,
             self::PUBLIC_VARIABLES, self::MAX_OBSERVATIONS, self::NON_FIELD_CODE_PREFIXES, self::INTERPOLATION_METHOD,
             self::IDW_POWER, self::MAX_SUPPORT_DISTANCE_KM, self::TECHNICAL_MINIMUM_POINTS,
-            self::MAX_VALIDATION_POINTS, self::APPROVED_VARIABLE, self::allowSyntheticTestData()];
+            self::MAX_VALIDATION_POINTS, self::APPROVED_VARIABLE, self::allowSyntheticTestData(),
+            self::reviewedOutsideCoordinates()];
         foreach (['boundary', 'municipalities', 'barangays'] as $name) {
             $hash = @hash_file('sha256', dirname(__DIR__) . '/src/qgis/southern_leyte_' . $name . '.geojson');
             if ($hash === false) throw new \RuntimeException('Publication geometry is unavailable.');

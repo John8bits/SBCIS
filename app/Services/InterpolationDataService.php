@@ -26,6 +26,8 @@ final class InterpolationDataService
         $reasons = [];
         $nonFieldBoreholes = [];
         $outsideBoreholes = [];
+        $unreviewedOutsideBoreholes = [];
+        $reviewedOutsideCoordinates = InterpolationConfig::reviewedOutsideCoordinates();
 
         // Provenance belongs to the borehole, not an individual layer. If any
         // row identifies a borehole as synthetic/demo data, reject every layer
@@ -53,6 +55,10 @@ final class InterpolationDataService
             } elseif (!$this->boundary->contains($record['latitude'], $record['longitude'])) {
                 $reason = 'outside_study_boundary';
                 $outsideBoreholes[$boreholeKey] = true;
+                $coordinate = sprintf('%.7F,%.7F', $record['latitude'], $record['longitude']);
+                if (($reviewedOutsideCoordinates[$record['borehole_code']] ?? null) !== $coordinate) {
+                    $unreviewedOutsideBoreholes[$boreholeKey] = true;
+                }
             } elseif ($record['soil_layer_id'] === null) {
                 $reason = 'no_observation';
             } elseif ($variable === null) {
@@ -142,6 +148,7 @@ final class InterpolationDataService
             'consolidated_count' => $consolidatedCount, 'conflicting_coordinate_group_count' => $conflictingGroupCount,
             'exclusion_reasons' => (object) $reasons,
             'outside_borehole_count' => count($outsideBoreholes),
+            'unreviewed_outside_borehole_count' => count($unreviewedOutsideBoreholes),
             'non_field_borehole_count' => count($nonFieldBoreholes),
             'observed_range' => $values ? ['min' => min($values), 'max' => max($values)] : null,
             'points' => $points, 'available_variables' => $this->config->publicVariables(),
