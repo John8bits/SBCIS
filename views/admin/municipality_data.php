@@ -2,6 +2,7 @@
 
 use App\Database\Connection;
 use App\Services\MunicipalityDatasetService;
+use App\Services\MunicipalityImportService;
 use App\Services\MunicipalityWorkbook;
 use App\Support\AdminSession;
 use App\Support\View;
@@ -16,7 +17,8 @@ $activePage = 'municipality_data.php';
 $bodyClass = 'compiled-data-page';
 $extraHead = '<link rel="stylesheet" href="../../src/css/compiled-data.css?v=' . filemtime(__DIR__ . '/../../src/css/compiled-data.css') . '">' .
     '<link rel="stylesheet" href="../../src/css/municipality-data.css?v=' . filemtime(__DIR__ . '/../../src/css/municipality-data.css') . '">' .
-    '<script src="../../src/js/compiled-data.js?v=' . filemtime(__DIR__ . '/../../src/js/compiled-data.js') . '" defer></script>';
+    '<script src="../../src/js/compiled-data.js?v=' . filemtime(__DIR__ . '/../../src/js/compiled-data.js') . '" defer></script>' .
+    '<script src="../../src/js/municipality-data.js?v=' . filemtime(__DIR__ . '/../../src/js/municipality-data.js') . '" defer></script>';
 $service = null;
 $state = $counts = $history = $data = [];
 $error = $loadError = null;
@@ -30,7 +32,7 @@ $page = filter_var($_GET['page'] ?? 1, FILTER_VALIDATE_INT, ['options' => ['min_
 $perPage = filter_var($_GET['rows'] ?? 25, FILTER_VALIDATE_INT) ?: 25;
 if (!in_array($perPage, [10, 25, 50, 100], true)) $perPage = 25;
 $preview = $_SESSION['municipality_preview'] ?? null;
-if ($preview && ($preview['expires'] ?? 0) < time()) {
+if ($preview && (($preview['expires'] ?? 0) < time() || !isset($preview['fingerprint']))) {
     if (is_file($preview['path'] ?? '')) @unlink($preview['path']);
     unset($_SESSION['municipality_preview']);
     $preview = null;
@@ -44,23 +46,38 @@ if (($_GET['download'] ?? '') === 'validation' && $preview &&
         exit('The validation preview is no longer available.');
     }
     $report = json_decode($json, true, 512, JSON_THROW_ON_ERROR);
+    $plan = (new MunicipalityImportService(Connection::get()))->preview($report,
+        $preview['mode'], $preview['selected'], $preview['options']);
+    if (!hash_equals($preview['fingerprint'], $plan['fingerprint'])) {
+        http_response_code(409);
+        exit('The import preview changed. Upload the workbook again.');
+    }
     header('Content-Type: text/csv; charset=UTF-8');
     header('Content-Disposition: attachment; filename="municipality-validation-report.csv"');
     header('X-Content-Type-Options: nosniff');
     $output = fopen('php://output', 'w');
     fputcsv($output, ['Worksheet', 'Source row', 'Municipality', 'Barangay', 'Project', 'Borehole ID',
         'Latitude', 'Longitude', 'Coordinate status', 'Depth', 'Soil classification', 'SPT N-value',
-        'SBC (kPa)', 'Foundation condition', 'Active eligible', 'Issues'], ',', '"', '');
+        'SBC (kPa)', 'Foundation condition', 'Import action', 'Issues'], ',', '"', '');
     $safe = static function ($value): string {
         $text = (string) ($value ?? '');
         return preg_match('/^\s*[=+@-]/u', $text) ? "'" . $text : $text;
     };
-    foreach ($report['rows'] as $row) {
+    foreach ($report['rows'] as $index => $row) {
+        if (!in_array($row['sheet'], $plan['selected'], true)) continue;
+        $decision = $plan['actions'][$index] ?? ['type' => 'ignored', 'reason' => ''];
         fputcsv($output, array_map($safe, [$row['sheet'], $row['source_row'], $row['municipality'], $row['barangay'],
             $row['project'], $row['borehole'], $row['latitude_raw'], $row['longitude_raw'],
             $report['groups'][$row['group_key']]['coordinate_status'] ?? 'missing', $row['depth_raw'],
             $row['soil'], $row['spt_raw'], $row['sbc_raw'], $row['foundation'],
-            $row['eligible'] ? 'Yes' : 'No', implode('; ', $row['issues'])]), ',', '"', '');
+            $decision['type'], trim(implode('; ', $row['issues']) . '; ' . ($decision['reason'] ?? ''), '; ')]), ',', '"', '');
+    }
+    foreach ($plan['removed'] as $row) {
+        fputcsv($output, array_map($safe, [$row['source_sheet'], $row['source_row'], $row['municipality'],
+            $row['barangay'], $row['project'], $row['borehole_label'], $row['latitude_raw'],
+            $row['longitude_raw'], $row['coordinate_status'], $row['depth_raw'],
+            $row['soil_classification'], $row['spt_raw'], $row['bearing_capacity_raw'],
+            $row['foundation_condition'], 'remove', 'Absent from the selected replacement worksheet.']), ',', '"', '');
     }
     fclose($output);
     exit;
@@ -109,6 +126,11 @@ try {
                 throw new DomainException('Only .xlsx workbooks are accepted.');
             }
             $parsed = (new MunicipalityWorkbook())->parseFile($file['tmp_name']);
+            $mode = is_string($_POST['import_mode'] ?? null) ? $_POST['import_mode'] : 'merge';
+            $selected = is_array($_POST['selected_municipalities'] ?? null) ?
+                array_values(array_filter($_POST['selected_municipalities'], 'is_string')) : [];
+            $options = ['finalized' => isset($_POST['finalized']), 'allow_empty' => isset($_POST['allow_empty'])];
+            $plan = (new MunicipalityImportService(Connection::get()))->preview($parsed, $mode, $selected, $options);
             $json = json_encode($parsed, JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE);
             $staged = tempnam(sys_get_temp_dir(), 'sbcis-municipality-');
             if ($staged === false || file_put_contents($staged, $json) !== strlen($json)) {
@@ -116,18 +138,18 @@ try {
             }
             @chmod($staged, 0600);
             if ($preview && is_file($preview['path'])) @unlink($preview['path']);
-            $eligibleGroups = [];
-            foreach ($parsed['rows'] as $row) if ($row['eligible']) $eligibleGroups[$row['group_key']] = true;
             $preview = ['token' => bin2hex(random_bytes(32)), 'expires' => time() + 1800,
                 'admin_id' => (int) $_SESSION['admin_id'], 'path' => $staged,
                 'staged_sha256' => hash('sha256', $json), 'source_sha256' => hash_file('sha256', $file['tmp_name']),
                 'filename' => mb_substr($filename, 0, 255), 'revision' => (int) $state['revision'],
-                'sheets' => $parsed['sheets'], 'issues' => $parsed['issues'],
-                'source_rows' => count($parsed['rows']),
-                'active_rows' => count(array_filter($parsed['rows'], static fn(array $r) => $r['eligible'])),
-                'gis_boreholes' => count(array_filter($parsed['groups'], static fn(array $g, string $key) =>
-                    isset($eligibleGroups[$key]) && $g['coordinate_status'] === 'verified', ARRAY_FILTER_USE_BOTH)),
-                'previous_boreholes' => $service->legacyCount()];
+                'mode' => $mode, 'selected' => $plan['selected'], 'options' => $options,
+                'fingerprint' => $plan['fingerprint'], 'per_sheet' => $plan['per_sheet'],
+                'totals' => $plan['totals'], 'blockers' => $plan['blockers'],
+                'can_apply' => $plan['can_apply'], 'review' => $plan['review'],
+                'removal_preview' => array_map(static fn(array $row): array => [
+                    'sheet' => $row['source_sheet'], 'row' => $row['source_row'],
+                    'borehole' => $row['borehole_label'], 'depth' => $row['depth_raw']],
+                    array_slice($plan['removed'], 0, 100))];
             $_SESSION['municipality_preview'] = $preview;
         } elseif ($action === 'cancel' || $action === 'confirm') {
             $token = $_POST['preview'] ?? null;
@@ -138,7 +160,7 @@ try {
             if ($action === 'cancel') {
                 if (is_file($preview['path'])) @unlink($preview['path']);
                 unset($_SESSION['municipality_preview']);
-                $_SESSION['municipality_notice'] = 'Dataset replacement canceled. Active records were not changed.';
+                $_SESSION['municipality_notice'] = 'Import canceled. Active records were not changed.';
                 header('Location: municipality_data.php', true, 303);
                 exit;
             }
@@ -147,8 +169,10 @@ try {
                 throw new DomainException('The staged preview is unavailable or changed. Upload the workbook again.');
             }
             $parsed = json_decode($json, true, 512, JSON_THROW_ON_ERROR);
-            $result = $service->replace($parsed, $preview['filename'], $preview['source_sha256'],
-                (int) $_SESSION['admin_id'], (int) $preview['revision']);
+            $result = (new MunicipalityImportService(Connection::get()))->apply($parsed,
+                $preview['filename'], $preview['source_sha256'], (int) $_SESSION['admin_id'],
+                (int) $preview['revision'], $preview['fingerprint'], $preview['mode'],
+                $preview['selected'], $preview['options']);
             @unlink($preview['path']);
             unset($_SESSION['municipality_preview']);
             try {
@@ -156,8 +180,10 @@ try {
             } catch (Throwable $generationError) {
                 error_log('Municipality interpolation refresh: ' . $generationError->getMessage());
             }
-            $_SESSION['municipality_notice'] = "Imported {$result['active_rows']} depth records and {$result['boreholes']} boreholes; " .
-                "{$result['gis_boreholes']} have verified GIS coordinates. Previous imported records were backed up.";
+            $change = $result['totals'];
+            $_SESSION['municipality_notice'] = "Import complete: {$change['new']} new, {$change['updated']} updated, " .
+                "{$change['unchanged']} unchanged, {$change['removed']} removed. " .
+                "{$result['gis_boreholes']} boreholes currently have verified GIS coordinates.";
             header('Location: municipality_data.php', true, 303);
             exit;
         } else throw new DomainException('Choose an available Municipality Data action.');
@@ -183,11 +209,11 @@ require __DIR__ . '/overview_shell.php';
     <?php if ($notice): ?><div class="compiled-notice" role="status"><?= $escape($notice) ?></div><?php endif; ?>
     <?php if (!$loadError): ?>
     <div class="municipality-summary">
-        <div><span>Active source</span><strong><?= $escape($state['source_file'] ?? 'No municipality dataset imported') ?></strong></div>
+        <div><span>Last upload</span><strong><?= $escape($state['source_file'] ?? 'No municipality dataset imported') ?></strong></div>
         <div><span>Depth records</span><strong><?= number_format((int) ($state['active_rows'] ?? 0)) ?></strong></div>
         <div><span>Boreholes</span><strong><?= number_format((int) ($state['borehole_count'] ?? 0)) ?></strong></div>
         <div><span>GIS verified</span><strong><?= number_format((int) ($state['gis_borehole_count'] ?? 0)) ?></strong></div>
-        <div><span>Needs review</span><strong><?= number_format((int) ($state['issue_count'] ?? 0)) ?></strong></div>
+        <div><span>Review rows</span><strong><?= number_format((int) ($state['review_rows'] ?? 0)) ?></strong></div>
     </div>
     <?php if ($state['active_import_id'] ?? null): ?><p class="municipality-validation-link"><a href="?download=active_validation">Download active validation report</a> · Unverified locations stay off GIS until corrected in a replacement workbook.</p><?php endif; ?>
     <section class="compiled-sheets" aria-label="Municipality worksheets"><nav class="compiled-tabs municipality-tabs" aria-label="Municipalities">
@@ -205,15 +231,42 @@ require __DIR__ . '/overview_shell.php';
         <?php if (empty($data['rows'])): ?><div class="compiled-empty"><strong>No records found</strong><p><?= $search !== '' ? 'Try a different search.' : ($selection === 'Limasawa' ? 'Limasawa has no data in this workbook.' : 'Upload an official municipality workbook to begin.') ?></p></div><?php endif; ?>
         <div class="compiled-pagination"><span><?= number_format((int) ($data['total'] ?? 0)) ?> records</span><div><span>Page <?= $data['page'] ?? 1 ?> of <?= $data['pages'] ?? 1 ?></span><?php if (($data['page'] ?? 1) > 1): ?><a href="<?= $escape($url(['page' => $data['page'] - 1])) ?>">Previous</a><?php endif; ?><?php if (($data['page'] ?? 1) < ($data['pages'] ?? 1)): ?><a href="<?= $escape($url(['page' => $data['page'] + 1])) ?>">Next</a><?php endif; ?></div></div>
     </section>
-    <section class="municipality-history" aria-label="Import history"><h2>Import history</h2><?php if (!$history): ?><p>No municipality workbook has been imported yet.</p><?php else: ?><div class="compiled-scroll"><table class="ov-table"><thead><tr><th>Imported</th><th>Workbook</th><th>Source rows</th><th>Active rows</th><th>GIS boreholes</th><th>Issues</th><th>Status</th></tr></thead><tbody><?php foreach ($history as $item): ?><tr><td><?= $escape($item['imported_at']) ?> UTC</td><td><?= $escape($item['source_file']) ?></td><td><?= number_format((int) $item['source_rows']) ?></td><td><?= number_format((int) $item['active_rows']) ?></td><td><?= number_format((int) $item['gis_borehole_count']) ?></td><td><?= number_format((int) $item['issue_count']) ?></td><td><?= $escape($item['status']) ?></td></tr><?php endforeach; ?></tbody></table></div><?php endif; ?></section>
-    <dialog class="compiled-dialog" id="municipality-upload" aria-labelledby="municipality-upload-title"<?= $error && !$preview ? ' open data-initial-open' : '' ?>><div class="compiled-dialog-head"><h2 id="municipality-upload-title">Upload Municipality Dataset</h2><button type="button" class="compiled-dialog-close" data-close-dialog aria-label="Close upload">&times;</button></div><p>Upload the workbook containing the 19 municipality worksheets. Other worksheets are ignored. You will review counts and issues before replacing active data.</p><form method="post" enctype="multipart/form-data" class="compiled-manage-form" data-compiled-submit><input type="hidden" name="csrf" value="<?= $escape($_SESSION['municipality_csrf']) ?>"><label>Excel workbook<input type="file" name="workbook" accept=".xlsx" required></label><div class="compiled-dialog-actions"><button type="button" class="ov-button secondary" data-close-dialog>Cancel</button><button class="ov-button" type="submit" name="action" value="upload" data-loading-label="Validating workbook…">Validate and Preview</button></div></form></dialog>
-    <?php if ($preview): ?><dialog class="compiled-dialog compiled-preview-dialog" id="compiled-preview-dialog" aria-labelledby="municipality-preview-title" open data-initial-open><div class="compiled-dialog-head"><div><span class="ov-eyebrow">REPLACEMENT PREVIEW</span><h2 id="municipality-preview-title"><?= $escape($preview['filename']) ?></h2></div><button type="button" class="compiled-dialog-close" data-close-dialog aria-label="Close preview">&times;</button></div>
-        <p>The current imported dataset stays active until you confirm. Original boreholes and soil layers are backed up in the database before replacement.</p>
-        <div class="compiled-preview-counts"><span><?= number_format($preview['source_rows']) ?> source rows</span><span><?= number_format($preview['active_rows']) ?> valid depth rows</span><span><?= number_format($preview['gis_boreholes']) ?> coordinate candidates</span><span><?= number_format($preview['previous_boreholes']) ?> existing imported boreholes to replace</span></div>
-        <div class="municipality-preview-list"><table class="ov-table"><thead><tr><th>Municipality</th><th>Source rows</th><th>Valid rows</th><th>Boreholes</th><th>Issues</th></tr></thead><tbody><?php foreach ($preview['sheets'] as $name => $item): ?><tr><td><?= $escape($name) ?></td><td><?= (int) $item['source_rows'] ?></td><td><?= (int) $item['valid_rows'] ?></td><td><?= (int) $item['mapped_boreholes'] ?></td><td><?= (int) $item['issues'] ?></td></tr><?php endforeach; ?></tbody></table></div>
-        <p><a href="?download=validation&amp;token=<?= $escape($preview['token']) ?>">Download full validation report (CSV)</a></p>
-        <?php if ($preview['issues']): ?><details class="municipality-issues"><summary>Review <?= min(100, count($preview['issues'])) ?> of <?= count($preview['issues']) ?> validation issues</summary><ul><?php foreach (array_slice($preview['issues'], 0, 100) as $issue): ?><li><?= $escape($issue['sheet']) ?> row <?= (int) $issue['row'] ?>: <?= $escape($issue['message']) ?></li><?php endforeach; ?></ul></details><?php endif; ?>
-        <form method="post" class="compiled-manage-form" data-compiled-submit><input type="hidden" name="csrf" value="<?= $escape($_SESSION['municipality_csrf']) ?>"><input type="hidden" name="preview" value="<?= $escape($preview['token']) ?>"><div class="compiled-dialog-actions"><button class="ov-button secondary" type="submit" name="action" value="cancel">Cancel Import</button><button class="ov-button" type="submit" name="action" value="confirm" data-loading-label="Replacing records…">Confirm Dataset Replacement</button></div></form></dialog><?php endif; ?>
+    <section class="municipality-history" aria-label="Import history"><h2>Import history</h2><?php if (!$history): ?><p>No municipality workbook has been imported yet.</p><?php else: ?><div class="compiled-scroll"><table class="ov-table"><thead><tr><th>Imported</th><th>Workbook</th><th>Mode</th><th>Source rows</th><th>Active rows</th><th>GIS boreholes</th><th>Issues</th><th>Status</th></tr></thead><tbody><?php foreach ($history as $item): ?><tr><td><?= $escape($item['imported_at']) ?> UTC</td><td><?= $escape($item['source_file']) ?></td><td><?= $escape(str_replace('_', ' ', $item['import_mode'])) ?></td><td><?= number_format((int) $item['source_rows']) ?></td><td><?= number_format((int) $item['active_rows']) ?></td><td><?= number_format((int) $item['gis_borehole_count']) ?></td><td><?= number_format((int) $item['issue_count']) ?></td><td><?= $escape($item['status']) ?></td></tr><?php endforeach; ?></tbody></table></div><?php endif; ?></section>
+    <dialog class="compiled-dialog municipality-upload-dialog" id="municipality-upload" aria-labelledby="municipality-upload-title"<?= $error && !$preview ? ' open data-initial-open' : '' ?>>
+        <div class="compiled-dialog-head"><h2 id="municipality-upload-title">Upload Municipality Dataset</h2><button type="button" class="compiled-dialog-close" data-close-dialog aria-label="Close upload">&times;</button></div>
+        <p>Upload any official municipality worksheets. Consolidation, DP, and summary worksheets are ignored. No records change until you review and confirm the preview.</p>
+        <form method="post" enctype="multipart/form-data" class="compiled-manage-form" data-compiled-submit>
+            <input type="hidden" name="csrf" value="<?= $escape($_SESSION['municipality_csrf']) ?>">
+            <label>Excel workbook<input type="file" name="workbook" accept=".xlsx" required></label>
+            <label>Import mode<select name="import_mode" id="municipality-import-mode">
+                <option value="merge" selected>Update / Merge Records (default)</option>
+                <option value="replace_selected">Replace Selected Municipality</option>
+                <option value="replace_all">Replace Entire Dataset</option>
+            </select></label>
+            <p class="municipality-mode-note">Merge inserts new records, updates matched records, and keeps records missing from this upload.</p>
+            <fieldset class="municipality-mode-options" data-mode="replace_selected" hidden><legend>Municipalities to replace</legend>
+                <div class="municipality-check-grid"><?php foreach (MunicipalityWorkbook::SHEETS as $name): ?><label><input type="checkbox" name="selected_municipalities[]" value="<?= $escape($name) ?>"> <?= $escape($name) ?></label><?php endforeach; ?></div>
+                <label class="municipality-confirm-option"><input type="checkbox" name="allow_empty" value="1"> I understand that replacing an empty selected worksheet can remove its existing records.</label>
+            </fieldset>
+            <label class="municipality-mode-options municipality-confirm-option" data-mode="replace_all" hidden><input type="checkbox" name="finalized" value="1"> I confirm that this workbook is complete and finalized for all 19 municipalities.</label>
+            <div class="compiled-dialog-actions"><button type="button" class="ov-button secondary" data-close-dialog>Cancel</button><button class="ov-button" type="submit" name="action" value="upload" data-loading-label="Validating workbook…">Validate and Preview</button></div>
+        </form>
+    </dialog>
+    <?php if ($preview): ?><dialog class="compiled-dialog compiled-preview-dialog municipality-preview-dialog" id="compiled-preview-dialog" aria-labelledby="municipality-preview-title" open data-initial-open>
+        <div class="compiled-dialog-head"><div><span class="ov-eyebrow">IMPORT PREVIEW · <?= $escape(str_replace('_', ' ', strtoupper($preview['mode']))) ?></span><h2 id="municipality-preview-title"><?= $escape($preview['filename']) ?></h2></div><button type="button" class="compiled-dialog-close" data-close-dialog aria-label="Close preview">&times;</button></div>
+        <p>Existing data stays active until confirmation. Affected boreholes and layers are backed up before any changes. Merge never removes records missing from the upload.</p>
+        <div class="compiled-preview-counts municipality-preview-counts">
+            <?php foreach (['new' => 'New', 'updated' => 'Updated', 'unchanged' => 'Unchanged', 'invalid' => 'Invalid', 'ambiguous' => 'Ambiguous', 'removed' => 'Would remove'] as $key => $label): ?><span><strong><?= number_format($preview['totals'][$key]) ?></strong> <?= $label ?></span><?php endforeach; ?>
+        </div>
+        <div class="municipality-preview-list"><table class="ov-table"><thead><tr><th>Municipality</th><th>Existing</th><th>Incoming</th><th>New</th><th>Updated</th><th>Unchanged</th><th>Invalid</th><th>Ambiguous</th><th>Would remove</th></tr></thead><tbody>
+            <?php foreach ($preview['per_sheet'] as $name => $item): ?><tr><td><?= $escape($name) ?></td><?php foreach (['existing','incoming','new','updated','unchanged','invalid','ambiguous','removed'] as $key): ?><td><?= number_format($item[$key]) ?></td><?php endforeach; ?></tr><?php endforeach; ?>
+        </tbody></table></div>
+        <p><a href="?download=validation&amp;token=<?= $escape($preview['token']) ?>">Download row-by-row import report (CSV)</a></p>
+        <?php if ($preview['review']): ?><details class="municipality-issues"><summary>Review <?= min(100, count($preview['review'])) ?> flagged records</summary><ul><?php foreach (array_slice($preview['review'], 0, 100) as $item): ?><li><?= $escape($item['sheet']) ?> row <?= (int) $item['row'] ?>, <?= $escape($item['borehole']) ?> at <?= $escape($item['depth']) ?> m: <?= $escape($item['reason']) ?></li><?php endforeach; ?></ul></details><?php endif; ?>
+        <?php if ($preview['removal_preview'] ?? []): ?><details class="municipality-issues"><summary>Review <?= number_format($preview['totals']['removed']) ?> records that would be removed</summary><ul><?php foreach ($preview['removal_preview'] as $item): ?><li><?= $escape($item['sheet']) ?> row <?= (int) $item['row'] ?>: <?= $escape($item['borehole']) ?> at <?= $escape($item['depth']) ?> m</li><?php endforeach; ?></ul><p>The CSV report lists every removal.</p></details><?php endif; ?>
+        <?php if ($preview['blockers']): ?><div class="ov-alert" role="alert"><strong>Import cannot be applied yet.</strong><ul><?php foreach ($preview['blockers'] as $blocker): ?><li><?= $escape($blocker) ?></li><?php endforeach; ?></ul></div><?php endif; ?>
+        <form method="post" class="compiled-manage-form" data-compiled-submit><input type="hidden" name="csrf" value="<?= $escape($_SESSION['municipality_csrf']) ?>"><input type="hidden" name="preview" value="<?= $escape($preview['token']) ?>"><div class="compiled-dialog-actions"><button class="ov-button secondary" type="submit" name="action" value="cancel">Cancel Import</button><?php if ($preview['can_apply']): ?><button class="ov-button" type="submit" name="action" value="confirm" data-loading-label="Applying import…">Confirm <?= $escape($preview['mode'] === 'merge' ? 'Update / Merge' : 'Replacement') ?></button><?php endif; ?></div></form>
+    </dialog><?php endif; ?>
     <?php endif; ?>
 </section>
 </main></div></body></html>

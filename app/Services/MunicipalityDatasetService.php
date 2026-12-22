@@ -17,7 +17,9 @@ final class MunicipalityDatasetService
     public function state(): array
     {
         $state = $this->database->query('SELECT s.active_import_id,s.revision,i.source_file,i.imported_at,
-            i.source_rows,i.active_rows,i.borehole_count,i.gis_borehole_count,i.issue_count
+            i.source_rows,i.active_rows,i.borehole_count,i.gis_borehole_count,i.issue_count,
+            (SELECT COUNT(*) FROM municipality_dataset_rows r WHERE r.is_current=1
+             AND (JSON_LENGTH(r.issue_json)>0 OR r.coordinate_status<>\'verified\')) AS review_rows
             FROM municipality_dataset_state s LEFT JOIN municipality_dataset_imports i ON i.import_id=s.active_import_id
             WHERE s.state_id=1')->fetch(PDO::FETCH_ASSOC);
         if (!$state) throw new DomainException('Apply the Municipality Data database migration first.');
@@ -26,14 +28,12 @@ final class MunicipalityDatasetService
 
     public function counts(): array
     {
-        $id = $this->state()['active_import_id'];
         $names = array_fill_keys(MunicipalityWorkbook::SHEETS, ['records' => 0, 'boreholes' => 0, 'gis_boreholes' => 0]);
-        if ($id === null) return $names;
         $query = $this->database->prepare('SELECT source_sheet,COUNT(*) records,
-            COUNT(DISTINCT IF(borehole_id IS NOT NULL,group_key,NULL)) boreholes,
-            COUNT(DISTINCT IF(coordinate_status=\'verified\' AND borehole_id IS NOT NULL,group_key,NULL)) gis_boreholes
-            FROM municipality_dataset_rows WHERE import_id=? GROUP BY source_sheet');
-        $query->execute([$id]);
+            COUNT(DISTINCT borehole_id) boreholes,
+            COUNT(DISTINCT IF(coordinate_status=\'verified\',borehole_id,NULL)) gis_boreholes
+            FROM municipality_dataset_rows WHERE is_current=1 GROUP BY source_sheet');
+        $query->execute();
         foreach ($query as $row) $names[$row['source_sheet']] = [
             'records' => (int) $row['records'], 'boreholes' => (int) $row['boreholes'],
             'gis_boreholes' => (int) $row['gis_boreholes']];
@@ -42,10 +42,8 @@ final class MunicipalityDatasetService
 
     public function page(string $sheet, string $search, int $page, int $perPage): array
     {
-        $id = $this->state()['active_import_id'];
-        if ($id === null) return ['rows' => [], 'total' => 0, 'pages' => 1, 'page' => 1];
-        $where = 'import_id=:import_id AND source_sheet=:sheet';
-        $params = [':import_id' => $id, ':sheet' => $sheet];
+        $where = 'is_current=1 AND source_sheet=:sheet';
+        $params = [':sheet' => $sheet];
         if ($search !== '') {
             $where .= ' AND (barangay LIKE :barangay OR borehole_label LIKE :borehole OR project LIKE :project)';
             $pattern = '%' . str_replace(['%', '_'], ['\\%', '\\_'], $search) . '%';
@@ -68,21 +66,19 @@ final class MunicipalityDatasetService
     public function history(): array
     {
         return $this->database->query('SELECT import_id,source_file,imported_at,source_rows,active_rows,
-            borehole_count,gis_borehole_count,issue_count,status FROM municipality_dataset_imports
+            borehole_count,gis_borehole_count,issue_count,import_mode,status FROM municipality_dataset_imports
             ORDER BY import_id DESC LIMIT 20')->fetchAll(PDO::FETCH_ASSOC);
     }
 
     public function validationRows(): array
     {
-        $id = $this->state()['active_import_id'];
-        if ($id === null) return [];
         $query = $this->database->prepare("SELECT source_sheet,source_row,barangay,project,borehole_label,
             latitude_raw,longitude_raw,depth_raw,soil_classification,spt_raw,bearing_capacity_raw,
             foundation_condition,active_eligible,coordinate_status,issue_json
-            FROM municipality_dataset_rows WHERE import_id=?
+            FROM municipality_dataset_rows WHERE is_current=1
             AND (JSON_LENGTH(issue_json)>0 OR coordinate_status<>'verified')
             ORDER BY source_sheet,source_row");
-        $query->execute([$id]);
+        $query->execute();
         return $query->fetchAll(PDO::FETCH_ASSOC);
     }
 
@@ -140,6 +136,7 @@ final class MunicipalityDatasetService
                 $deleteLayers->execute([$id]);
                 $delete->execute([$id]);
             }
+            $db->exec('UPDATE municipality_dataset_rows SET is_current=0 WHERE is_current=1');
             if ($state['active_import_id'] !== null) {
                 $db->prepare("UPDATE municipality_dataset_imports SET status='replaced' WHERE import_id=?")
                     ->execute([$state['active_import_id']]);

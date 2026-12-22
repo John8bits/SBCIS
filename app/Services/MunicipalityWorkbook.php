@@ -92,13 +92,14 @@ final class MunicipalityWorkbook
             $selected[$canonical] = $rows;
         }
         $sheets = $selected;
+        if (!$sheets) throw new DomainException('The workbook has no recognized Southern Leyte municipality worksheets.');
         $parsed = [];
         $issues = [];
         $counts = [];
         $seenRows = [];
         $groups = [];
         foreach (self::SHEETS as $name) {
-            if (!array_key_exists($name, $sheets)) throw new DomainException("Missing municipality worksheet: $name.");
+            if (!array_key_exists($name, $sheets)) continue;
             $rows = $sheets[$name];
             $counts[$name] = ['source_rows' => 0, 'valid_rows' => 0, 'mapped_boreholes' => 0, 'issues' => 0];
             $layout = null;

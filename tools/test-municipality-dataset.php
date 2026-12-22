@@ -58,9 +58,15 @@ try {
             $database->exec($sql);
             if (str_starts_with($sql, 'CREATE TABLE municipality_dataset_imports') &&
                 $database->query("SHOW TABLES FROM `$source` LIKE 'municipality_dataset_imports'")->fetch()) {
-                $database->exec("INSERT INTO municipality_dataset_imports SELECT * FROM `$source`.municipality_dataset_imports");
+                $columns = 'import_id,source_file,source_sha256,imported_at,imported_by,source_sheets,' .
+                    'source_rows,active_rows,borehole_count,gis_borehole_count,issue_count,status';
+                $database->exec("INSERT INTO municipality_dataset_imports ($columns) SELECT $columns FROM `$source`.municipality_dataset_imports");
             }
         }
+    }
+    foreach (explode(';', (string) file_get_contents(dirname(__DIR__) . '/database/municipality_import_modes_migration.sql')) as $sql) {
+        $sql = trim(preg_replace('/^--.*$/m', '', $sql));
+        if ($sql !== '') $database->exec($sql);
     }
     $service = new MunicipalityDatasetService($database);
     $before = $service->state();

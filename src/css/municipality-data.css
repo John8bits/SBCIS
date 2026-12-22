@@ -23,5 +23,19 @@
 .municipality-issues{margin:12px 0;color:#576b5d;font-size:12px}
 .municipality-issues summary{cursor:pointer;font-weight:700}
 .municipality-issues ul{max-height:150px;overflow:auto;margin:8px 0;padding-left:20px;line-height:1.5}
+.municipality-upload-dialog{width:min(620px,calc(100vw - 32px))}
+.municipality-preview-dialog{width:min(940px,calc(100vw - 32px))}
+.municipality-mode-note{margin:-4px 0 0;color:#657b6c;font-size:12px;line-height:1.45}
+.municipality-mode-options[hidden]{display:none!important}
+.municipality-mode-options{margin:0;padding:11px;border:1px solid #dce8df;border-radius:8px}
+.municipality-mode-options legend{padding:0 5px;font-size:12px;font-weight:700}
+.municipality-check-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 10px;max-height:180px;overflow:auto}
+.compiled-manage-form .municipality-check-grid label,.compiled-manage-form .municipality-confirm-option{display:flex;align-items:start;gap:7px;font-weight:500;line-height:1.4}
+.compiled-manage-form input[type=checkbox]{width:15px;height:15px;flex:none;margin:1px 0 0;padding:0}
+.municipality-confirm-option{margin-top:9px}
+.municipality-preview-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.municipality-preview-counts span{display:flex;gap:5px;align-items:center}
+.municipality-preview-dialog .municipality-preview-list{max-height:280px}
+@media(max-width:600px){.municipality-check-grid,.municipality-preview-counts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1000px){.municipality-summary{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.municipality-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.municipality-summary>div:first-child{grid-column:span 2}.municipality-page .compiled-intro{align-items:flex-start}}
