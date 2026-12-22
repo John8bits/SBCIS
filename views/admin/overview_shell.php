@@ -45,7 +45,7 @@ if (!isset($title, $activePage, $escape) || ($_SESSION['admin_logged_in'] ?? fal
                     <div class="dashboard-clock-item"><i class="fa-regular fa-clock" aria-hidden="true"></i><span><small>Local time</small><time data-live-time>--:--</time></span></div>
                 </div><?php $headerEmail = (string) ($_SESSION['admin_email'] ?? 'administrator'); $headerUsername = strstr($headerEmail, '@', true) ?: $headerEmail; $headerRole = (string) ($_SESSION['admin_role'] ?? 'admin'); $headerRoleLabel = $headerRole === 'super_admin' ? 'superadmin' : 'admin'; ?><span class="admin-panel-indicator"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span><strong><?= $escape($headerUsername) ?></strong><small><?= $escape($headerRoleLabel) ?></small></span></span><?php else: ?><?php foreach (($topbarActions ?? []) as $action): ?><a
                         class="ov-button <?= !empty($action['primary']) ? '' : 'secondary' ?>"
-                        href="<?= $escape($action['href'] ?? '#') ?>"><?php if (!empty($action['icon'])): ?><i
+                        href="<?= $escape($action['href'] ?? '#') ?>"<?= !empty($action['dialog']) ? ' data-open-dialog="' . $escape($action['dialog']) . '"' : '' ?>><?php if (!empty($action['icon'])): ?><i
                                 class="fa-solid <?= $escape($action['icon']) ?>"
                         aria-hidden="true"></i><?php endif; ?><?= $escape($action['label'] ?? 'Open') ?></a><?php endforeach; ?><?php endif; ?></div>
         </header>

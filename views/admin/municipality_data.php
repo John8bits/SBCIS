@@ -14,7 +14,7 @@ $escape = [View::class, 'escape'];
 $title = 'Municipality Data';
 $subtitle = 'Official soil investigation dataset / Administration';
 $activePage = 'municipality_data.php';
-$bodyClass = 'compiled-data-page';
+$bodyClass = 'compiled-data-page municipality-data-screen';
 $extraHead = '<link rel="stylesheet" href="../../src/css/compiled-data.css?v=' . filemtime(__DIR__ . '/../../src/css/compiled-data.css') . '">' .
     '<link rel="stylesheet" href="../../src/css/municipality-data.css?v=' . filemtime(__DIR__ . '/../../src/css/municipality-data.css') . '">' .
     '<script src="../../src/js/compiled-data.js?v=' . filemtime(__DIR__ . '/../../src/js/compiled-data.js') . '" defer></script>' .
@@ -197,41 +197,67 @@ try {
     error_log('Municipality Data: ' . $failure->getMessage());
     $loadError = 'Municipality Data could not be loaded. Apply database/municipality_dataset_migration.sql before using this page.';
 }
+$topbarActions = $loadError ? [] : [['href' => '#municipality-upload', 'label' => 'Upload Municipality Dataset',
+    'icon' => 'fa-arrow-up-from-bracket', 'primary' => true, 'dialog' => 'municipality-upload']];
 $url = static fn(array $change = []): string => '?' . http_build_query(array_merge([
     'municipality' => $selection, 'search' => $search, 'rows' => $perPage, 'page' => $data['page'] ?? 1,
 ], $change));
 require __DIR__ . '/overview_shell.php';
 ?>
 <section class="compiled-page municipality-page" aria-label="Municipality Data">
-    <div class="compiled-intro"><p>Official municipality worksheets are the source for active borehole and soil records.</p>
-        <?php if (!$loadError): ?><a class="ov-button" href="#municipality-upload" data-open-dialog="municipality-upload">Upload Municipality Dataset</a><?php endif; ?></div>
     <?php if ($loadError || $error): ?><div class="ov-alert" role="alert"><?= $escape($loadError ?? $error) ?></div><?php endif; ?>
     <?php if ($notice): ?><div class="compiled-notice" role="status"><?= $escape($notice) ?></div><?php endif; ?>
     <?php if (!$loadError): ?>
-    <div class="municipality-summary">
-        <div><span>Last upload</span><strong><?= $escape($state['source_file'] ?? 'No municipality dataset imported') ?></strong></div>
-        <div><span>Depth records</span><strong><?= number_format((int) ($state['active_rows'] ?? 0)) ?></strong></div>
+    <div class="municipality-summary" aria-label="Dataset statistics">
+        <div><span>Depth Records</span><strong><?= number_format((int) ($state['active_rows'] ?? 0)) ?></strong></div>
         <div><span>Boreholes</span><strong><?= number_format((int) ($state['borehole_count'] ?? 0)) ?></strong></div>
-        <div><span>GIS verified</span><strong><?= number_format((int) ($state['gis_borehole_count'] ?? 0)) ?></strong></div>
-        <div><span>Review rows</span><strong><?= number_format((int) ($state['review_rows'] ?? 0)) ?></strong></div>
+        <div><span>GIS Verified</span><strong><?= number_format((int) ($state['gis_borehole_count'] ?? 0)) ?></strong></div>
+        <div><span>Review Rows</span><strong><?= number_format((int) ($state['review_rows'] ?? 0)) ?></strong></div>
     </div>
-    <?php if ($state['active_import_id'] ?? null): ?><p class="municipality-validation-link"><a href="?download=active_validation">Download active validation report</a> · Unverified locations stay off GIS until corrected in a replacement workbook.</p><?php endif; ?>
-    <section class="compiled-sheets" aria-label="Municipality worksheets"><nav class="compiled-tabs municipality-tabs" aria-label="Municipalities">
+    <section class="municipality-dataset-info" aria-label="Active dataset information">
+        <div><span>Active dataset</span><strong><?= $escape($state['source_file'] ?? 'No dataset imported') ?></strong>
+            <?php if (!empty($state['imported_at'])): ?><small>Last uploaded <time datetime="<?= $escape(str_replace(' ', 'T', $state['imported_at'])) ?>"><?= $escape(date('M j, Y · g:i A', strtotime($state['imported_at']))) ?></time></small><?php endif; ?>
+        </div>
+        <?php if ($state['active_import_id'] ?? null): ?><a href="?download=active_validation"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Download Active Validation Report</a><?php endif; ?>
+    </section>
+    <nav class="compiled-tabs municipality-tabs" aria-label="Municipalities">
         <?php foreach (MunicipalityWorkbook::SHEETS as $name): ?><a href="<?= $escape($url(['municipality' => $name, 'search' => '', 'page' => 1])) ?>"<?= $selection === $name ? ' class="active" aria-current="page"' : '' ?>><?= $escape($name) ?> <span><?= number_format($counts[$name]['records'] ?? 0) ?></span></a><?php endforeach; ?>
-    </nav></section>
+    </nav>
     <section class="compiled-table-card" aria-label="<?= $escape($selection) ?> records">
-        <div class="compiled-table-head"><div><strong><?= $escape($selection) ?></strong><span><?= ($counts[$selection]['records'] ?? 0) ? 'Source worksheet records' : 'No source records in this municipality' ?></span></div><span><?= number_format((int) ($counts[$selection]['boreholes'] ?? 0)) ?> boreholes · <?= number_format((int) ($counts[$selection]['gis_boreholes'] ?? 0)) ?> on GIS</span></div>
-        <form class="compiled-filters" method="get" role="search"><label class="compiled-municipality-field"><span>Municipality</span><select name="municipality"><?php foreach (MunicipalityWorkbook::SHEETS as $name): ?><option value="<?= $escape($name) ?>"<?= $selection === $name ? ' selected' : '' ?>><?= $escape($name) ?></option><?php endforeach; ?></select></label>
+        <div class="compiled-table-head municipality-table-head"><div><h2><?= $escape($selection) ?></h2><span><?= number_format((int) ($counts[$selection]['boreholes'] ?? 0)) ?> boreholes · <?= number_format((int) ($counts[$selection]['gis_boreholes'] ?? 0)) ?> GIS verified</span></div><strong class="municipality-table-count"><?= number_format((int) ($data['total'] ?? 0)) ?> records</strong></div>
+        <form class="compiled-filters municipality-filters" method="get" role="search"><input type="hidden" name="municipality" value="<?= $escape($selection) ?>">
             <label class="compiled-search-field"><span>Search records</span><input type="search" name="search" value="<?= $escape($search) ?>" maxlength="100" placeholder="Barangay, project, or borehole ID"></label>
             <label class="compiled-rows-field"><span>Rows</span><select name="rows"><?php foreach ([10,25,50,100] as $size): ?><option value="<?= $size ?>"<?= $perPage === $size ? ' selected' : '' ?>><?= $size ?></option><?php endforeach; ?></select></label>
-            <button class="ov-button" type="submit">Apply</button><a class="ov-button secondary" href="<?= $escape($url(['search' => '', 'page' => 1])) ?>">Reset</a></form>
-        <div class="compiled-scroll"><table class="ov-table"><thead><tr><th>Source row</th><th>Barangay</th><th>Project</th><th>Borehole ID</th><th>Latitude</th><th>Longitude</th><th>Depth (m)</th><th>Soil classification</th><th>SPT N-value</th><th>SBC (kPa)</th><th>Foundation condition</th><th>Status</th></tr></thead><tbody>
-            <?php foreach (($data['rows'] ?? []) as $row): ?><tr><td><?= (int) $row['source_row'] ?></td><td><?= $escape($row['barangay']) ?></td><td><?= $escape($row['project']) ?></td><td><strong><?= $escape($row['borehole_label']) ?></strong></td><td><?= $escape($row['latitude_raw']) ?></td><td><?= $escape($row['longitude_raw']) ?></td><td><?= $escape($row['depth_raw']) ?></td><td><?= $escape($row['soil_classification']) ?></td><td><?= $escape($row['spt_raw']) ?></td><td><?= $escape($row['bearing_capacity_raw']) ?></td><td><?= $escape($row['foundation_condition']) ?></td><td><?= $row['active_eligible'] ? ($row['coordinate_status'] === 'verified' ? 'GIS verified' : 'Record only · coordinates need review') : 'Needs review' ?></td></tr><?php endforeach; ?>
+            <button class="ov-button" type="submit">Apply</button><?php if ($search !== '' || $perPage !== 25): ?><a class="ov-button secondary" href="<?= $escape($url(['search' => '', 'rows' => 25, 'page' => 1])) ?>">Reset</a><?php endif; ?></form>
+        <div class="compiled-scroll municipality-table-scroll"><table class="ov-table municipality-table"><thead><tr><th>Source row</th><th>Barangay</th><th>Project</th><th>Borehole ID</th><th>Latitude</th><th>Longitude</th><th>Depth (m)</th><th>Soil classification</th><th>SPT N-value</th><th>SBC (kPa)</th><th>Foundation condition</th><th>Status</th></tr></thead><tbody>
+            <?php foreach (($data['rows'] ?? []) as $row): ?>
+                <?php $status = !$row['active_eligible'] ? 'invalid' : ($row['coordinate_status'] === 'verified' ? 'verified' : 'review'); ?>
+                <tr>
+                    <td class="municipality-number"><?= (int) $row['source_row'] ?></td>
+                    <td><?= $escape($row['barangay']) ?></td>
+                    <td class="municipality-text"><?= $escape($row['project']) ?></td>
+                    <td class="municipality-id"><strong><?= $escape($row['borehole_label']) ?></strong></td>
+                    <td class="municipality-number"><?= $escape($row['latitude_raw']) ?></td>
+                    <td class="municipality-number"><?= $escape($row['longitude_raw']) ?></td>
+                    <td class="municipality-number"><?= $escape($row['depth_raw']) ?></td>
+                    <td class="municipality-text"><?= $escape($row['soil_classification']) ?></td>
+                    <td><?= $escape($row['spt_raw']) ?></td>
+                    <td class="municipality-number"><?= $escape($row['bearing_capacity_raw']) ?></td>
+                    <td class="municipality-text"><?= $escape($row['foundation_condition']) ?></td>
+                    <td><span class="municipality-status <?= $status ?>"><?= $status === 'verified' ? 'GIS verified' : ($status === 'review' ? 'Record only · coordinates need review' : 'Needs review') ?></span></td>
+                </tr>
+            <?php endforeach; ?>
         </tbody></table></div>
         <?php if (empty($data['rows'])): ?><div class="compiled-empty"><strong>No records found</strong><p><?= $search !== '' ? 'Try a different search.' : ($selection === 'Limasawa' ? 'Limasawa has no data in this workbook.' : 'Upload an official municipality workbook to begin.') ?></p></div><?php endif; ?>
         <div class="compiled-pagination"><span><?= number_format((int) ($data['total'] ?? 0)) ?> records</span><div><span>Page <?= $data['page'] ?? 1 ?> of <?= $data['pages'] ?? 1 ?></span><?php if (($data['page'] ?? 1) > 1): ?><a href="<?= $escape($url(['page' => $data['page'] - 1])) ?>">Previous</a><?php endif; ?><?php if (($data['page'] ?? 1) < ($data['pages'] ?? 1)): ?><a href="<?= $escape($url(['page' => $data['page'] + 1])) ?>">Next</a><?php endif; ?></div></div>
     </section>
-    <section class="municipality-history" aria-label="Import history"><h2>Import history</h2><?php if (!$history): ?><p>No municipality workbook has been imported yet.</p><?php else: ?><div class="compiled-scroll"><table class="ov-table"><thead><tr><th>Imported</th><th>Workbook</th><th>Mode</th><th>Source rows</th><th>Active rows</th><th>GIS boreholes</th><th>Issues</th><th>Status</th></tr></thead><tbody><?php foreach ($history as $item): ?><tr><td><?= $escape($item['imported_at']) ?> UTC</td><td><?= $escape($item['source_file']) ?></td><td><?= $escape(str_replace('_', ' ', $item['import_mode'])) ?></td><td><?= number_format((int) $item['source_rows']) ?></td><td><?= number_format((int) $item['active_rows']) ?></td><td><?= number_format((int) $item['gis_borehole_count']) ?></td><td><?= number_format((int) $item['issue_count']) ?></td><td><?= $escape($item['status']) ?></td></tr><?php endforeach; ?></tbody></table></div><?php endif; ?></section>
+    <details class="municipality-history"><summary>Import history <span><?= number_format(count($history)) ?> recent upload<?= count($history) === 1 ? '' : 's' ?></span></summary>
+        <?php if (!$history): ?><p>No municipality workbook has been imported yet.</p><?php else: ?>
+            <div class="compiled-scroll"><table class="ov-table"><thead><tr><th>Imported</th><th>Workbook</th><th>Mode</th><th>Source rows</th><th>Active rows</th><th>GIS boreholes</th><th>Issues</th><th>Status</th></tr></thead><tbody>
+                <?php foreach ($history as $item): ?><tr><td><?= $escape($item['imported_at']) ?> UTC</td><td><?= $escape($item['source_file']) ?></td><td><?= $escape(str_replace('_', ' ', $item['import_mode'])) ?></td><td><?= number_format((int) $item['source_rows']) ?></td><td><?= number_format((int) $item['active_rows']) ?></td><td><?= number_format((int) $item['gis_borehole_count']) ?></td><td><?= number_format((int) $item['issue_count']) ?></td><td><?= $escape($item['status']) ?></td></tr><?php endforeach; ?>
+            </tbody></table></div>
+        <?php endif; ?>
+    </details>
     <dialog class="compiled-dialog municipality-upload-dialog" id="municipality-upload" aria-labelledby="municipality-upload-title"<?= $error && !$preview ? ' open data-initial-open' : '' ?>>
         <div class="compiled-dialog-head"><h2 id="municipality-upload-title">Upload Municipality Dataset</h2><button type="button" class="compiled-dialog-close" data-close-dialog aria-label="Close upload">&times;</button></div>
         <p>Upload any official municipality worksheets. Consolidation, DP, and summary worksheets are ignored. No records change until you review and confirm the preview.</p>
