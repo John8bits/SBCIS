@@ -81,6 +81,3 @@ recordForm.addEventListener('submit', event => {
 });
 window.addEventListener('beforeunload', event => { if (hasDraft) { event.preventDefault(); event.returnValue = ''; } });
 numberLayers(); validateDepths();
-const menuButton = document.getElementById('mobileMenu');
-const navSidebar = document.getElementById('sidebar');
-menuButton?.addEventListener('click', () => { menuButton.setAttribute('aria-expanded', String(navSidebar.classList.toggle('open'))); });

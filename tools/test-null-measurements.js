@@ -7,12 +7,8 @@ assert.equal(average([null, 100]), 100);
 assert.equal(average([null, null, '', '  ', undefined]), null);
 assert.equal(average([0, null, 100]), 50);
 assert.equal(average(['0', '100.5', '', 'bad']), 50.25);
-const hero = fs.readFileSync(require.resolve('../src/js/hero-map.js'), 'utf8');
-const hasNumber = new Function('value', 'return ' + hero.match(/const hasNumber = value => (.*);/)[1]);
-assert.equal(hasNumber(null), false);
-assert.equal(hasNumber(''), false);
-assert.equal(hasNumber('   '), false);
-assert.equal(hasNumber(0), true);
-assert.equal(hasNumber('0.00'), true);
-assert.equal(hasNumber('abc'), false);
-console.log('10 missing/zero/average/hero measurement checks passed.');
+// The homepage now uses the very same GIS runtime via an iframe.
+const metric = new Function('value','suffix',gis.match(/function formatMetric\(value, suffix\) \{([\s\S]*?)\n        \}/)[1]);
+for (const value of [null,undefined,'', '   ', 'abc']) assert.equal(metric(value,'m'),'Not recorded');
+for (const value of [0,'0.00']) assert.equal(metric(value,'m'),'0 m');
+console.log('11 missing/zero/average/shared map checks passed.');

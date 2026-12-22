@@ -38,7 +38,10 @@ if ($payload['service_id'] !== 'service_test' || $payload['template_id'] !== 'te
     throw new RuntimeException('EmailJS request payload is incorrect.');
 putenv('SBCIS_EMAILJS_PRIVATE_KEY');
 $payload = $emailJsPayload->invoke($service, 's', 't', 'p', 'admin@example.test', 'https://example.test/reset');
-if (isset($payload['accessToken'])) throw new RuntimeException('Missing EmailJS private key should be omitted.');
+$key = $settingMethod->invoke($service, 'SBCIS_EMAILJS_PRIVATE_KEY', 'private_key');
+if ($key === '' ? array_key_exists('accessToken', $payload) : ($payload['accessToken'] ?? null) !== $key) {
+    throw new RuntimeException('EmailJS should use the configured fallback key and omit an unavailable key.');
+}
 $service->request('unknown@example.test', '192.0.2.1');
 if ((int)$db->query('SELECT COUNT(*) FROM password_reset_requests')->fetchColumn() !== 1) throw new RuntimeException('Request throttle missing.');
 $service->request('unknown@example.test', '192.0.2.1');

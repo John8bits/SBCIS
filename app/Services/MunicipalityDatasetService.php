@@ -124,8 +124,13 @@ final class MunicipalityDatasetService
             $selectLayers = $db->prepare('SELECT * FROM soil_layers WHERE borehole_id=? ORDER BY soil_layer_id');
             $deleteLayers = $db->prepare('DELETE FROM soil_layers WHERE borehole_id=?');
             $delete = $db->prepare('DELETE FROM boreholes WHERE borehole_id=?');
+            $linked = $db->prepare('SELECT project_id FROM sbc_memberships WHERE borehole_id=? FOR UPDATE');
             foreach ($old as $borehole) {
                 $id = (int) $borehole['borehole_id'];
+                $linked->execute([$id]);
+                if ($linked->fetchColumn()) {
+                    throw new DomainException('Review and unlink borehole #' . $id . ' in Bearing Capacity before replacing it.');
+                }
                 $selectLayers->execute([$id]);
                 foreach ($selectLayers as $layer) {
                     $backup->execute([$importId, 'soil_layers', (int) $layer['soil_layer_id'],

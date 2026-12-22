@@ -45,12 +45,16 @@ function sbcis_sample_layer_sql(string $layerAlias, string $boreholeAlias): stri
 
 function sbcis_backup_schema_tables(): array
 {
-    return ['municipalities', 'barangays', 'boreholes', 'soil_layers', 'admins', 'login_attempts', 'audit_log', 'system_revisions'];
+    return ['municipalities', 'barangays', 'boreholes', 'soil_layers', 'admins', 'login_attempts', 'audit_log', 'system_revisions',
+        'municipality_dataset_imports', 'municipality_dataset_state', 'municipality_dataset_rows', 'municipality_dataset_backups',
+        'sbc_projects', 'sbc_memberships', 'sbc_reports', 'sbc_conditions', 'sbc_pages', 'sbc_workbook_entries'];
 }
 
 function sbcis_backup_data_tables(): array
 {
-    return ['municipalities', 'barangays', 'boreholes', 'soil_layers', 'audit_log', 'system_revisions'];
+    return ['municipalities', 'barangays', 'boreholes', 'soil_layers', 'audit_log', 'system_revisions',
+        'municipality_dataset_imports', 'municipality_dataset_state', 'municipality_dataset_rows', 'municipality_dataset_backups',
+        'sbc_projects', 'sbc_memberships', 'sbc_reports', 'sbc_conditions', 'sbc_pages', 'sbc_workbook_entries'];
 }
 
 function sbcis_csv_cell($value): string
@@ -119,16 +123,26 @@ function sbcis_write_backup(PDO $db, $stream): void
     }
     fwrite($stream, "START TRANSACTION;\n\n");
     foreach ($tables as $table) {
-        $stmt = $db->query('SELECT * FROM `' . $table . '` ORDER BY 1');
-        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-            if ($table === 'audit_log') $row['admin_id'] = null;
-            if ($table === 'boreholes') $row['archived_by'] = null;
-            $columns = array_map(static function ($key) {
-                return '`' . str_replace('`', '``', $key) . '`'; }, array_keys($row));
-            // Hex-encoded UTF-8 strings preserve quotes, newlines, and NULL vs empty text in any SQL mode.
-            $values = array_map(static function ($value) {
-                return $value === null ? 'NULL' : "CONVERT(X'" . bin2hex((string) $value) . "' USING utf8mb4)"; }, array_values($row));
-            fwrite($stream, 'INSERT INTO `' . $table . '` (' . implode(', ', $columns) . ') VALUES (' . implode(', ', $values) . ");\n");
+        // Keep large page collections out of PDO's buffered result.
+        $buffered = $db->getAttribute(PDO::MYSQL_ATTR_USE_BUFFERED_QUERY);
+        try {
+            $db->setAttribute(PDO::MYSQL_ATTR_USE_BUFFERED_QUERY, false);
+            $stmt = $db->query('SELECT * FROM `' . $table . '` ORDER BY 1');
+            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                if ($table === 'audit_log') $row['admin_id'] = null;
+                if ($table === 'boreholes') $row['archived_by'] = null;
+                $columns = array_map(static function ($key) {
+                    return '`' . str_replace('`', '``', $key) . '`'; }, array_keys($row));
+                // Hex-encoded UTF-8 strings preserve quotes, newlines, and NULL vs empty text in any SQL mode.
+                $values = [];
+                foreach ($row as $key => $value) {
+                    $hex = "X'" . bin2hex((string)$value) . "'";
+                    $values[] = $value === null ? 'NULL' : ($key === 'image_bytes' ? $hex : "CONVERT($hex USING utf8mb4)");
+                }
+                fwrite($stream, 'INSERT INTO `' . $table . '` (' . implode(', ', $columns) . ') VALUES (' . implode(', ', $values) . ");\n");
+            }
+        } finally {
+            $db->setAttribute(PDO::MYSQL_ATTR_USE_BUFFERED_QUERY, $buffered);
         }
         fwrite($stream, "\n");
     }

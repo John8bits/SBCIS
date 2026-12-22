@@ -3,7 +3,17 @@
   window.SBCIS_UNKNOWN_BEARING_CAPACITY = <?= json_encode(Config\InterpolationConfig::UNKNOWN_BEARING_CAPACITY, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
 </script>
 <script defer src="<?= !empty($interpolationAdmin) ? '../../' : '../' ?>src/js/distance-measure.js?v=<?= filemtime(__DIR__ . '/../../src/js/distance-measure.js') ?>"></script>
+<script defer src="<?= !empty($interpolationAdmin) ? '../../' : '../' ?>src/js/sbc-workbook.js?v=<?= filemtime(__DIR__ . '/../../src/js/sbc-workbook.js') ?>"></script>
+<script defer src="<?= !empty($interpolationAdmin) ? '../../' : '../' ?>src/js/sbc-map.js?v=<?= filemtime(__DIR__ . '/../../src/js/sbc-map.js') ?>"></script>
 <div class="gis-map-shell">
+  <dialog id="sbcDialog" aria-labelledby="sbcTitle">
+    <header>
+      <h2 id="sbcTitle" tabindex="-1"></h2>
+      <button type="button" aria-label="Close borehole information" id="sbcClose">×</button>
+    </header>
+    <div id="sbcDetails"></div>
+    <footer id="sbcActions"></footer>
+  </dialog>
   <?php if (Config\InterpolationConfig::qaPublicationEnabled()): ?>
   <p class="gis-local-qa-notice" role="status">LOCAL QA · Invented measurements. Not a reviewed engineering surface.</p>
   <?php endif; ?>
@@ -23,10 +33,10 @@
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 1 0 2.34-5.66L4 8.7M4 4v4.7h4.7"></path></svg>
       <span>Reset</span>
     </button>
-    <button id="toggleSurface" class="gis-panel-toggle gis-surface-toggle" type="button" aria-label="Hide interpolation colors" aria-pressed="true">
+    <button id="toggleSurface" class="gis-panel-toggle gis-surface-toggle" type="button" aria-label="Show interpolation colors" title="Show interpolation colors" aria-pressed="false">
       <svg class="gis-surface-eye-on" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M3 12s3.2-5.5 9-5.5S21 12 21 12s-3.2 5.5-9 5.5S3 12 3 12Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>
       <svg class="gis-surface-eye-off" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="m4 4 16 16M9.9 6.4A9.8 9.8 0 0 1 12 6.2c5.8 0 9 5.8 9 5.8a16.6 16.6 0 0 1-3.1 3.8M6.1 8.1A16.4 16.4 0 0 0 3 12s3.2 5.8 9 5.8a9.6 9.6 0 0 0 2.1-.2"></path><circle cx="12" cy="12" r="2.5"></circle></svg>
-      <span>Surface</span>
+      <span>Show surface</span>
     </button>
     <button id="toggleInsights" class="gis-panel-toggle gis-insights-toggle" type="button" aria-label="Open map data" aria-expanded="false" aria-controls="gisInsights">
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M5 5h14v14H5zM8 9h8M8 12h8M8 15h5"></path></svg>
@@ -113,12 +123,7 @@
         <p><span class="key-line municipality-key"></span>Municipality / city</p>
         <p><span class="key-line barangay-key"></span>Barangay</p>
         <p><span class="key-line selected-key"></span>Selected area</p>
-        <strong>Soil bearing capacity</strong>
-        <div class="gis-category-legend">
-          <?php foreach (array_merge(Config\InterpolationConfig::bearingCapacityClasses(), [Config\InterpolationConfig::UNKNOWN_BEARING_CAPACITY]) as $band): ?>
-          <div><i style="background-color:<?= htmlspecialchars($band['color'], ENT_QUOTES, 'UTF-8') ?>" aria-hidden="true"></i><span><?= htmlspecialchars($band['label'] . ': ' . $band['range'] . ($band['key'] === 'unknown' ? '' : ' kPa'), ENT_QUOTES, 'UTF-8') ?></span></div>
-          <?php endforeach; ?>
-        </div>
+        <p><span class="sbc-dot"></span>Borehole</p>
       </div>
     </details>
   </aside>
@@ -150,14 +155,14 @@
           <div><span>Output range</span><strong data-interpolation="output-range">&mdash;</strong></div>
           <div><span>Mapped areas</span><strong data-interpolation="coverage">&mdash;</strong></div>
         </div>
-        <div class="gis-model-keys"><span><i class="gis-observed-key" aria-hidden="true"></i>Measured borehole</span><span><i class="gis-estimate-key" aria-hidden="true"></i>Area estimate</span></div>
+        <div hidden class="gis-model-keys" data-surface-key><span><i class="gis-observed-key" aria-hidden="true"></i>Measured borehole</span><span><i class="gis-estimate-key" aria-hidden="true"></i>Area estimate</span></div>
       </section>
       <section class="gis-info-section" aria-labelledby="areaTitle">
         <div class="gis-section-heading"><div><span class="gis-section-eyebrow">SELECTED</span><h3 id="areaTitle">Map area</h3></div></div>
         <p><strong id="insightAreaName">Southern Leyte</strong></p>
         <p id="insightAreaType" class="gis-muted">Province</p>
       </section>
-      <section class="gis-info-section gis-surface-legend" aria-labelledby="surfaceLegendTitle">
+      <section hidden class="gis-info-section gis-surface-legend" aria-labelledby="surfaceLegendTitle">
         <div class="gis-section-heading">
           <div><span class="gis-section-eyebrow">SURFACE</span><h3 id="surfaceLegendTitle">Bearing capacity</h3></div>
           <span class="gis-data-badge gis-estimated-badge">ESTIMATE</span>
@@ -193,7 +198,7 @@
       <div><small id="gisCapacityScope">SELECTED AREA</small><strong id="gisCapacityName">Southern Leyte</strong></div>
     </div>
     <div class="gis-capacity-value"><strong id="gisCapacityValue">—</strong><span id="gisCapacityClass">No estimate</span></div>
-    <p id="gisCapacityRange">Click a colored area to inspect its interpolation range.</p>
+    <p id="gisCapacityRange">Select an area to inspect its estimate.</p>
     <p id="gisCapacitySupport" hidden></p>
     <p id="gisCapacitySources" hidden></p>
     <button id="gisCapacityRecords" class="gis-capacity-records" type="button">View borehole records</button>
@@ -221,7 +226,7 @@
   </div>
 
   <button id="gisBackdrop" class="gis-backdrop" type="button" aria-label="Close map panel" tabindex="-1"></button>
-  <div id="gisDataKey" class="gis-data-key" hidden><span aria-hidden="true">1</span><strong>Boreholes in area</strong></div>
+  <div id="gisDataKey" class="gis-data-key" hidden><span aria-hidden="true">1</span><strong>Borehole count</strong></div>
   <div id="gisStatus" class="gis-status" role="status">Loading map&hellip;</div>
   <button id="retryMap" class="gis-retry" type="button" hidden>Retry loading map</button>
 </div>

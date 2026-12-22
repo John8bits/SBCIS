@@ -200,3 +200,67 @@
   .hero-map-actions button,
   .hero-map-actions a { transition: none; }
 }
+/* Borehole inspection shares one focus-managed dialog with reports and pages. */
+.sbc-pin { display: grid; place-items: center; }
+.sbc-dot { display: inline-block; width: 14px; height: 14px; border: 2px solid white; background: #09644e; border-radius: 50%; box-shadow: 0 0 0 1px #0b3d2e, 0 2px 5px #0006; }
+.sbc-pin:is(:hover,:focus-visible) .sbc-dot { outline: 3px solid #f9d77e; }
+#sbcDialog {
+    margin: auto; width: min(880px, 94vw); max-width: none; max-height: 92dvh; padding: 0;
+    border: 0; border-radius: var(--map-radius); color: var(--map-ink); background: white;
+    font: 14px/1.5 var(--map-font); box-shadow: var(--map-shadow-float);
+}
+#sbcDialog[open] { display: flex; flex-direction: column; }
+#sbcDialog::backdrop { background: rgba(5,30,24,.48); }
+#sbcDialog[data-view=hole] { width: min(640px,94vw); }
+#sbcDialog[data-view=image] { width: min(1100px,96vw); height: 92dvh; }
+#sbcDialog :is(header,footer), .sbc-tools { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 22px; }
+#sbcDialog header { border-bottom: 1px solid var(--map-line); }
+#sbcDialog footer { border-top: 1px solid var(--map-line); justify-content: flex-end; background: #f7faf9; }
+#sbcDialog h2 { font-size: 19px; line-height: 1.25; margin: 0; overflow-wrap: anywhere; }
+#sbcDialog h3 { font-size: 15px; margin: 22px 0 8px; color: var(--map-primary-dark); }
+#sbcDialog h3:first-child { margin-top: 0; }
+#sbcDialog p { margin: 6px 0 12px; color: #425c51; }
+#sbcDialog button {
+    font: 600 13px var(--map-font); padding: 9px 14px; min-height: 42px; border: 1px solid #bfd6cb;
+    background: white; color: var(--map-primary-dark); border-radius: 9px; cursor: pointer;
+}
+#sbcDialog button:hover { background: #ecf5f0; }
+#sbcDialog button:focus-visible { outline: 3px solid #229874; outline-offset: 2px; }
+#sbcDialog button:disabled { opacity: .5; cursor: default; }
+#sbcDialog .sbc-primary { background: var(--map-primary-dark); color: white; padding-inline: 26px; }
+#sbcDialog #sbcClose { font-size: 23px; padding: 0; min-width: 42px; }
+#sbcDetails { overflow: auto; overscroll-behavior: contain; padding: 18px 22px; overflow-wrap: anywhere; }
+#sbcDetails dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); margin: 0; gap: 14px; }
+#sbcDetails label { display: block; color: #53695e; font-size: 12px; margin-bottom: 12px; }
+#sbcDetails select { display: block; margin-top: 4px; width: 100%; min-height: 42px; border: 1px solid #bdd3c7; border-radius: 8px; padding: 8px; background: #f7faf9; color: var(--map-ink); font: 600 14px var(--map-font); }
+#sbcDetails dt { color: #53695e; font-size: 12px; }
+#sbcDetails dd { margin: 2px 0 0; font-weight: 600; }
+#sbcDetails table { min-width: 0; table-layout: fixed; border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 13px; }
+#sbcDetails :is(th,td) { font-size: 13px; color: var(--map-ink); padding: 10px; text-align: left; white-space: pre-line; border-bottom: 1px solid var(--map-line); vertical-align: top; }
+#sbcDetails th { text-transform: none; letter-spacing: normal; font-weight: 650; background: #edf5f1; font-size: 12px; }
+#sbcDialog[data-view=hole] th:nth-child(2) { width: 52%; }
+#sbcDialog[data-view=report] th:last-child { width: 26%; }
+.sbc-tools { flex-wrap: wrap; justify-content: center; padding: 0 0 10px; }
+#sbcDialog[data-view=image] #sbcDetails { display: flex; flex-direction: column; flex: 1; }
+.sbc-frame { overflow: auto; flex: 1; background: #e5ede9; }
+.sbc-frame img { display: block; max-width: none; height: auto; margin: auto; }
+@media (max-width: 720px) {
+    #sbcDialog :is(header,footer), #sbcDetails { padding: 12px 14px; }
+    #sbcDialog h2 { font-size: 16px; }
+    #sbcDetails table, #sbcDetails tbody, #sbcDetails tr { display: block; }
+    #sbcDetails thead { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
+    #sbcDetails tr { padding: 8px 0; border-top: 1px solid var(--map-line); }
+    #sbcDetails td { display: grid; grid-template-columns: 42% minmax(0,1fr); gap: 10px; padding: 4px 0; border: 0; }
+    #sbcDetails dl > div:last-child:nth-child(3) { grid-column: 1/-1; }
+    #sbcDetails td::before { content: attr(data-label); font-weight: 600; color: #496658; }
+    #sbcDialog footer button { width: 100%; }
+}
+@media (max-height: 480px) {
+    #sbcDialog :is(header,footer), #sbcDetails { padding: 5px 12px; }
+    #sbcDialog button { min-height: 34px; padding: 6px; }
+    .sbc-tools { gap: 4px; padding-bottom: 4px; }
+}
+
+#sbcDetails .sbc-evidence td:nth-child(3) { color: var(--map-primary-dark); font-weight: 700; }
+#sbcDetails .sbc-evidence th:first-child { width: 11%; }
+#sbcDetails .sbc-evidence p:last-child { font-size: 12px; }

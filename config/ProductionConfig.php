@@ -50,6 +50,21 @@ final class ProductionConfig
         }
     }
 
+    // Only the two public map frames opt into same-origin embedding.
+    public static function allowMapFrame(): void
+    {
+        header('X-Frame-Options: SAMEORIGIN');
+        foreach (headers_list() as $responseHeader) {
+            if (stripos($responseHeader, 'Content-Security-Policy:') === 0) {
+                header(str_replace("frame-ancestors 'none'", "frame-ancestors 'self'", $responseHeader));
+            }
+        }
+
+        header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+        header('Pragma: no-cache');
+        header('Expires: 0');
+    }
+
     private static function validateProductionEnvironment(): void
     {
         if (getenv('SBCIS_QA_INTERPOLATION') === '1') {

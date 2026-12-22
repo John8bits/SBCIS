@@ -17,20 +17,33 @@ window.L = { geoJSON: () => ({ addTo() { return this; }, clearLayers() {}, addDa
         if (!nativeFailure.includes('Illegal invocation')) throw new Error('Original native-fetch failure not reproduced');
         const root = document.getElementById('public');
         const map = { createPane: () => ({style:{}}), once() {} };
-        const viewer = new SbcisInterpolation(map, {root, base:'../'});
+        for (const key of ['ticks','generated','observations','coverage','model','output-range','measurement','method','state-label']) {
+            const label = document.createElement('span');
+            label.dataset.interpolation = key;
+            root.append(label);
+        }
+        const expected = new URLSearchParams(location.search).has('screening') ? 'current' : 'unavailable';
+        const geometry = await (await fetch('../src/qgis/southern_leyte_barangays.geojson')).json();
+        const viewer = new SbcisInterpolation(map, {root, geometry, base:'../'});
         // Use a fresh request to await completion; constructor also automatically starts loading.
         await viewer.refresh();
-        if (root.dataset.state !== 'unavailable') throw new Error('Unexpected public state: ' + root.dataset.state);
+        if (root.dataset.state !== expected) throw new Error('Unexpected public state: ' + root.dataset.state);
         if (root.querySelector('button,input,select')) throw new Error('Public technical control found');
         const denied = await fetch('../app/Controllers/interpolation.php?action=regenerate', {method:'POST'});
         if (denied.status !== 401) throw new Error('Anonymous generation was not rejected');
         viewer.destroy();
-        output.textContent = 'PASS: old native fetch reproduces Illegal invocation; fixed module loads public no-result state; anonymous generation rejected; no public controls.';
+        output.textContent = 'PASS: old native fetch reproduces Illegal invocation; fixed module loads ' + expected + ' state; anonymous generation rejected; no public controls.';
         for (const {page, width} of [{page:'gis.php',width:390},{page:'map_embed.php',width:390},
             {page:'gis.php',width:1280},{page:'map_embed.php',width:1280}]) {
             const frame = document.createElement('iframe');
             frame.style.cssText = 'width:' + width + 'px;height:700px;border:0';
-            frame.src = '../views/' + page;
+            if (page === 'map_embed.php') {
+                frame.src = '../views/' + page;
+            } else {
+                // The standalone GIS page intentionally denies framing.
+                const html = await (await fetch('../views/' + page)).text();
+                frame.srcdoc = html.replace('<head>', '<head><base href="../views/">');
+            }
             document.body.append(frame);
             await new Promise((resolve, reject) => {
                 let attempts = 0;
@@ -45,7 +58,15 @@ window.L = { geoJSON: () => ({ addTo() { return this; }, clearLayers() {}, addDa
             const doc = frame.contentDocument;
             const estimates = doc.getElementById('gisInterpolation');
             if (estimates.querySelector('button,input,select')) throw new Error(page + ': public controls found');
-            if (estimates.dataset.state !== 'unavailable') throw new Error(page + ': unexpected live estimate state');
+            if (estimates.dataset.state !== expected) throw new Error(page + ': unexpected live estimate state');
+            const viewer = frame.contentWindow.SBCIS_INTERPOLATION_VIEWER;
+            const legend = doc.getElementById('gisSurfaceLegend');
+            if (viewer.visible || !legend.hidden) throw new Error(page + ': initial overlay visible');
+            if (expected === 'current') {
+                if (!viewer.layer.getLayers().length) throw new Error(page + ': no boundary geometry');
+                doc.getElementById('toggleSurface').click();
+                if (!viewer.visible || legend.hidden) throw new Error(page + ': overlay toggle failed');
+            }
             const municipality = doc.getElementById('gisMunicipality');
             municipality.value = municipality.options[1].value;
             municipality.dispatchEvent(new Event('change'));
@@ -63,8 +84,9 @@ window.L = { geoJSON: () => ({ addTo() { return this; }, clearLayers() {}, addDa
             if (doc.getElementById('toggleExplorer').getAttribute('aria-expanded') !== 'true') doc.getElementById('toggleExplorer').click();
             if (doc.getElementById('gisExplorer').inert) throw new Error(page + ': mobile explorer unreachable');
             doc.getElementById('resetMap').click();
+            if (viewer.visible || !legend.hidden) throw new Error(page + ': overlay remained after reset');
             if (doc.getElementById('locationName').textContent !== 'Southern Leyte') throw new Error(page + ': reset failed');
-            output.textContent += ' PASS real ' + width + 'px ' + page + ': automatic result, no controls, search, municipality, barangay, explorer, reset.';
+            output.textContent += ' PASS real ' + width + 'px ' + page + ': automatic result check, no management controls, search, municipality, barangay, explorer, reset.';
             frame.remove();
         }
     } catch (error) { output.textContent = 'FAIL: ' + error.message; }

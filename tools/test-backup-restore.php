@@ -12,6 +12,8 @@ $testSchema = 'sbcis_restore_' . bin2hex(random_bytes(6));
 if (!preg_match('/^sbcis_restore_[a-f0-9]{12}$/D', $testSchema)) throw new RuntimeException('Unsafe restore test database name.');
 $expected = [];
 foreach (sbcis_backup_data_tables() as $table) $expected[$table] = (int)$database->query('SELECT COUNT(*) FROM `' . $table . '`')->fetchColumn();
+$pageHashes = 'SELECT page_id, SHA2(image_bytes,256) digest FROM sbc_pages ORDER BY page_id';
+$originalPages = $database->query($pageHashes)->fetchAll();
 $stream = sbcis_prepare_export($database, 'backup');
 $sql = stream_get_contents($stream);
 fclose($stream);
@@ -45,6 +47,7 @@ try {
         $expect((int)$database->query('SELECT COUNT(*) FROM `' . $table . '`')->fetchColumn() === $count,
             'Restored row count differs for ' . $table . '.');
     }
+    $expect($originalPages === $database->query($pageHashes)->fetchAll(), 'Restored report page bytes changed.');
     $expect((int)$database->query('SELECT COUNT(*) FROM admins')->fetchColumn() === 0, 'Administrator credentials were restored.');
     $expect((int)$database->query('SELECT COUNT(*) FROM boreholes b LEFT JOIN admins a ON a.admin_id=b.archived_by
         WHERE b.archived_by IS NOT NULL AND a.admin_id IS NULL')->fetchColumn() === 0, 'Orphan archive actor retained after credential-free restore.');

@@ -4,19 +4,7 @@ use App\Controllers\MapController;
 
 require_once __DIR__ . '/../config/bootstrap.php';
 
-// Bootstrap denies framing by default. This public preview is intentionally
-// embedded by our homepage, so permit that same origin only. Keep every other
-// CSP directive and the framing policy of all other pages unchanged.
-header('X-Frame-Options: SAMEORIGIN');
-foreach (headers_list() as $responseHeader) {
-    if (stripos($responseHeader, 'Content-Security-Policy:') === 0) {
-        header(str_replace("frame-ancestors 'none'", "frame-ancestors 'self'", $responseHeader));
-    }
-}
-
-header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
-header('Pragma: no-cache');
-header('Expires: 0');
+Config\ProductionConfig::allowMapFrame();
 
 // Use the public catalogue and its boundary/archive rules, including viewport
 // loading when the initial catalogue is truncated. No admin mode is enabled.

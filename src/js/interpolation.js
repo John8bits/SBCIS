@@ -1,4 +1,4 @@
-// Server-owned bands are shared by borehole markers, popups, and published surfaces.
+// Server-owned measurement bands for published estimates.
 window.SBCIS_BEARING_CAPACITY = {
     classify(value, classes = window.SBCIS_BEARING_CAPACITY_CLASSES || []) {
         if (value === null || value === undefined || String(value).trim() === '' ||
@@ -13,7 +13,7 @@ window.SBCIS_BEARING_CAPACITY = {
         ) || null;
     },
     boreholeValue(borehole) {
-        // Preserve the existing popup's first-layer measurement; do not average
+        // Preserve the existing first-layer measurement; do not average
         // different depths or replace missing measurements with surface estimates.
         return borehole.layers?.[0]?.bearing_capacity_kpa ?? null;
     },
@@ -38,7 +38,7 @@ class SbcisInterpolation {
         this.busy = false;
         this.pane = map.createPane('interpolationPane');
         Object.assign(this.pane.style, { zIndex: '350', pointerEvents: 'none' });
-        this.visible = true;
+        this.setVisible(false);
         if (typeof document !== 'undefined') {
             this.opacityInput = document.querySelector('#gisEstimateOpacity');
             this.opacityOutput = document.querySelector('#gisEstimateOpacityValue');
@@ -166,6 +166,7 @@ class SbcisInterpolation {
         } finally {
             if (id === this.requestId) {
                 this.busy = false;
+                if (!this.legend && typeof CustomEvent === 'function') window.dispatchEvent?.(new CustomEvent('sbcis:interpolation-updated', { detail: null }));
                 if (this.admin) {
                     this.element('regenerate').disabled = ['generating', 'review_required'].includes(this.root.dataset.state);
                     this.element('retry').disabled = false;
@@ -323,7 +324,7 @@ class SbcisInterpolation {
             const countText = typeof document === 'undefined' ? '' : (document.querySelector('#visibleBoreholeCount')?.textContent || '');
             const noVisiblePoints = countText === '0';
             this.element('status').textContent = status === 'current' ?
-                'The latest interpolation is displayed.' :
+                'A published interpolation is available. Use the eye control to show or hide it.' :
                 status === 'loading' ? 'Loading the latest approved interpolation...' :
                 noVisiblePoints ? 'No borehole measurements are available for interpolation.' :
                 'No current interpolation is available. Borehole records remain accessible on the map.';

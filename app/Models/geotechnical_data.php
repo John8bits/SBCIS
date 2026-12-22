@@ -12,7 +12,7 @@ function sbcis_fetch_map_boreholes(PDO $db): array
 {
     $stmt = $db->query("
         SELECT
-            b.borehole_id, COALESCE(b.source_borehole_id,b.borehole_code) AS borehole_code,
+            b.borehole_id, COALESCE(b.source_borehole_id,b.borehole_code) AS borehole_code, p.name AS project_name,
             m.municipality_name, COALESCE(br.barangay_name,b.source_barangay) AS barangay_name,
             b.latitude, b.longitude, b.elevation_m, b.borehole_depth_m,
             sl.soil_layer_id, sl.layer_number, sl.soil_type, sl.soil_classification,
@@ -22,6 +22,8 @@ function sbcis_fetch_map_boreholes(PDO $db): array
         LEFT JOIN municipalities m ON m.municipality_id=b.municipality_id
         LEFT JOIN barangays br ON br.barangay_id=b.barangay_id
         LEFT JOIN soil_layers sl ON sl.borehole_id=b.borehole_id
+        LEFT JOIN sbc_memberships sm ON sm.borehole_id=b.borehole_id
+        LEFT JOIN sbc_projects p ON p.project_id=sm.project_id
         WHERE b.latitude IS NOT NULL AND b.longitude IS NOT NULL AND b.archived_at IS NULL
         ORDER BY b.borehole_code ASC, sl.depth_from_m, sl.layer_number
     ");
@@ -35,6 +37,7 @@ function sbcis_fetch_map_boreholes(PDO $db): array
         if (!isset($boreholes[$id])) {
             $boreholes[$id] = [
                 'borehole_id' => $id,
+                'project_name' => $record['project_name'],
                 'borehole_code' => $record['borehole_code'],
                 'municipality_name' => $record['municipality_name'],
                 'barangay_name' => $record['barangay_name'],
@@ -320,7 +323,7 @@ function sbcis_fetch_map_boreholes_window(PDO $db, array $bbox, int $limit, stri
     if (!$ids) return [];
 
     $placeholders = implode(',', array_fill(0, count($ids), '?'));
-    $details = $db->prepare("SELECT b.borehole_id, COALESCE(b.source_borehole_id,b.borehole_code) AS borehole_code,
+    $details = $db->prepare("SELECT b.borehole_id, COALESCE(b.source_borehole_id,b.borehole_code) AS borehole_code, p.name AS project_name,
         m.municipality_name, COALESCE(br.barangay_name,b.source_barangay) AS barangay_name,
         b.latitude, b.longitude, b.elevation_m, b.borehole_depth_m,
         sl.soil_layer_id, sl.layer_number, sl.soil_type, sl.soil_classification, sl.soil_description,
@@ -330,6 +333,8 @@ function sbcis_fetch_map_boreholes_window(PDO $db, array $bbox, int $limit, stri
         LEFT JOIN municipalities m ON m.municipality_id=b.municipality_id
         LEFT JOIN barangays br ON br.barangay_id=b.barangay_id
         LEFT JOIN soil_layers sl ON sl.borehole_id=b.borehole_id
+        LEFT JOIN sbc_memberships sm ON sm.borehole_id=b.borehole_id
+        LEFT JOIN sbc_projects p ON p.project_id=sm.project_id
         WHERE b.archived_at IS NULL AND b.borehole_id IN ($placeholders)
         ORDER BY b.borehole_id, sl.depth_from_m, sl.layer_number");
     $details->execute($ids);
@@ -338,7 +343,7 @@ function sbcis_fetch_map_boreholes_window(PDO $db, array $bbox, int $limit, stri
         $id = (int) $record['borehole_id'];
         if (!isset($boreholes[$id])) {
             $boreholes[$id] = [
-                'borehole_id'=>$id, 'borehole_code'=>$record['borehole_code'],
+                'borehole_id'=>$id, 'project_name'=>$record['project_name'], 'borehole_code'=>$record['borehole_code'],
                 'municipality_name'=>$record['municipality_name'], 'barangay_name'=>$record['barangay_name'],
                 'latitude'=>(float)$record['latitude'], 'longitude'=>(float)$record['longitude'],
                 'elevation_m'=>$record['elevation_m'], 'borehole_depth_m'=>$record['borehole_depth_m'],
@@ -517,6 +522,9 @@ function sbcis_delete_geotechnical_record(PDO $db, int $boreholeId, string $conf
         }
         $stmt = $db->prepare('DELETE FROM soil_layers WHERE borehole_id = ?');
         $stmt->execute([$boreholeId]);
+        $specific = $db->prepare('SELECT report_id FROM sbc_reports WHERE borehole_id=? FOR UPDATE');
+        $specific->execute([$boreholeId]);
+        if ($specific->fetchColumn()) throw new InvalidArgumentException('Review and remove the borehole-specific report in Bearing Capacity before permanent deletion.');
         $stmt = $db->prepare('DELETE FROM boreholes WHERE borehole_id = ?');
         $stmt->execute([$boreholeId]);
         $deleted = $stmt->rowCount() === 1;

@@ -50,21 +50,26 @@ Back up the database, then apply these additive migrations in order before switc
 3. `database/governance_migration.sql`
 4. `database/password_reset_migration.sql`
 5. `database/compiled_data_import.sql`
+6. `database/municipality_dataset_migration.sql` if the dataset tables and source columns are absent
+7. `database/municipality_import_modes_migration.sql` if the import modes are absent
+8. `database/sbc_recommendations.sql` on MySQL 8.0.16 or later
+9. `database/sbc_workbook_entries.sql` for checked workbook values
 
-### Compiled Data
+Check the [SBC rollout and review guide](sbc-recommendations.md) before upgrading. Enable PHP GD for report page validation. Set the request limit high enough for the full batch, including multipart overhead.
 
-Run `composer install --no-dev --optimize-autoloader` with the same PHP version
-used to serve SBCIS. Enable PHP ZIP and the XML and mbstring extensions. The
-spreadsheet dependency supports XLSX imports, and CSV remains available if that
-dependency is absent. Set `upload_max_filesize` to at least `5M` and
-`post_max_size` above `5M` to allow the full upload size.
+### Municipality Data and report images
 
-For local development with PHP's built-in server, run this from the project
-root if PHP ZIP is installed but disabled in the command-line configuration.
+Run `composer install --no-dev --optimize-autoloader` with the PHP version serving SBCIS. Enable ZIP, XML, mbstring and GD with JPEG and PNG. On Windows, check the loaded configuration with `php --ini`, enable `extension=gd` and `extension=zip` once in that file, restart the PHP worker and check `php --ri gd` and `php --ri zip`. Allow 10 MiB per workbook and up to ten 5 MiB images per report. The application validates image limits individually.
+
+Run the local server from the project root with these extensions enabled.
 
 ```powershell
-php -d extension=zip -d upload_max_filesize=5M -d post_max_size=8M -S 127.0.0.1:8000
+php -d upload_max_filesize=10M -d post_max_size=54M -d memory_limit=256M -S localhost:8000
 ```
+
+### Legacy compiled tables
+
+The old admin link redirects to Municipality Data. Upload a municipality XLSX there. Its preview lasts up to 30 minutes.
 
 Run the Compiled Data SQL once against the intended database before serving the
 updated admin page. It preserves existing records and registers the Sheet3 and
@@ -72,7 +77,7 @@ DP1 sheets. On a fresh database it also loads their initial reference rows.
 Rerunning the updated script preserves admin replacements and renamed sheets.
 Use the updated script for future deployments.
 
-Preview data is kept in the signed-in admin session for up to 15 minutes.
+The legacy controller uses 15-minute previews.
 Keep session files outside the web root and use shared session storage or
 sticky sessions for multi-instance deployments. Deny direct web access to
 `vendor/` using the applicable server configuration.

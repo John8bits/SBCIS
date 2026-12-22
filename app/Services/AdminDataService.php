@@ -87,12 +87,14 @@ final class AdminDataService
     {
         $definitions = [
             'boreholes' => [
-                'select' => 'SELECT b.borehole_id, b.borehole_code, COALESCE(b.source_borehole_id,b.borehole_code) AS display_borehole_id, b.borehole_depth_m, b.latitude, b.longitude,
+                'select' => 'SELECT b.borehole_id, p.name AS project_name, b.borehole_code, COALESCE(b.source_borehole_id,b.borehole_code) AS display_borehole_id, b.borehole_depth_m, b.latitude, b.longitude,
                     b.elevation_m, b.created_at, b.updated_at, b.archived_at, b.archived_by,
                     m.municipality_name, COALESCE(br.barangay_name,b.source_barangay) AS barangay_name,
                     (SELECT COUNT(*) FROM soil_layers sl WHERE sl.borehole_id=b.borehole_id) AS layer_count
                     FROM boreholes b LEFT JOIN municipalities m ON m.municipality_id=b.municipality_id
-                    LEFT JOIN barangays br ON br.barangay_id=b.barangay_id',
+                    LEFT JOIN barangays br ON br.barangay_id=b.barangay_id
+                    LEFT JOIN sbc_memberships sm ON sm.borehole_id=b.borehole_id
+                    LEFT JOIN sbc_projects p ON p.project_id=sm.project_id',
                 'count_source' => 'SELECT b.borehole_id FROM boreholes b
                     LEFT JOIN municipalities m ON m.municipality_id=b.municipality_id
                     LEFT JOIN barangays br ON br.barangay_id=b.barangay_id',

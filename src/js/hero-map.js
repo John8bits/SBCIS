@@ -23,7 +23,7 @@
         const sync = () => {
             reset.disabled = mapReset.disabled;
             status.textContent = mapStatus.textContent;
-            legend.hidden = mapReset.disabled;
+            legend.hidden = mapReset.disabled || preview.getElementById('gisSurfaceLegend')?.hidden !== false;
         };
         observer = new MutationObserver(sync);
         observer.observe(mapReset, { attributes: true, attributeFilter: ['disabled'] });

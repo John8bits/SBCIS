@@ -33,7 +33,7 @@ previewReset.disabled = false;
 previewStatus.textContent = '80 source borehole records available through area details';
 observer.callback();
 assert.equal(elements.get('heroMapReset').disabled, false);
-assert.equal(elements.get('heroInterpolationLegend').hidden, false, 'Legend also describes markers when no surface is published');
+assert.equal(elements.get('heroInterpolationLegend').hidden, true, 'The homepage does not show an inactive interpolation legend');
 assert.equal(elements.get('heroMapStatus').textContent, previewStatus.textContent);
 let resets = 0;
 previewReset.addEventListener('click', () => { resets++; });

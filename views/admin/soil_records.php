@@ -26,7 +26,7 @@ $_SESSION['record_csrf'] = $_SESSION['record_csrf'] ?? bin2hex(random_bytes(32))
 $errorMessage = null;
 $actionError = null;
 $recentBoreholes = [];
-$recordPagination = ['total'=>0, 'page'=>1, 'pages'=>1, 'page_size'=>50, 'search'=>'', 'sort'=>'created', 'dir'=>'desc'];
+$recordPagination = ['total'=>0, 'page'=>1, 'pages'=>1, 'page_size'=>50, 'search'=>'', 'status'=>'active', 'sort'=>'created', 'dir'=>'desc'];
 $municipalityOptions = [];
 $barangayOptions = [];
 $formData = [];
@@ -364,27 +364,33 @@ function old_raw(string $key, string $default = ''): string
     </style>
 <link rel="stylesheet" href="../../src/css/admin_simple.css?v=<?= filemtime(__DIR__ . '/../../src/css/admin_simple.css') ?>">
 <script src="../../src/js/admin_tables.js" defer></script>
+    <link rel="stylesheet" href="../../src/css/admin-workspace.css?v=<?= filemtime(__DIR__ . '/../../src/css/admin-workspace.css') ?>">
+    <script defer src="../../src/js/admin-navigation.js?v=<?= filemtime(__DIR__ . '/../../src/js/admin-navigation.js') ?>"></script>
 </head>
 
 <body>
-    <?php $sidebarPage = 'soil_records.php'; require __DIR__ . '/sidebar.php'; ?>
+    <?php $showRecordStart = $databaseAvailable && !$databaseError && !$recentBoreholes &&
+        $recordPagination['status'] === 'active' && $recordPagination['search'] === '';
+    $sidebarPage = 'soil_records.php'; require __DIR__ . '/sidebar.php'; ?>
 
     <div class="main">
         <header class="topbar">
             <div class="topbar-title">
-                <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Open menu">
-                    <i class="fa-solid fa-bars"></i>
+                <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">
+                    <span aria-hidden="true">&#9776;</span>
                 </button>
                 <div class="topbar-title-icon">
                     <i class="fa-solid fa-database"></i>
                 </div>
                 <div>
                     <h1>Soil Records</h1>
-                    <p>Manage boreholes and soil layers</p>
+                    <p>Add, edit or archive boreholes and soil layers</p>
                 </div>
             </div>
             <div class="topbar-actions">
+                <?php if (!$showRecordStart): ?>
                 <button type="button" class="submit-button" id="openRecord" <?= $databaseAvailable ? '' : 'disabled' ?>><i class="fa-solid fa-plus" aria-hidden="true"></i> Add borehole</button>
+                <?php endif; ?>
                 <a href="admin_gis.php" class="public-site">
                     <i class="fa-solid fa-map-location-dot"></i>
                     <span>Map</span>
@@ -392,7 +398,7 @@ function old_raw(string $key, string $default = ''): string
             </div>
         </header>
 
-        <main class="content">
+        <main id="adminContent" tabindex="-1" class="content">
             <?php if ($successMessage): ?><div hidden data-toast data-icon="success" data-title="Saved"><?= $escape($successMessage) ?></div><?php endif; ?>
             <?php if ($actionError): ?><div class="system-message error" role="alert"><?= $escape($actionError) ?></div><?php endif; ?>
 
@@ -440,10 +446,14 @@ function old_raw(string $key, string $default = ''): string
                 <noscript><p class="system-message">Enable JavaScript to open the record entry form.</p></noscript>
                 <section class="panel">
                     <div class="panel-header">
-                        <h3>Boreholes</h3>
+                        <h3><?= $recordPagination['status'] === 'archived' ? 'Archived boreholes' : 'Boreholes' ?></h3>
                         <span><?= number_format($recordPagination['total']) ?> total</span>
                     </div>
 
+                    <?php if ($showRecordStart): ?>
+                        <?php $emptyTitle = 'No boreholes yet'; require __DIR__ . '/../partials/admin_empty.php'; ?>
+                        <a class="archive-shortcut" href="?status=archived">View archived boreholes</a>
+                    <?php else: ?>
                     <form class="table-toolbar" method="GET" data-server-search role="search">
                         <input type="hidden" name="status" value="<?= $escape($recordPagination['status']) ?>">
                         <div class="table-search-control">
@@ -459,7 +469,7 @@ function old_raw(string $key, string $default = ''): string
                                 <span>Rows</span>
                                 <select id="soil-record-page-size" name="page_size" aria-label="Rows per page"><?php foreach ([10,25,50,100] as $size): ?><option value="<?= $size ?>" <?= $recordPagination['page_size'] === $size ? 'selected' : '' ?>><?= $size ?></option><?php endforeach; ?></select>
                             </label>
-                            <?php if ($recordPagination['search'] !== ''): ?><a class="table-clear-button" href="?<?= $escape(http_build_query(['page_size' => $recordPagination['page_size']])) ?>">Clear</a><?php endif; ?>
+                            <?php if ($recordPagination['search'] !== ''): ?><a class="table-clear-button" href="?<?= $escape(http_build_query(['page_size' => $recordPagination['page_size'], 'status' => $recordPagination['status']])) ?>">Clear</a><?php endif; ?>
                             <button class="table-search-button" type="submit"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span>Search</span></button>
                         </div>
                     </form>
@@ -470,6 +480,7 @@ function old_raw(string $key, string $default = ''): string
                                 <thead>
                                     <tr>
                                         <th>Borehole</th>
+                                        <th>Project</th>
                                         <th>Location</th>
                                         <th>Boundary</th>
                                         <th>Depth</th>
@@ -481,8 +492,15 @@ function old_raw(string $key, string $default = ''): string
                                     <?php foreach ($recentBoreholes as $borehole): ?>
                                         <tr>
                                             <td><strong><?= $escape($borehole['display_borehole_id']) ?></strong></td>
-                                            <td><?= $escape(trim(($borehole['barangay_name'] ?: '') . ' ' . ($borehole['municipality_name'] ?: '')) ?: 'Not recorded') ?></td>
-                                            <td><span class="badge<?= $borehole['boundary_status'] === 'outside' || $borehole['domain_warnings'] ? ' danger' : '' ?>"><?= $borehole['boundary_status'] === 'outside' ? 'Review: outside area' : ($borehole['domain_warnings'] ? 'Review: domain threshold' : 'Inside study area') ?></span></td>
+                                            <td><a href="bearing_capacity.php?member=<?= (int)$borehole['borehole_id'] ?>"><?= $escape($borehole['project_name'] ?: 'Verify project') ?></a></td>
+                                            <td><?= $escape(trim(($borehole['barangay_name'] ?: '') . ', ' . ($borehole['municipality_name'] ?: ''), ', ') ?: 'Not recorded') ?></td>
+                                            <?php $boundaryLabel = match (true) {
+                                                $borehole['latitude'] === null || $borehole['longitude'] === null => 'Boundary unavailable',
+                                                $borehole['boundary_status'] === 'outside' => 'Review outside study area',
+                                                (bool) $borehole['domain_warnings'] => 'Review domain threshold',
+                                                default => 'Inside study area',
+                                            }; ?>
+                                            <td><span class="badge<?= $boundaryLabel !== 'Inside study area' ? ' danger' : '' ?>"><?= $escape($boundaryLabel) ?></span></td>
                                             <td><?= $escape($borehole['borehole_depth_m']) ?> m</td>
                                             <td><span class="badge"><?= number_format((int) $borehole['layer_count']) ?></span></td>
                                             <td class="record-actions">
@@ -526,11 +544,12 @@ function old_raw(string $key, string $default = ''): string
                     <?php else: ?>
                         <div class="system-message"><?= $recordPagination['search'] !== '' ? 'No boreholes match your search.' : ($recordPagination['status'] === 'archived' ? 'No archived boreholes.' : 'No boreholes yet. Add one to get started.') ?></div>
                     <?php endif; ?>
+                    <?php endif; ?>
                 </section>
             </div>
         </main>
     </div>
 
     <script type="application/json" id="record-config"><?= json_encode(['barangays' => $barangayOptions, 'selectedBarangay' => old_raw('barangay_name')], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?></script>
-    <script src="../../src/js/soil_records.js" defer></script>
+    <script src="../../src/js/soil_records.js?v=<?= filemtime(__DIR__ . '/../../src/js/soil_records.js') ?>" defer></script>
 </body></html>

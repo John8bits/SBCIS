@@ -41,10 +41,11 @@ function compiledCsv(string $path, array $rows): void
     fclose($file);
 }
 
-function compiledHttp(string $url, string $cookies, ?array $form = null): array
+function compiledHttp(string $url, string $cookies, ?array $form = null, array $headers = []): array
 {
     $request = curl_init($url);
     curl_setopt_array($request, [
+        CURLOPT_HTTPHEADER => $headers,
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_COOKIEJAR => $cookies,
         CURLOPT_COOKIEFILE => $cookies,
@@ -71,9 +72,7 @@ $root = dirname(__DIR__);
 $seed = $root . '/database/compiled_data_import.sql';
 $db = DatabaseConfig::connect();
 $source = $db->query('SELECT DATABASE()')->fetchColumn();
-$baseline = $db->query('SELECT sheet_name, COUNT(*) FROM compiled_data_records GROUP BY sheet_name')->fetchAll(PDO::FETCH_KEY_PAIR);
 $originalCounts = $db->query('SELECT (SELECT COUNT(*) FROM boreholes), (SELECT COUNT(*) FROM soil_layers)')->fetch(PDO::FETCH_NUM);
-echo 'Local baseline ' . json_encode($baseline, JSON_THROW_ON_ERROR) . PHP_EOL;
 
 $legacy = 'sbcis_compiled_legacy_' . bin2hex(random_bytes(6));
 $test = 'sbcis_compiled_test_' . bin2hex(random_bytes(6));
@@ -88,9 +87,12 @@ try {
         $created[] = $name;
     }
     $source = str_replace('`', '``', $source);
+    // Build the legacy sample in isolation even when the configured database is empty.
+    $db->exec("USE `$test`");
+    compiledSql($db, $seed);
     $db->exec("USE `$legacy`");
-    $db->exec("CREATE TABLE compiled_data_records LIKE `$source`.compiled_data_records");
-    $db->exec("INSERT INTO compiled_data_records SELECT * FROM `$source`.compiled_data_records");
+    $db->exec("CREATE TABLE compiled_data_records LIKE `$test`.compiled_data_records");
+    $db->exec("INSERT INTO compiled_data_records SELECT * FROM `$test`.compiled_data_records");
     $db->exec('DELETE FROM compiled_data_records ORDER BY compiled_id LIMIT 1');
     $oldRows = $db->query('SELECT * FROM compiled_data_records ORDER BY compiled_id')->fetchAll();
     compiledSql($db, $seed);
@@ -100,7 +102,6 @@ try {
     compiledCheck(count((new CompiledDataService($db))->sheets()) >= 2, 'Legacy sheets were not registered.');
 
     $db->exec("USE `$test`");
-    compiledSql($db, $seed);
     $service = new CompiledDataService($db);
     $sheets = $service->sheets();
     compiledCheck(array_column($sheets, 'sheet_label') === ['Sheet3', 'DP1'] &&
@@ -126,18 +127,22 @@ try {
     $password = bin2hex(random_bytes(16));
     $db->prepare("INSERT INTO admins (email, password, role) VALUES (?, ?, 'admin')")
         ->execute(['compiled@example.test', password_hash($password, PASSWORD_DEFAULT)]);
-    $db->exec("CREATE TABLE boreholes (id INT PRIMARY KEY)");
-    $db->exec("CREATE TABLE soil_layers (id INT PRIMARY KEY)");
-    $db->exec("CREATE TABLE system_revisions (id INT PRIMARY KEY)");
-    foreach (['boreholes', 'soil_layers', 'system_revisions'] as $table) $db->exec("INSERT INTO $table VALUES (42)");
-
+    foreach (['municipalities', 'barangays', 'municipality_dataset_imports', 'municipality_dataset_state',
+        'boreholes', 'soil_layers', 'municipality_dataset_rows', 'municipality_dataset_backups',
+        'sbc_projects', 'sbc_memberships', 'sbc_reports', 'sbc_conditions', 'sbc_pages', 'sbc_workbook_entries', 'system_revisions'] as $table) {
+        $db->exec("CREATE TABLE `$table` LIKE `$source`.`$table`");
+        if (in_array($table, ['municipalities', 'barangays', 'system_revisions'], true)) {
+            $db->exec("INSERT INTO `$table` SELECT * FROM `$source`.`$table`");
+        }
+    }
+    $db->exec('INSERT INTO municipality_dataset_state (state_id) VALUES (1)');
+    putenv('SBCIS_INTERPOLATION_CACHE_DIR=' . $directory . '/cache');
     $address = stream_socket_server('tcp://127.0.0.1:0', $errorCode, $errorMessage);
     if (!$address) throw new RuntimeException("Cannot reserve test port: $errorMessage");
     $host = stream_socket_get_name($address, false);
     fclose($address);
     putenv('SBCIS_DB_NAME=' . $test);
     $arguments = [PHP_BINARY, '-d', 'session.save_path="' . str_replace('\\', '/', $directory) . '"'];
-    if (class_exists(ZipArchive::class)) array_push($arguments, '-d', 'extension=zip');
     array_push($arguments, '-S', $host, '-t', $root);
     $server = proc_open($arguments, [
         0 => ['pipe', 'r'],
@@ -167,106 +172,175 @@ try {
         'email' => 'compiled@example.test', 'password' => $password, 'csrf' => compiledToken($loginHtml, 'csrf'),
     ]);
     compiledCheck($status === 302 && str_contains($location, 'login=success'), 'Admin login failed: ' . $location);
-    [$status, $html] = compiledHttp($page . '?sheet=Sheet3&manage=new', $cookies);
-    foreach (['Sheet3', 'DP1', 'View Details', 'All municipalities', '28 records', '+ New Sheet', 'Replace Data', 'Download CSV template'] as $text) {
-        compiledCheck($status === 200 && str_contains($html, $text), "Admin page missing $text.");
-    }
-    compiledCheck(substr_count($html, '<h1>Compiled Data</h1>') === 1 &&
-        str_contains($html, 'class="compiled-menu"') && str_contains($html, 'class="compiled-filters"') &&
-        str_contains($html, 'id="compiled-new-dialog"'), 'Compiled Data layout or modal controls are missing.');
-    [, $emptySheetHtml] = compiledHttp($page . '?sheet_search=does-not-exist', $cookies);
-    compiledCheck(str_contains($emptySheetHtml, 'No sheets match your search.') &&
-        !str_contains($emptySheetHtml, 'compiled-table-card'), 'Sheet search should show its empty state.');
+    [$status, $dashboard] = compiledHttp($base . '/views/admin/admin_dashboard.php', $cookies);
+    compiledCheck($status === 200 && str_contains($dashboard, 'id="pageFinder"') &&
+        str_contains($dashboard, 'Add your first soil records') && !str_contains($dashboard, 'class="ov-grid"') &&
+        !str_contains($dashboard, 'settings.php?section=accounts'), 'Empty dashboard or role-specific navigation failed.');
+    [$status, $entry] = compiledHttp($base . '/views/admin/soil_records.php?new=1', $cookies);
+    compiledCheck($status === 200 && str_contains($entry, 'data-auto-open="true"'), 'Add borehole shortcut failed.');
+    [$status, $uploadPage] = compiledHttp($base . '/views/admin/municipality_data.php?upload=1', $cookies);
+    compiledCheck($status === 200 && str_contains($uploadPage, 'open data-initial-open'), 'Import shortcut failed.');
+    [$status, , $location] = compiledHttp($page . '?sheet=Sheet3&manage=new', $cookies);
+    $page = $base . '/views/admin/municipality_data.php';
+    compiledCheck($status === 302 && $location === $page, 'Legacy route must redirect to Municipality Data.');
+    [$status, $html] = compiledHttp($page, $cookies);
+    compiledCheck($status === 200 && str_contains($html, 'Upload Municipality Dataset'), 'Municipality page unavailable.');
     $csrf = compiledToken($html, 'csrf');
-    [$status, $template] = compiledHttp($page . '?download=template', $cookies);
-    compiledCheck($status === 200 && str_contains($template, 'Municipality') && str_contains($template, 'Foundation Condition'), 'CSV template failed.');
+    $file = $directory . '/Bontoc.xlsx';
+    require_once $root . '/vendor/autoload.php';
+    $writer = new Writer();
+    $writer->openToFile($file);
+    $writer->getCurrentSheet()->setName('Bontoc');
+    $writer->addRow(Row::fromValues(['Bontoc', 'Beniton', 'QA only', 'BH-1', '10.3730731', '124.9234203',
+        '1.5', 'Sandy SILT', '24', '75', 'Footing']));
+    $writer->close();
+    $upload = ['action' => 'upload', 'import_mode' => 'merge', 'workbook' => new CURLFile($file)];
+    [, $html] = compiledHttp($page, $cookies, $upload + ['csrf' => 'invalid']);
+    compiledCheck(str_contains($html, 'form expired'), 'Invalid CSRF accepted.');
+    $count = static fn(): int => (int) $db->query('SELECT COUNT(*) FROM soil_layers')->fetchColumn();
+    foreach (['cancel', 'confirm'] as $action) {
+        [, $html] = compiledHttp($page, $cookies, $upload + ['csrf' => $csrf]);
+        $preview = compiledToken($html, 'preview');
+        compiledCheck($count() === 0 && str_contains($html, 'Confirm Update'), 'Preview changed active data or cannot apply.');
+        [$status, $report] = compiledHttp($page . '?download=validation&token=' . $preview, $cookies);
+        compiledCheck($status === 200 && str_contains($report, 'Import action') && str_contains($report, 'Beniton'),
+            'Validation report missing.');
+        $form = compact('action', 'csrf', 'preview');
+        [$status] = compiledHttp($page, $cookies, $form);
+        compiledCheck($status === 303 && $count() === (int) ($action === 'confirm'), "Import $action failed.");
+    }
+    [, $html] = compiledHttp($page, $cookies, $form);
+    compiledCheck($count() === 1 && (int) $db->query('SELECT COUNT(*) FROM municipality_dataset_imports')->fetchColumn() === 1,
+        'Preview was reused.');
+    [, $html] = compiledHttp($page . '?municipality=Bontoc&search=Beniton', $cookies);
+    compiledCheck(str_contains($html, 'Sandy SILT'), 'Imported record search failed.');
+    compiledCheck(str_contains($html, 'class="municipality-select"') && str_contains($html, 'value="Limasawa"'),
+        'Municipality selection is missing.');
+    [$status, $dashboard] = compiledHttp($base . '/views/admin/admin_dashboard.php', $cookies);
+    compiledCheck($status === 200 && str_contains($dashboard, 'class="ov-grid"') &&
+        str_contains($dashboard, 'Recently added boreholes'), 'Imported records did not restore dashboard insights.');
 
+    // Use the same authenticated test server to exercise PHP's real multipart upload and GD decoder.
+    [$status, $editor] = compiledHttp($base . '/views/admin/bearing_capacity.php', $cookies);
+    compiledCheck($status === 200 && preg_match('/id="sbcEditor" data-token="([a-f0-9]{64})"/', $editor, $token) === 1,
+        'SBC editor did not load.');
+    $api = $base . '/app/Controllers/sbc.php?action=';
+    $headers = ['X-CSRF-Token: ' . $token[1]];
+    [$status, $body] = compiledHttp($api . 'project', $cookies, ['data' => '{"name":"QA upload"}'], $headers);
+    compiledCheck($status === 200, "Cannot create isolated project: $body");
+    $project = json_decode($body, true, 16, JSON_THROW_ON_ERROR)['project'];
+    $images = [$root . '/src/images/logo_icon.png', $root . '/src/images/soil_data.jpg'];
+    $form = ['data' => json_encode(['scope' => 'project', 'project' => $project,
+        'rows' => [['capacity' => '120', 'capacity_type' => 'Allowable']],
+        'pages' => [['is_public' => false], ['is_public' => false]]], JSON_THROW_ON_ERROR),
+        'page0' => new CURLFile($images[0]), 'page1' => new CURLFile($images[1])];
+    foreach ([$images[1], $file] as $invalid) {
+        $bad = ['page0' => new CURLFile($invalid, 'image/png', 'wrong.png')] + $form;
+        [$status] = compiledHttp($api . 'save', $cookies, $bad, $headers);
+        compiledCheck($status === 422 && !$db->query('SELECT COUNT(*) FROM sbc_reports')->fetchColumn(),
+            'Mismatched extension or non-image accepted.');
+    }
+    [$status, $body] = compiledHttp($api . 'save', $cookies, $form, $headers);
+    compiledCheck($status === 200, "GD upload failed: $body");
+    $pages = $db->query('SELECT page_id FROM sbc_pages ORDER BY position')->fetchAll(PDO::FETCH_COLUMN);
+    compiledCheck(count($pages) === 2, 'Expected two pages.');
+    foreach ($pages as $index => $id) {
+        $url = $api . 'image&page=' . $id;
+        [$status, $bytes] = compiledHttp($url, $cookies);
+        compiledCheck($status === 200 && $bytes === file_get_contents($images[$index]), 'Original bytes changed.');
+        [$status] = compiledHttp($url, $directory . '/anonymous.txt');
+        compiledCheck($status === 422, 'Private page was served anonymously.');
+    }
+
+    $beforeLegacy = [];
+    foreach (['boreholes', 'soil_layers', 'system_revisions'] as $table) {
+        $beforeLegacy[$table] = $db->query("SELECT * FROM $table ORDER BY 1")->fetchAll();
+    }
+
+    // The compiled-data UI has retired. Keep testing the legacy parser and transactional backend.
+    $reader = new CompiledDataImport();
+    $controller = new App\Controllers\Admin\CompiledDataController($service);
+    $_SESSION = ['admin_id' => 1, 'compiled_csrf' => bin2hex(random_bytes(32))];
+    $submit = static fn(array $data, ?array $sheet = null) => $controller->submit(
+        $data + ['csrf' => $_SESSION['compiled_csrf']], [], $sheet);
+    $reject = static function (callable $operation, string $message): void {
+        try {
+            $operation();
+        } catch (DomainException $e) {
+            compiledCheck(str_contains($e->getMessage(), $message), $e->getMessage());
+            return;
+        }
+        throw new RuntimeException("Expected rejection: $message");
+    };
     $csv = $directory . '/compiled.csv';
-    $initial = array_map('compiledFields', range(1, 50));
-    compiledCsv($csv, $initial);
-    $upload = static function (string $url, string $mode, string $file, string $label = '') use ($cookies, $csrf): array {
-        return compiledHttp($url, $cookies, [
-            'action' => 'upload', 'csrf' => $csrf, 'mode' => $mode, 'label' => $label, 'data_file' => new CURLFile($file),
-        ]);
+    $stage = static function (?array $sheet = null) use ($reader, $csv): array {
+        $parsed = $reader->parse($csv, 'csv');
+        compiledCheck(!$parsed['errors'], implode(', ', $parsed['errors']));
+        $token = bin2hex(random_bytes(32));
+        $_SESSION['compiled_preview'] = [
+            'token' => $token, 'stage' => 'confirm', 'admin_id' => 1, 'expires' => time() + 60,
+            'sheet_id' => $sheet['sheet_id'] ?? null, 'revision' => $sheet['revision'] ?? null,
+            'label' => $sheet['sheet_label'] ?? 'CSV records', 'filename' => basename($csv),
+            'rows' => $parsed['rows'], 'worksheet' => null,
+        ];
+        return ['action' => 'confirm', 'preview' => $token];
     };
-    $confirm = static function (string $url, string $token, string $action = 'confirm') use ($cookies, $csrf): array {
-        return compiledHttp($url, $cookies, ['action' => $action, 'csrf' => $csrf, 'preview' => $token]);
-    };
-    [, $html] = $upload($page . '?manage=new', 'new', $csv, "Shawn’s Records");
-    compiledCheck(str_contains($html, '50 valid incoming records') && count($service->sheets()) === 2, 'New CSV preview wrote records or showed bad counts.');
-    $token = compiledToken($html, 'preview');
-    [$status] = $confirm($page . '?manage=new', $token, 'cancel');
-    compiledCheck($status === 303 && count($service->sheets()) === 2, 'Canceling created a sheet.');
-    [, $html] = $upload($page . '?manage=new', 'new', $csv, "Shawn’s Records");
-    $token = compiledToken($html, 'preview');
-    [$status, , $location] = $confirm($page, $token);
+    compiledCsv($csv, array_map('compiledFields', range(1, 50)));
+    $submit(['action' => 'cancel'] + $stage());
+    compiledCheck(count($service->sheets()) === 2, 'Cancel created a sheet.');
+    $confirm = $stage();
+    $id = $submit($confirm)['redirect'];
     $custom = $service->sheets()[2];
     $key = $custom['sheet_key'];
-    $id = (int) $custom['sheet_id'];
-    $url = $page . "?sheet_id=$id";
-    compiledCheck($status === 303 && str_contains($location, "sheet_id=$id") && (int) $custom['record_count'] === 50, 'New sheet confirmation failed.');
-    [, $html] = $confirm($page, $token);
-    compiledCheck(str_contains($html, 'already used') && count($service->sheets()) === 3, 'Repeated confirm created a second sheet.');
-    [, $html] = $upload($page . '?manage=new', 'new', $csv, "Shawn’s Records");
-    compiledCheck(str_contains($html, 'already uses that name'), 'Duplicate sheet name succeeded.');
-    [$status] = compiledHttp($url, $cookies, ['action' => 'rename', 'label' => 'Forbidden', 'csrf' => 'wrong']);
-    compiledCheck($status === 403 && $service->sheets()[2]['sheet_label'] === "Shawn’s Records", 'Invalid CSRF changed a sheet.');
-    [$status] = compiledHttp($url, $cookies, ['action' => 'rename', 'label' => 'Renamed Soil Records', 'csrf' => $csrf]);
-    compiledCheck($status === 303 && $service->sheets()[2]['sheet_label'] === 'Renamed Soil Records' &&
-        $service->sheets()[2]['sheet_key'] === $key, 'Rename did not preserve identity.');
-    [, $html] = compiledHttp($url . '&sheet_search=renamed', $cookies);
-    compiledCheck(str_contains($html, 'Renamed Soil Records') && !str_contains($html, '>DP1</a>'), 'Sheet search did not filter navigation.');
-
+    compiledCheck((int) $custom['sheet_id'] === $id && (int) $custom['record_count'] === 50, 'CSV import failed.');
+    $reject(fn() => $submit($confirm), 'already used');
+    $reject(fn() => $service->assertAvailableLabel('CSV records'), 'already uses that name');
+    $rename = ['action' => 'rename', 'label' => 'Renamed Soil Records'];
+    $reject(fn() => $submit($rename + ['csrf' => 'wrong'], $custom), 'form expired');
+    $submit($rename, $custom);
+    $custom = $service->sheets()[2];
+    compiledCheck($custom['sheet_label'] === $rename['label'] && $custom['sheet_key'] === $key, 'Rename changed identity.');
     $invalidRow = compiledFields(1);
     $invalidRow[4] = 'broken';
     compiledCsv($csv, [$invalidRow, compiledFields(2), compiledFields(2)]);
-    [, $html] = $upload($url . '&manage=replace', 'replace', $csv);
-    compiledCheck(str_contains($html, 'Row 2, Longitude') && str_contains($html, 'duplicates row 3') &&
-        !str_contains($html, 'Confirm Replacement'), 'Invalid file could be confirmed or lacks actionable errors.');
+    $errors = implode(', ', $reader->parse($csv, 'csv')['errors']);
+    compiledCheck(str_contains($errors, 'Row 2, Longitude') && str_contains($errors, 'duplicates row 3'), 'Invalid CSV accepted.');
     file_put_contents($csv, "Municipality,Barangay\nAnahawan,Capacuhan\n");
-    [, $html] = $upload($url . '&manage=replace', 'replace', $csv);
-    compiledCheck(str_contains($html, 'missing columns') && $service->page([], $key)['total'] === 50,
-        'Missing CSV columns were accepted or changed the sheet.');
-
+    $reject(fn() => $reader->parse($csv, 'csv'), 'missing columns');
     $replacement = array_map('compiledFields', range(1, 47));
     $replacement[0][6] = "Silty, \"corrected\"\nSand";
     $replacement[] = compiledFields(51);
     compiledCsv($csv, $replacement);
-    [, $html] = $upload($url . '&manage=replace', 'replace', $csv);
-    compiledCheck(str_contains($html, '50 current records') && str_contains($html, '48 valid incoming records'), 'Replacement preview counts are wrong.');
-    [$status] = $confirm($url, compiledToken($html, 'preview'), 'cancel');
-    compiledCheck($status === 303 && $service->page([], $key)['total'] === 50, 'Canceling replacement changed the sheet.');
-    [, $html] = $upload($url . '&manage=replace', 'replace', $csv);
-    $stale = compiledToken($html, 'preview');
+    $submit(['action' => 'cancel'] + $stage($custom));
+    compiledCheck($service->page([], $key)['total'] === 50, 'Canceling replacement changed the sheet.');
+    $stale = $stage($custom);
     $db->exec("UPDATE compiled_data_sheets SET revision = revision + 1 WHERE sheet_id = $id");
-    [, $html] = $confirm($url, $stale);
-    compiledCheck(str_contains($html, 'changed after preview') && $service->page([], $key)['total'] === 50, 'Stale confirmation changed the sheet.');
-
-    [, $html] = $upload($url . '&manage=replace', 'replace', $csv);
+    $reject(fn() => $submit($stale), 'changed after preview');
+    $custom = $service->sheets()[2];
     $db->exec("ALTER TABLE compiled_data_records ADD CONSTRAINT simulated_failure CHECK (borehole_id <> 'BH-51')");
-    [, $failureHtml] = $confirm($url, compiledToken($html, 'preview'));
-    compiledCheck(str_contains($failureHtml, 'could not be saved') && $service->page([], $key)['total'] === 50, 'Write failure did not roll back all changes.');
+    try {
+        $submit($stage($custom));
+        throw new RuntimeException('Simulated failure was ignored.');
+    } catch (PDOException $exception) {
+        compiledCheck(str_contains($exception->getMessage(), 'simulated_failure') &&
+            $service->page([], $key)['total'] === 50, 'Write failure did not roll back.');
+    }
     $db->exec('ALTER TABLE compiled_data_records DROP CONSTRAINT simulated_failure');
-
-    [, $html] = $upload($url . '&manage=replace', 'replace', $csv);
-    [$status] = $confirm($url, compiledToken($html, 'preview'));
-    compiledCheck($status === 303 && $service->page([], $key)['total'] === 48, 'Replacement did not write exactly 48 rows.');
+    $submit($stage($custom));
+    compiledCheck($service->page([], $key)['total'] === 48, 'Replacement did not write exactly 48 rows.');
     $rows = $service->page(['page_size' => 100, 'sort' => 'borehole_id'], $key)['rows'];
     $byBorehole = array_column($rows, 'soil_classification', 'borehole_id');
     compiledCheck($byBorehole['BH-1'] === $replacement[0][6] && isset($byBorehole['BH-51']) &&
         !array_intersect(['BH-48', 'BH-49', 'BH-50'], array_keys($byBorehole)), 'Corrections, additions, or removals did not apply exactly.');
     $firstId = (int) $rows[0]['compiled_id'];
-    [, $html] = compiledHttp($url . "&search=BH-1&municipality=Anahawan&page_size=10&record=$firstId", $cookies);
-    compiledCheck(str_contains($html, 'id="compiled-detail-title"') && str_contains($html, 'Close details'), 'Imported record detail/filter failed.');
+    compiledCheck((bool) $service->detail($key, $firstId), 'Imported detail missing.');
     compiledCheck(array_map('intval', array_column(array_slice($service->sheets(), 0, 2), 'record_count')) === [28, 35], 'Replacement modified another sheet.');
 
     // Replacing a seeded sheet is the important seed-rerun case.
     compiledCsv($csv, [compiledFields(1)]);
-    $legacyUrl = $page . '?sheet=Sheet3&manage=replace';
-    [, $html] = $upload($legacyUrl, 'replace', $csv);
-    [$status] = $confirm($legacyUrl, compiledToken($html, 'preview'));
+    $submit($stage($service->sheets()[0]));
     compiledSql($db, $seed);
-    compiledCheck($status === 303 && $service->page(['sheet' => 'Sheet3'])['total'] === 1 &&
+    compiledCheck($service->page(['sheet' => 'Sheet3'])['total'] === 1 &&
         $service->page(['sheet' => 'dp 1'])['total'] === 35 && $service->page([], $key)['total'] === 48,
         'Deployment reinserted old seed rows or changed another sheet.');
 
@@ -287,25 +361,23 @@ try {
     $writer->addRow(Row::fromValues($inherited));
     $writer->close();
 
-    [, $html] = $upload($page . '?manage=new', 'new', $xlsx, 'Workbook import');
-    compiledCheck(str_contains($html, 'First tab') && str_contains($html, 'Selected tab'), 'XLSX sheet picker did not list both worksheets.');
-    [, $html] = compiledHttp($page . '?manage=new', $cookies, [
-        'action' => 'worksheet', 'csrf' => $csrf, 'preview' => compiledToken($html, 'preview'), 'worksheet' => 'Selected tab',
-    ]);
-    compiledCheck(str_contains($html, '2 valid incoming records') && str_contains($html, 'BH-71') &&
-        !str_contains($html, 'BH-70'), 'XLSX preview read the wrong sheet or failed coordinate inheritance.');
-    [$status] = $confirm($page, compiledToken($html, 'preview'));
+    compiledCheck($reader->worksheets($xlsx) === ['First tab', 'Selected tab'], 'XLSX worksheet list changed.');
+    $parsed = $reader->parse($xlsx, 'xlsx', 'Selected tab');
+    compiledCheck(!$parsed['errors'] && count($parsed['rows']) === 2, 'Selected worksheet validation failed.');
+    $service->import(['sheet_id' => null, 'filename' => basename($xlsx), 'label' => 'Workbook import',
+        'worksheet' => 'Selected tab', 'rows' => $parsed['rows']], 1);
     $workbook = $service->sheets()[3];
-    compiledCheck($status === 303 && $workbook['source_worksheet'] === 'Selected tab' &&
-        (int) $workbook['record_count'] === 2, 'XLSX confirmation did not save selected worksheet metadata.');
-
-    foreach (['boreholes', 'soil_layers', 'system_revisions'] as $table) {
-        compiledCheck($db->query("SELECT id FROM $table")->fetchAll(PDO::FETCH_COLUMN) === [42], "Imports modified $table.");
+    $selectedRows = $service->page([], $workbook['sheet_key'])['rows'];
+    compiledCheck($workbook['source_worksheet'] === 'Selected tab' && count($selectedRows) === 2 &&
+        array_unique(array_column($selectedRows, 'borehole_id')) === ['BH-71'] &&
+        count(array_unique(array_column($selectedRows, 'latitude'))) === 1, 'XLSX selection or coordinate inheritance failed.');
+    foreach ($beforeLegacy as $table => $records) {
+        compiledCheck($db->query("SELECT * FROM $table ORDER BY 1")->fetchAll() === $records, "Legacy imports modified $table.");
     }
     $db->exec("USE `$source`");
     compiledCheck($db->query('SELECT (SELECT COUNT(*) FROM boreholes), (SELECT COUNT(*) FROM soil_layers)')->fetch(PDO::FETCH_NUM) === $originalCounts,
         'Original borehole or layer counts changed.');
-    echo "Compiled data migration, admin workflow, CSV replacement and rollback, XLSX selection, and isolation passed.\n";
+    echo "Compiled data migration, admin workflow, GD image upload, CSV replacement and rollback, XLSX selection, and isolation passed.\n";
 } catch (Throwable $exception) {
     $log = $directory . '/server.log';
     if (is_file($log)) fwrite(STDERR, implode('', array_slice(file($log), -16)));
@@ -317,6 +389,10 @@ try {
     }
     if ($db->inTransaction()) $db->rollBack();
     foreach ($created as $name) $db->exec("DROP DATABASE `$name`");
+    if (is_dir($directory . '/cache')) {
+        foreach (glob($directory . '/cache/*') ?: [] as $file) unlink($file);
+        rmdir($directory . '/cache');
+    }
     foreach (glob($directory . '/*') ?: [] as $file) unlink($file);
     rmdir($directory);
 }

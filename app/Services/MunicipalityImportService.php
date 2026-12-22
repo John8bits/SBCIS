@@ -231,6 +231,9 @@ final class MunicipalityImportService
                 $row = $parsed['rows'][$index];
                 $groupDepth[$row['group_key']] = max($groupDepth[$row['group_key']] ?? 0, (float) $row['depth_to']);
             }
+            // A coordinate-based import match must never transfer a verified report to a different project.
+            $membership = $db->prepare('SELECT b.source_project FROM boreholes b JOIN sbc_memberships sm USING(borehole_id)
+                WHERE b.borehole_id=? FOR UPDATE');
             $groupIds = [];
             foreach ($plan['group_matches'] as $key => $existingId) {
                 $group = $parsed['groups'][$key];
@@ -239,6 +242,11 @@ final class MunicipalityImportService
                 $barangayId = $barangays[$municipalityId][self::key($group['barangay'])] ?? null;
                 $project = mb_substr($group['project'], 0, 255);
                 if ($existingId !== null) {
+                    $membership->execute([$existingId]);
+                    $verified = $membership->fetch(PDO::FETCH_ASSOC);
+                    if ($verified && $verified['source_project'] !== $project) {
+                        throw new DomainException('Project text changed for linked borehole #' . $existingId . '. Review its association in Bearing Capacity before importing.');
+                    }
                     $updateBorehole->execute([$municipalityId, $barangayId, $group['latitude'], $group['longitude'],
                         $importId, $group['sheet'], $group['borehole'], $project, $group['barangay'],
                         $group['coordinate_status'], (int) $existingId]);
@@ -314,7 +322,11 @@ final class MunicipalityImportService
                 if ((int) $checkCurrent->fetchColumn() === 0 && isset($oldIds[$id]) && $mode !== 'merge') {
                     $remainingLayers->execute([$id]);
                     if ((int) $remainingLayers->fetchColumn() > 0) $archiveBorehole->execute([$id]);
-                    else $deleteBorehole->execute([$id]);
+                    else {
+                        $membership->execute([$id]);
+                        if ($membership->fetch()) throw new DomainException('Review and unlink borehole #' . $id . ' in Bearing Capacity before replacing it.');
+                        $deleteBorehole->execute([$id]);
+                    }
                 } else {
                     $updateDepth->execute([$id, $id]);
                 }

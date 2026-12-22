@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 555 275" fill="none">
+  <defs>
+    <linearGradient id="mist"><stop stop-color="#e2f2ec"/><stop offset="1" stop-color="#e2f2ec" stop-opacity="0"/></linearGradient>
+    <linearGradient id="grass" x2=".6" y2="1"><stop stop-color="#94c47d"/><stop offset="1" stop-color="#57a076"/></linearGradient>
+    <pattern id="grains" width="38" height="28" patternUnits="userSpaceOnUse">
+      <path stroke="#442f1e" stroke-width="2.6" stroke-linecap="round" d="M7 8h2m18 14h.2m4-16h.1"/>
+      <path stroke="#fff3da" stroke-width="2" stroke-linecap="round" d="M15 18h3M2 25h.2"/>
+    </pattern>
+    <g id="tree">
+      <path stroke="#305946" stroke-width="3" d="M0 0v-30"/>
+      <path fill="#1b6854" d="M0-55l-9 21h4l-9 15h6l-8 12h32L8-19h6L5-34h4Z"/>
+      <path fill="#105342" d="M0-55L-1-7h17L8-19h6L5-34h4Z"/>
+    </g>
+    <g id="stand">
+      <use href="#tree" transform="translate(0 -1) scale(.63)"/>
+      <use href="#tree" transform="translate(14 -4) scale(.83)"/>
+      <use href="#tree" transform="translate(32 1) scale(.62)"/>
+    </g>
+  </defs>
+  <circle cx="423" cy="75" r="42" fill="#fff3c9"/>
+  <path stroke="#fff" stroke-opacity=".85" stroke-width="4" stroke-linecap="round" d="M165 74h46m-20-8h46m122-23h26m60 42h58m-41-7h17"/>
+  <path fill="#c0e0d5" d="M0 154L83 113l20 4 43-21 40 17 56-25 23 10 42-31 58 30 20-3 19 8 91-45 60 26v148H0z"/>
+  <path fill="#9dcec0" d="M0 183l92-63 28 5 32-14 43 9 87-33 46 15 22-4 53 25 54-34 18 2 16-9 64 19v130H0z"/>
+  <path fill="#70ad97" d="M0 170q146-74 263-44t193-6q63-24 99-40v130H0z"/>
+  <path fill="#50957d" d="M101 185q93-74 208-47t246-31v113H101z"/>
+  <path fill="#b9d78b" d="M0 174q131-49 268-27t287-8v78H0Z"/>
+  <path fill="#75b072" d="M0 196q144-54 263-40t292-13v89H0z"/>
+  <path fill="#499768" d="M190 192q92-44 183-44t182-26v99H190z"/>
+  <use href="#stand" transform="translate(447 139) scale(.7)"/>
+  <use href="#stand" transform="translate(213 141) scale(.6)"/>
+  <use href="#stand" transform="translate(481 133) scale(1.14)"/>
+  <use href="#tree" transform="translate(540 126) scale(1.44)"/>
+  <use href="#stand" transform="translate(129 157) scale(.95)"/>
+  <path fill="url(#grass)" d="M0 208q100-74 209-52c153 32 202-42 346-22v145H0Z"/>
+  <path stroke="#b3d18a" stroke-width="2" d="M255 177q87 3 169-21t137-13m-253 36c99-1 152-46 251-26"/>
+  <path fill="#60493d" d="M0 225c100-93 181-55 278-39 106 17 171-62 277-24v115H0z"/>
+  <path fill="#9c6644" d="M0 247c123-94 187-52 281-40 117 15 182-61 274-26v97H0z"/>
+  <path fill="#d79559" d="M0 255c150-99 224-2 346-32 80-20 135-50 209-24v76H0z"/>
+  <path fill="#efc283" d="M0 266c126-94 225 3 350-24 85-18 136-47 205-23v56H0z"/>
+  <path fill="#ae8565" d="M0 284c149-98 226 6 382-30 61-14 120-35 173-17v40H0z"/>
+  <path fill="#78665c" d="M376 275q126-43 179-19v19z"/>
+  <path fill="url(#grains)" opacity=".28" d="M0 225c100-93 181-55 278-39 106 17 171-62 277-24v115H0z"/>
+  <path stroke="#216844" stroke-width="5" d="M0 225c100-93 181-55 278-39 106 17 171-62 277-24"/>
+  <use href="#tree" transform="translate(183 164) scale(1.1)"/>
+  <use href="#tree" transform="translate(201 166) scale(.76)"/>
+  <use href="#tree" transform="translate(502 151) scale(.71)"/>
+  <path fill="#255841" opacity=".25" d="M325 160l60-6 17 7-60 5z"/>
+  <ellipse cx="344" cy="161" rx="23" ry="5.8" fill="#f2fadd"/>
+  <ellipse cx="344" cy="161" rx="13" ry="3" fill="#428260"/>
+  <path stroke="#fbfdf0" stroke-width="2" stroke-dasharray="4 5" d="M344 169v82"/>
+  <circle cx="344" cy="251" r="4" fill="#fef6d8"/>
+  <path fill="#075b47" stroke="white" stroke-width="4" d="M344 157c-7-8-33-38-33-55a33 33 0 0 1 66 0c0 17-26 47-33 55Z"/>
+  <circle cx="344" cy="102" r="12" fill="white"/>
+  <path fill="url(#mist)" d="M0 0h165v275H0z"/>
+</svg>
