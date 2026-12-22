@@ -1,0 +1,46 @@
+#sbcEditor { margin-bottom: 20px; font-size: 13px; color: #203b32; min-width: 0; }
+#sbcEditor [hidden] { display: none !important; }
+#sbcEditor .sbc-content { padding: 0 20px 20px; }
+#sbcEditor :is(label,legend,summary) { font-weight: 650; font-size: 13px; }
+#sbcEditor label { display: block; min-width: 0; }
+#sbcEditor :is(input:not([type=checkbox]),textarea,select) {
+    display: block; width: 100%; min-width: 0; padding: 9px 11px; font: inherit; font-weight: 400;
+    color: #19352a; background: white; border: 1px solid #c8d9d0; border-radius: 8px; margin-top: 6px; min-height: 42px;
+}
+#sbcEditor button, #sbcEditor .upload {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 13px;
+    background: white; color: #13593e; border: 1px solid #bed4c7; border-radius: 8px; font: 600 13px Inter,sans-serif; cursor: pointer;
+}
+#sbcEditor button:hover, #sbcEditor .upload:hover { background: #edf6f1; }
+#sbcEditor .primary { background: #0b4935; border-color: #0b4935; color: white; }
+#sbcEditor .primary:hover { background: #146b4d; }
+#sbcEditor .danger { color: #982e2e; border-color: #edd0cc; }
+#sbcEditor button:disabled { cursor: default; opacity: .5; }
+#sbcEditor :focus-visible, #sbcEditor .upload:focus-within { outline: 3px solid #259774; outline-offset: 2px; }
+#sbcEditor .upload { position: relative; overflow: hidden; }
+#sbcEditor .upload input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; }
+#sbcEditor p { margin: 10px 0; font-size: 13px; line-height: 1.55; color: #50655b; overflow-wrap: anywhere; }
+#sbcEditor #sbcStatus:not(:empty) { padding: 10px; background: #ecf6ef; color: #174933; border-radius: 8px; }
+#sbcEditor #sbcStatus.error { background: #fff1ef; color: #8d2929; }
+#sbcEditor .sbc-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; margin: 14px 0; align-items: start; }
+#sbcEditor .wide { grid-column: 1/-1; }
+#sbcEditor .sbc-buttons { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+#sbcEditor details { border-block: 1px solid #dde7e1; }
+#sbcEditor summary { padding: 14px 0; cursor: pointer; color: #13593e; }
+#sbcEditor h4 { font-size: 15px; margin-top: 22px; }
+#sbcEditor fieldset, #sbcEditor figure { min-width: 0; border: 1px solid #d9e5dd; border-radius: 10px; background: #f8fbf9; padding: 14px; margin: 14px 0; }
+#sbcEditor legend { padding: 0 6px; }
+#sbcEditor figure img { max-width: 100%; max-height: 240px; display: block; margin: 10px 0; }
+#sbcEditor figure label { margin: 8px 0; }
+#sbcEditor figure input[type=checkbox] { width: 18px; height: 18px; accent-color: #0b4935; vertical-align: middle; }
+@media(min-width:1150px) {
+    #sbcEditor fieldset .sbc-grid { grid-template-columns: repeat(6,minmax(0,1fr)); }
+    #sbcEditor fieldset label { grid-column: span 2; }
+    #sbcEditor fieldset label:nth-last-child(-n+2) { grid-column: span 3; }
+    #sbcEditor fieldset label:nth-child(5) { grid-column: span 4; }
+}
+@media(max-width:700px) {
+    #sbcEditor .sbc-grid { grid-template-columns: minmax(0,1fr); }
+    #sbcEditor .sbc-content { padding-inline: 12px; }
+    #sbcEditor .panel-header { flex-wrap: wrap; }
+}

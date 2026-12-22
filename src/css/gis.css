@@ -2010,3 +2010,13 @@
   .gis-map-shell:has(.gis-capacity-card:not([hidden])) .gis-surface-legend-card > :not(.gis-estimate-opacity) { display: none; }
   .gis-map-shell:has(.gis-capacity-card:not([hidden])) .gis-estimate-opacity { margin: 0; padding: 0; border: 0; }
 }
+
+/* Keep the basemap attribution and overview count key clear on narrow maps. */
+@media (max-width: 760px) {
+  .gis-map-shell .gis-data-key { bottom: 48px; left: 12px; }
+  .gis-map-shell .gis-status { bottom: 48px; right: 64px; }
+  .gis-map-shell .gis-status:not(.is-error):not(.surface-message) {
+    width: 1px; height: 1px; padding: 0; clip-path: inset(50%); overflow: hidden;
+  }
+  .gis-map-shell:has(.gis-surface-legend-card:not([hidden]), .gis-status.is-error, .gis-status.surface-message) .gis-data-key { display: none; }
+}

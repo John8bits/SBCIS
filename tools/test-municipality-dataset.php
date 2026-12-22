@@ -17,10 +17,16 @@ use Config\InterpolationConfig;
 $database = Connection::get();
 $source = (string) $database->query('SELECT DATABASE()')->fetchColumn();
 $scratch = 'sbcis_municipality_test_' . bin2hex(random_bytes(5));
+$workbook = getenv('SBCIS_MUNICIPALITY_TEST_WORKBOOK') ?: getenv('USERPROFILE') . '/Downloads/COMPILED DATA.xlsx';
 $staged = getenv('TEMP') . '/sbcis-municipality-source.json';
-if (!is_file($staged)) throw new RuntimeException('Run the workbook inspection export before this test.');
-$sheets = json_decode((string) file_get_contents($staged), true, 512, JSON_THROW_ON_ERROR);
-$parsed = (new MunicipalityWorkbook())->parseSheets($sheets);
+$reader = new MunicipalityWorkbook();
+if (is_file($workbook)) {
+    $parsed = $reader->parseFile($workbook);
+} elseif (!getenv('SBCIS_MUNICIPALITY_TEST_WORKBOOK') && is_file($staged)) {
+    $parsed = $reader->parseSheets(json_decode((string) file_get_contents($staged), true, 512, JSON_THROW_ON_ERROR));
+} else {
+    throw new RuntimeException('Set SBCIS_MUNICIPALITY_TEST_WORKBOOK to the official workbook path.');
+}
 $rawDepths = array_column($parsed['rows'], 'depth_raw');
 $rawSpt = array_column($parsed['rows'], 'spt_raw');
 if (!in_array('1.05-1.50', $rawDepths, true) || !in_array('50/15', $rawSpt, true) ||
@@ -37,11 +43,15 @@ $created = false;
 try {
     $database->exec("CREATE DATABASE `$scratch` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
     $created = true;
-    foreach (['municipalities', 'barangays', 'boreholes', 'soil_layers', 'system_revisions'] as $table) {
+    foreach (['municipalities', 'barangays', 'boreholes', 'soil_layers', 'sbc_projects', 'sbc_memberships', 'sbc_reports', 'system_revisions'] as $table) {
         $database->exec("CREATE TABLE `$scratch`.`$table` LIKE `$source`.`$table`");
+        if (str_starts_with($table, 'sbc_')) continue;
         $database->exec("INSERT INTO `$scratch`.`$table` SELECT * FROM `$source`.`$table`");
     }
     $database->exec("USE `$scratch`");
+    if ($database->query('SELECT DATABASE()')->fetchColumn() !== $scratch) throw new RuntimeException('Wrong test database.');
+    // Exercise replacement of legacy imports even when local records use municipality codes.
+    $database->exec("UPDATE boreholes SET borehole_code = CONCAT('DP1-TEST-', borehole_id)");
     foreach (explode(';', (string) file_get_contents(dirname(__DIR__) . '/database/municipality_dataset_migration.sql')) as $sql) {
         $sql = trim(preg_replace('/^--.*$/m', '', $sql));
         if (str_starts_with($sql, 'ALTER TABLE boreholes') && str_contains($sql, 'MODIFY latitude') &&

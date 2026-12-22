@@ -51,7 +51,7 @@ $pages = [
     ],
     'bearing_capacity' => [
         'title' => 'Bearing Capacity',
-        'subtitle' => 'Bearing capacity by soil layer',
+        'subtitle' => 'Report recommendations and measured soil layers',
         'icon' => 'fa-chart-column',
         'eyebrow' => 'REPORTS',
         'search_placeholder' => 'Search borehole or soil type',
@@ -137,9 +137,10 @@ $escape = [View::class, 'escape'];
                 <div hidden data-toast data-icon="error" data-title="Database unavailable"><?= $escape($databaseError) ?></div>
             <?php endif; ?>
 
+            <?php if ($activePage === 'bearing_capacity') require __DIR__ . '/../partials/sbc_editor.php'; ?>
             <section class="panel">
                 <div class="panel-header">
-                    <h3>Records</h3>
+                    <h3><?= $activePage === 'bearing_capacity' ? 'Measured soil layers' : 'Records' ?></h3>
                     <span><?= number_format($pagination['total']) ?> total</span>
                 </div>
 

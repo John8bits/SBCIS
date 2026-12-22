@@ -3,6 +3,8 @@ use App\Controllers\MapController;
 
 require_once __DIR__ . '/../config/bootstrap.php';
 
+Config\ProductionConfig::allowMapFrame();
+
 $mapData = (new MapController())->data('Embedded map');
 $boreholes = $mapData['boreholes'];
 $recordsAvailable = $mapData['recordsAvailable'];

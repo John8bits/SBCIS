@@ -48,6 +48,16 @@ const adminStatus = status => ({status, eligible_count:0,excluded_count:2,exclus
     viewer.refresh(); response(requests.shift(),published); await tick();
     assert.equal(root.dataset.state,'current');
     assert.equal(viewer.layer.data.type,'FeatureCollection');
+    const legend = legendElements.get('#gisSurfaceLegend');
+    assert.equal(viewer.pane.style.display,'none','A published response must not enable the pane');
+    assert.equal(legend.hidden,true);
+    viewer.setVisible(true);
+    assert.equal(viewer.pane.style.display,'');
+    assert.equal(legend.hidden,false);
+    viewer.setVisible(false);
+    viewer.refresh(); response(requests.shift(),published); await tick();
+    assert.equal(viewer.pane.style.display,'none','Refresh preserved the hidden pane');
+    assert.equal(legend.hidden,true);
     assert.ok(viewer.element('legend').textContent.includes('Surface range: 0–10 test units'));
     assert.equal(viewer.surfaceColor(5), '#d73027', 'Server-owned classification color is applied');
     assert.equal(viewer.classification(null), null, 'Missing value classified as zero');

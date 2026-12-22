@@ -28,24 +28,22 @@ class Element {
     fire(key) { this.events[key]?.({ target: this }); }
     dispatchEvent(event) { this.events[event.type]?.(event); }
 }
-async function testMap(mobile, base, capacity = 135, expectedColor = '#FF7043', expectedClass = 'Low', embedded = false) {
+async function testMap(mobile, base, capacity = 135, expectedClass = 'Low', embedded = false) {
     const document = new Element(); document.body = new Element();
     if (embedded) document.body.classList.add('gis-embedded');
     document.getElementById = key => document.querySelector('#' + key);
     document.querySelectorAll = () => [];
     document.createElement = () => new Element();
     const window = new Element();
-    const hoverTimers = new Map();
-    let nextHoverTimer = 0;
-    window.setTimeout = callback => { const id = ++nextHoverTimer; hoverTimers.set(id, callback); return id; };
-    window.clearTimeout = id => hoverTimers.delete(id);
-    const flushHoverTimers = () => { const callbacks = [...hoverTimers.values()]; hoverTimers.clear(); callbacks.forEach(callback => callback()); };
     window.matchMedia = () => ({ matches: mobile, addEventListener() {} });
     window.location = { search: '' }; window.SBCIS_MAP_BASE = base;
     document.getElementById('gisInterpolation').dataset.mode = base === '../../' ? 'admin' : 'public';
     document.getElementById('gisDataModal').hidden = true;
     document.getElementById('gisCapacityCard').hidden = true;
-    document.getElementById('toggleSurface').setAttribute('aria-pressed', 'true');
+    document.getElementById('toggleSurface').setAttribute('aria-pressed', 'false');
+    let inspected;
+    window.SbcMap = { open(record) { inspected = record; } };
+    document.getElementById('toggleSurface').click = () => document.getElementById('toggleSurface').fire('click');
     window.SBCIS_BEARING_CAPACITY_CLASSES = palette[0];
     window.SBCIS_UNKNOWN_BEARING_CAPACITY = palette[1];
     window.SBCIS_BOREHOLES = [{ borehole_code: 'Fixture', latitude: 10.15, longitude:124.85,
@@ -208,7 +206,7 @@ async function testMap(mobile, base, capacity = 135, expectedColor = '#FF7043', 
     assert.equal(get('locationName').textContent, 'Test Barangay');
     assert.equal(get('toggleSurface').getAttribute('aria-pressed'), surfaceVisible);
     assert.equal(viewer.pane.style.opacity, '0.25', 'Basemap switching preserves opacity');
-    get('toggleSurface').events.click();
+    assert.equal(viewer.visible, false);
     assert.equal(viewer.pane.style.display, 'none');
     assert.equal(get('gisSurfaceLegend').hidden, true);
     get('toggleSurface').events.click();
@@ -230,43 +228,14 @@ async function testMap(mobile, base, capacity = 135, expectedColor = '#FF7043', 
     assert.equal(basemap.getAttribute('aria-pressed'), 'false');
     const boreholePin = markers.find(marker => marker.options.title === 'Fixture: view soil record');
     assert.ok(boreholePin, 'Borehole point is rendered above the interpolation map');
-    assert.ok(boreholePin.popup, 'Borehole point opens a data popup');
-    assert.equal(boreholePin.options.fillColor, expectedColor, 'Marker uses the saved popup measurement');
-    assert.equal(boreholePin.options.radius, 6);
-    assert.equal(boreholePin.options.color, '#ffffff');
-    assert.equal(boreholePin.options.weight, 2);
-    const popupFields = boreholePin.popup.children[2].children;
-    assert.equal(popupFields[3].children[1].textContent, capacity === null ? 'Not recorded' : `${capacity} kPa`);
-    assert.equal(popupFields[4].children[1].textContent, expectedClass);
-    assert.equal(popupFields[4].children[0].textContent, 'Capacity class (first layer)');
-    assert.equal(popupFields[5].children[0].textContent, 'Saved measurements by depth');
-    const soils = popupFields[5].children[1];
-    if (capacity === null) assert.equal(soils.textContent, 'Not recorded', 'Missing layers have a clear fallback');
-    else if (capacity === 275) assert.match(soils.children[0].children[0].textContent, /· OH$/, 'Recorded soil classification is used when type is absent');
-    else {
-        assert.equal(soils.children.length, 3, 'Every recorded layer is represented');
-        assert.equal(soils.children[0].children[0].textContent, 'Layer 3 (0–2 m) · Clay (CL)');
-        assert.equal(soils.children[1].children[0].textContent, 'Layer 7 (2–4 m) · Sand (SP)');
-        assert.match(soils.children[1].children[1].textContent, /Bearing capacity 300 kPa/);
-        assert.equal(soils.children[2].children[0].textContent, 'Layer 9 (depth not recorded) · Not recorded');
-    }
-    boreholePin.events.mouseover({ originalEvent: { pointerType: 'mouse' } });
-    assert.equal(boreholePin.popupOpen, true, 'Hover opens the existing popup without a click');
-    assert.equal(boreholePin.autoPanWhenOpened, true, 'Hover preserves Leaflet auto-pan for small previews');
-    assert.equal(boreholePin.getPopup().options.autoPan, true, 'Click/tap retains the normal auto-pan option');
-    boreholePin.events.mouseout();
-    const popupElement = boreholePin.getPopup().getElement();
-    popupElement.fire('mouseenter');
-    flushHoverTimers();
-    assert.equal(boreholePin.popupOpen, true, 'Crossing from marker into popup cancels delayed closing');
-    popupElement.fire('mouseleave');
-    flushHoverTimers();
-    assert.equal(boreholePin.popupOpen, false, 'Popup closes after leaving both marker and popup');
-    boreholePin.events.mouseover({ originalEvent: { pointerType: 'touch' } });
-    assert.equal(boreholePin.popupOpen, false, 'Touch hover emulation does not interfere with tapping');
+    assert.equal(boreholePin.options.icon.className,'sbc-pin');
+    assert.ok(boreholePin.options.keyboard);
     boreholePin.events.click();
-    assert.equal(boreholePin.popupOpen, true, 'Click/tap binding still opens the popup');
-    boreholePin.closePopup();
+    assert.equal(inspected.borehole_code, 'Fixture');
+    inspected = null;
+    boreholePin.events.keydown({originalEvent:{key:'Enter',preventDefault(){}}});
+    assert.equal(inspected.borehole_code,'Fixture');
+    assert.equal(boreholePin.events.mouseout, undefined, 'Pointer exit does not dismiss the dialog');
     const availabilityBadge = markers.find(marker => /borehole.*available/.test(marker.options.title || ''));
     assert.ok(availabilityBadge, 'Area data-availability badge rendered with an accessible count');
     const badgeGroup = availabilityBadge.parent;
@@ -282,7 +251,7 @@ async function testMap(mobile, base, capacity = 135, expectedColor = '#FF7043', 
         assert.equal(map.hasLayer(badgeGroup), false, 'Detailed zoom hides badges in favor of individual pins');
         assert.equal(map.hasLayer(boreholePin.parent), true);
 
-        assert.equal(boreholePin.options.fillColor, expectedColor, 'Zoom preserves the bearing-capacity marker color');
+        assert.equal(boreholePin.options.icon.className, 'sbc-pin', 'Zoom preserves neutral markers');
         map.zoom = 10;
         map.events.zoomend();
         assert.equal(map.hasLayer(badgeGroup), true, 'Zooming out restores the count layer without a refresh');
@@ -290,7 +259,7 @@ async function testMap(mobile, base, capacity = 135, expectedColor = '#FF7043', 
         assert.equal([...badgeGroup.children][0].options.title, 'Maasin: 1 borehole available',
             'Province overview restores municipality counts despite the retained barangay selection');
         assert.match([...badgeGroup.children][0].options.icon.html, /<strong>1<\/strong>/);
-        assert.equal(map.hasLayer(boreholePin.parent), false, 'Overview hides individual pins');
+        assert.equal(map.hasLayer(boreholePin.parent), true, 'Overview retains individual pins');
     }
 
     const fitBeforeBadge = map.fitCount;
@@ -429,20 +398,9 @@ async function testMap(mobile, base, capacity = 135, expectedColor = '#FF7043', 
     assert.equal(get('toggleMeasure').attrs['aria-expanded'], 'false');
     get('gisSearch').value = 'Second'; get('gisSearch').fire('input');
     get('gisResults').children[1].fire('click');
-    const secondPin = markers.find(marker => marker.popup?.children[0]?.textContent === 'Second');
-    assert.ok(secondPin, 'Search-created markers use the shared popup binding');
-    assert.equal(secondPin.popupOpen, true);
-    boreholePin.events.mouseover({});
-    assert.equal(secondPin.popupOpen, false, 'Opening a new borehole closes the previous one');
-    secondPin.events.mouseover({});
-    assert.equal(boreholePin.popupOpen, false);
-    assert.equal(secondPin.popupOpen, true, 'Search-created markers also support hover');
-    secondPin.events.mouseout();
-    secondPin.events.mouseover({});
-    flushHoverTimers();
-    assert.equal(secondPin.popupOpen, true, 'Quick re-entry does not flicker or close the popup');
-    secondPin.closePopup();
+    assert.equal(inspected.borehole_code,'Second','Search opens the selected record');
     get('quickResetMap').fire('click');
+    assert.equal(viewer.visible,false,'Reset hides interpolation');
     window.SBCIS_BOREHOLES.pop();
     window.SBCIS_BOREHOLES.pop();
     window.SBCIS_BOREHOLES.pop();
@@ -455,8 +413,8 @@ async function testMap(mobile, base, capacity = 135, expectedColor = '#FF7043', 
     await testMap(false, '../');
     await testMap(true, '../');
     await testMap(false, '../../');
-    await testMap(false, '../', null, '#9CA3AF', 'Unknown');
-    await testMap(false, '../../', 275, '#1B985A', 'Very High');
-    await testMap(true, '../', 135, '#FF7043', 'Low', true);
+    await testMap(false, '../', null, 'Unknown');
+    await testMap(false, '../../', 275, 'Very High');
+    await testMap(true, '../', 135, 'Low', true);
     console.log('Map integration checks passed: borehole points, area badges, details modal, search, persistent reset, responsive drawers, admin/public paths.');
 })().catch(error => { console.error(error); process.exitCode = 1; });

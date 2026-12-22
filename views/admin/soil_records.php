@@ -470,6 +470,7 @@ function old_raw(string $key, string $default = ''): string
                                 <thead>
                                     <tr>
                                         <th>Borehole</th>
+                                        <th>Project</th>
                                         <th>Location</th>
                                         <th>Boundary</th>
                                         <th>Depth</th>
@@ -481,6 +482,7 @@ function old_raw(string $key, string $default = ''): string
                                     <?php foreach ($recentBoreholes as $borehole): ?>
                                         <tr>
                                             <td><strong><?= $escape($borehole['display_borehole_id']) ?></strong></td>
+                                            <td><a href="bearing_capacity.php?member=<?= (int)$borehole['borehole_id'] ?>"><?= $escape($borehole['project_name'] ?: 'Verify project') ?></a></td>
                                             <td><?= $escape(trim(($borehole['barangay_name'] ?: '') . ' ' . ($borehole['municipality_name'] ?: '')) ?: 'Not recorded') ?></td>
                                             <td><span class="badge<?= $borehole['boundary_status'] === 'outside' || $borehole['domain_warnings'] ? ' danger' : '' ?>"><?= $borehole['boundary_status'] === 'outside' ? 'Review: outside area' : ($borehole['domain_warnings'] ? 'Review: domain threshold' : 'Inside study area') ?></span></td>
                                             <td><?= $escape($borehole['borehole_depth_m']) ?> m</td>

@@ -2,6 +2,8 @@
 
 The administrator SQL download is a research-data disaster-recovery backup. It contains the application schema, locations, active and archived boreholes, soil layers, audit history, revision state, view, and interpolation invalidation triggers. Administrator rows are intentionally excluded so a stolen export cannot be used to recover account hashes. Audit administrator IDs are cleared during export so the history can restore before administrator bootstrap.
 
+The SQL export also includes the municipality import history, verified project membership, report conditions and original image bytes. This includes **private** pages. Store the backup as confidential report material. CSV exports retain their original measurement-only scope. Allow at least 16 MB per SQL statement for hex-encoded images on both the restore client and MySQL server. Check the [SBC upgrade guide](sbc-recommendations.md) for older backups.
+
 ## Backup handling
 
 1. Download only over HTTPS from an authenticated administrator session.

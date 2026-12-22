@@ -74,7 +74,7 @@ foreach (['audit_log'] as $table) {
 $original['system_revisions'] = $db->query('SELECT * FROM system_revisions ORDER BY 1')->fetchAll();
 $db->exec('CREATE TEMPORARY TABLE system_revisions (revision_name VARCHAR(50) PRIMARY KEY, revision_value BIGINT UNSIGNED NOT NULL, updated_at TIMESTAMP NULL)');
 foreach (explode("\n", $sql) as $line)
-    if (strpos($line, 'INSERT INTO `') === 0)
+    if (preg_match('/^INSERT INTO `([^`]+)`/', $line, $match) && isset($original[$match[1]]))
         $db->exec($line);
 foreach ($original as $table => $rows)
     verify($rows === $db->query('SELECT * FROM `' . $table . '` ORDER BY 1')->fetchAll(), 'Exact backup round trip: ' . $table);

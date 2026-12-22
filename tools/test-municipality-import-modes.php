@@ -36,13 +36,17 @@ try {
     $created = true;
     foreach (['municipalities', 'barangays', 'municipality_dataset_imports', 'municipality_dataset_state',
         'boreholes', 'soil_layers', 'municipality_dataset_rows', 'municipality_dataset_backups',
-        'system_revisions'] as $table) {
+        'sbc_projects', 'sbc_memberships', 'sbc_reports', 'system_revisions'] as $table) {
         $db->exec("CREATE TABLE `$scratch`.`$table` LIKE `$source`.`$table`");
+        if (!in_array($table, ['municipalities', 'barangays', 'system_revisions'], true)) continue;
         $db->exec("INSERT INTO `$scratch`.`$table` SELECT * FROM `$source`.`$table`");
     }
     $db->exec("USE `$scratch`");
     $service = new MunicipalityImportService($db);
     $dataset = new MunicipalityDatasetService($db);
+    assertImport($db->query('SELECT DATABASE()')->fetchColumn() === $scratch, 'Wrong test database.');
+    $db->exec('INSERT INTO municipality_dataset_state (state_id) VALUES (1)');
+    $dataset->replace($parsed, basename($workbook), hash_file('sha256', $workbook), null, 0);
     $initial = $dataset->state();
     $initialOther = $dataset->counts()['Macrohon'];
     $same = $service->preview($parsed);

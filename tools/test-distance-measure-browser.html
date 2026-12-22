@@ -30,7 +30,7 @@
         const shell = document.importNode(markup.querySelector('.gis-map-shell'), true);
         document.body.append(shell);
         await load('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js');
-        for (const file of ['interpolation.js', 'distance-measure.js', 'gis.js']) await load('../src/js/' + file);
+        for (const file of ['interpolation.js', 'distance-measure.js', 'sbc-map.js', 'gis.js']) await load('../src/js/' + file);
         document.dispatchEvent(new Event('DOMContentLoaded'));
         for (let attempt = 0; attempt < 100; attempt++) {
             if (window.SBCIS_INTERPOLATION_VIEWER && !document.getElementById('toggleMeasure').disabled) break;
