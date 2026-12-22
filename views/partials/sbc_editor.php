@@ -7,6 +7,14 @@ $_SESSION['record_csrf'] ??= bin2hex(random_bytes(32));
     <div class="panel-header"><h3>SBC recommendations</h3><button type="button" id="newProject">New project</button></div>
     <div class="sbc-content">
         <p id="sbcStatus" tabindex="-1" role="status">Loading projects…</p>
+        <details id="workbookReview" hidden>
+            <summary>Review workbook data · <span id="workbookCount"></span></summary>
+            <p>Check the original report before publishing a recommendation. A matching project name alone does not establish which boreholes it covers.</p>
+            <label>Municipality, barangay and borehole
+                <select id="workbookBorehole"></select>
+            </label>
+            <div id="workbookValues" aria-live="polite"></div>
+        </details>
         <form hidden id="projectForm" class="sbc-grid">
             <label>Project name *<input name="name" maxlength="255" required></label>
             <label>Project location<input name="location" maxlength="255"></label>
@@ -74,4 +82,5 @@ $_SESSION['record_csrf'] ??= bin2hex(random_bytes(32));
         </fieldset>
     </template>
 </section>
+<script defer src="../../src/js/sbc-workbook.js?v=<?= filemtime(__DIR__.'/../../src/js/sbc-workbook.js') ?>"></script>
 <script defer src="../../src/js/sbc-editor.js?v=<?= filemtime(__DIR__.'/../../src/js/sbc-editor.js') ?>"></script>

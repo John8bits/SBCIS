@@ -116,10 +116,9 @@ $rowChart = static fn(array $rows) => ['labels' => array_column($rows, 'label'),
 $chartData = ['coverage' => $rowChart($coverage), 'soils' => $rowChart($soils), 'capacities' => $rowChart($capacities), 'activity' => $activity];
 $hasChartValues = static fn(array $values) => $available && array_sum(array_map('intval', $values)) > 0;
 $title = 'Dashboard';
-$subtitle = 'Soil data and recent activity';
+$subtitle = 'Soil records and location overview';
 $activePage = 'admin_dashboard.php';
 $bodyClass = 'dashboard-page';
-$topbarActions = [['href' => 'soil_records.php?new=1', 'label' => 'Add record', 'icon' => 'fa-plus', 'primary' => true]];
 $chartScriptVersion = filemtime(__DIR__ . '/../../src/js/dashboard_charts.js');
 $dashboardStyleVersion = filemtime(__DIR__ . '/../../src/css/dashboard.css');
 $extraHead = '<link rel="stylesheet" href="../../src/css/dashboard.css?v=' . $dashboardStyleVersion . '"><script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script><script defer src="../../src/js/dashboard_charts.js?v=' . $chartScriptVersion . '"></script>';
@@ -138,18 +137,108 @@ require __DIR__ . '/overview_shell.php';
 <?php if (!$available): ?>
     <div hidden data-toast data-icon="error" data-title="Database unavailable">Statistics and downloads will be available
         when the connection is restored.</div><?php endif; ?>
-<section class="ov-stats" aria-label="Location and soil record totals">
-    <?php foreach ([['boreholes', 'Total boreholes', 'fa-location-dot', 'Investigation locations'], ['layers', 'Soil layers', 'fa-layer-group', 'Recorded subsurface layers'], ['municipalities', 'Municipalities', 'fa-map-location-dot', 'Locations in the PSGC directory'], ['barangays', 'Barangays', 'fa-location-crosshairs', 'Locations in the PSGC directory']] as [$key, $label, $icon, $caption]): ?>
-        <a class="ov-stat" href="<?= $key === 'layers' ? 'soil_layers' : $key ?>.php">
-            <div class="ov-stat-label"><?= $label ?><i class="fa-solid <?= $icon ?>" aria-hidden="true"></i></div>
-            <div class="ov-stat-value"><?= $metric($key) ?></div><small><?= $caption ?></small>
+<?php $emptyDashboard = $available && (int) $stats['boreholes'] === 0; ?>
+<?php if ($available): ?>
+<section class="start-panel<?= $emptyDashboard ? '' : ' has-records' ?>" aria-labelledby="start-title">
+    <div>
+        <p class="start-label">Southern Leyte &nbsp; / &nbsp; Soil information</p>
+        <h2 id="start-title"><?= $emptyDashboard ? 'Add your first soil records' : 'Manage soil records' ?></h2>
+        <p><?= $emptyDashboard ? 'Import an Excel workbook for multiple locations or enter one borehole and its soil layers.' : 'Review a workbook before importing it, or add an individual borehole.' ?></p>
+        <div class="start-actions">
+            <a href="municipality_data.php?upload=1" class="admin-action"><i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i>Import workbook</a>
+            <a href="soil_records.php?new=1" class="admin-action alternate"><i class="fa-solid fa-plus" aria-hidden="true"></i>Add borehole</a>
+        </div>
+    </div>
+</section>
+<?php else: ?>
+<p class="ov-alert" role="alert">Unable to load soil records. <a href="admin_dashboard.php">Try again</a></p>
+<?php endif; ?>
+<section class="admin-metrics" aria-label="Location and soil record totals">
+    <?php foreach ([
+        ['boreholes', 'Boreholes', 'fa-location-dot'],
+        ['layers', 'Soil layers', 'fa-layer-group'],
+        ['municipalities', 'Municipalities', 'fa-city'],
+        ['barangays', 'Barangays', 'fa-map-pin'],
+    ] as [$key, $label, $icon]): ?>
+        <a href="<?= $key === 'layers' ? 'soil_layers' : $key ?>.php">
+            <i class="fa-solid <?= $icon ?>" aria-hidden="true"></i>
+            <div><span><?= $label ?></span><strong><?= $metric($key) ?></strong></div>
         </a>
     <?php endforeach; ?>
 </section>
-<div class="dashboard-section-heading">
-    <div><span class="dashboard-section-icon"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span><div><h2>Data insights</h2><p>Activity, coverage, soil types, and capacity</p></div></div>
-    <span class="dashboard-section-meta"><i class="fa-solid fa-circle" aria-hidden="true"></i> Live database view</span>
+<?php if ($emptyDashboard): ?>
+<section class="admin-shortcuts" aria-labelledby="shortcuts-title">
+    <h2 id="shortcuts-title">Quick access</h2>
+    <div>
+        <?php foreach ([
+            ['admin_gis', 'GIS Map', 'Explore locations and measure distances', 'fa-map'],
+            ['soil_records', 'Soil Records', 'Edit boreholes and layers or restore records', 'fa-database'],
+            ['bearing_capacity', 'Bearing Capacity', 'Manage projects and SBC recommendations', 'fa-chart-column'],
+            ['data_export', 'Export & Backup', 'Download datasets or a database backup', 'fa-download'],
+        ] as [$dest, $label, $description, $icon]): ?>
+            <a href="<?= $dest ?>.php">
+                <i class="fa-solid <?= $icon ?>" aria-hidden="true"></i>
+                <div><strong><?= $label ?></strong><span><?= $description ?></span></div>
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+        <?php endforeach; ?>
+    </div>
+</section>
+<?php elseif ($available): ?>
+<nav class="dashboard-links" aria-label="Dashboard sections">
+    <a href="#recent">Recent records</a>
+    <a href="#insights">Data insights</a>
+    <a href="#quality">Completeness</a>
+</nav>
+<div class="dashboard-view" id="recent">
+<section class="ov-card">
+    <div class="ov-card-head">
+        <div>
+            <h3>Recently added boreholes</h3>
+            <p>View and manage your latest records</p>
+        </div><a class="ov-button secondary" href="soil_records.php">View all <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <?php if ($available && $recent): ?>
+        <div class="ov-table-scroll">
+            <table class="ov-table">
+                <thead>
+                    <tr>
+                        <th>Borehole</th>
+                        <th>Location</th>
+                        <th>Depth</th>
+                        <th>Soil layers</th>
+                        <th>Coordinates</th>
+                        <th class="record-actions-heading">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($recent as $row): ?>
+                        <tr>
+                            <td><strong><?= $escape($row['display_borehole_id']) ?></strong></td>
+                            <td><?= $escape($row['municipality_name'] ?: 'Unassigned') ?><small><?= $escape($row['barangay_name'] ?: 'Barangay not recorded') ?></small>
+                            </td>
+                            <td><?= $escape($row['borehole_depth_m']) ?> m</td>
+                            <td><?= (int) $row['layer_count'] ?></td>
+                            <td><?= $row['latitude'] !== null && $row['longitude'] !== null ? $escape($row['latitude'] . ', ' . $row['longitude']) : 'Coordinates unavailable' ?></td>
+                            <td class="record-actions"><a class="table-action"
+                                    href="soil_records.php?edit=<?= (int) $row['borehole_id'] ?>">Edit</a>
+                                <form method="POST" class="archive-record-form"
+                                    data-record-name="<?= $escape($row['borehole_code']) ?>"><input type="hidden" name="csrf"
+                                        value="<?= $escape($_SESSION['record_csrf']) ?>"><input type="hidden" name="action"
+                                        value="archive"><input type="hidden" name="record_id"
+                                        value="<?= (int) $row['borehole_id'] ?>"><button class="table-action danger"
+                                        type="submit">Archive</button></form>
+                            </td>
+                        </tr><?php endforeach; ?>
+                </tbody>
+            </table>
+        </div><?php else: ?>
+        <div class="ov-empty">
+            <?= $available ? 'No boreholes yet. Add one to get started.' : 'Recent records are unavailable while the database is disconnected.' ?>
+        </div><?php endif; ?>
+</section>
 </div>
+<div class="dashboard-view" id="insights">
 <div class="ov-grid">
     <section class="ov-card chart-card">
         <div class="ov-card-head">
@@ -223,6 +312,8 @@ require __DIR__ . '/overview_shell.php';
         <p class="ov-note">Stored measurements only; no design rating is assigned.</p>
     </section>
 </div>
+</div>
+<div class="dashboard-view" id="quality">
 <section class="ov-card quality-card">
     <div class="ov-card-head">
         <div>
@@ -249,52 +340,8 @@ require __DIR__ . '/overview_shell.php';
         </div><a class="ov-button secondary" href="data_export.php">Download backup</a>
     </div>
 </section>
-<section class="ov-card">
-    <div class="ov-card-head">
-        <div>
-            <h3>Recently added boreholes</h3>
-            <p>The latest five investigation records</p>
-        </div><a class="ov-button secondary" href="boreholes.php">View all <span aria-hidden="true">&rarr;</span></a>
-    </div>
-    <?php if ($available && $recent): ?>
-        <div class="ov-table-scroll">
-            <table class="ov-table">
-                <thead>
-                    <tr>
-                        <th>Borehole</th>
-                        <th>Location</th>
-                        <th>Depth</th>
-                        <th>Soil layers</th>
-                        <th>Coordinates</th>
-                        <th class="record-actions-heading">Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php foreach ($recent as $row): ?>
-                        <tr>
-                            <td><strong><?= $escape($row['display_borehole_id']) ?></strong></td>
-                            <td><?= $escape($row['municipality_name'] ?: 'Unassigned') ?><small><?= $escape($row['barangay_name'] ?: 'Barangay not recorded') ?></small>
-                            </td>
-                            <td><?= $escape($row['borehole_depth_m']) ?> m</td>
-                            <td><?= (int) $row['layer_count'] ?></td>
-                            <td><?= $escape($row['latitude']) ?>, <?= $escape($row['longitude']) ?></td>
-                            <td class="record-actions"><a class="table-action"
-                                    href="soil_records.php?edit=<?= (int) $row['borehole_id'] ?>">Edit</a>
-                                <form method="POST" class="archive-record-form"
-                                    data-record-name="<?= $escape($row['borehole_code']) ?>"><input type="hidden" name="csrf"
-                                        value="<?= $escape($_SESSION['record_csrf']) ?>"><input type="hidden" name="action"
-                                        value="archive"><input type="hidden" name="record_id"
-                                        value="<?= (int) $row['borehole_id'] ?>"><button class="table-action danger"
-                                        type="submit">Archive</button></form>
-                            </td>
-                        </tr><?php endforeach; ?>
-                </tbody>
-            </table>
-        </div><?php else: ?>
-        <div class="ov-empty">
-            <?= $available ? 'No boreholes yet. Add one to get started.' : 'Recent records are unavailable while the database is disconnected.' ?>
-        </div><?php endif; ?>
-</section>
+</div>
+<?php endif; ?>
 </main>
 </div>
 </body>

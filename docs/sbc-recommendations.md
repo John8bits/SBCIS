@@ -10,6 +10,21 @@ Choose **View SBC**. Each table contains the recorded depth, width, foundation t
 
 The eye control toggles the published interpolation. A fresh page and Reset start with a clear map. The Map data panel explains availability. Area estimates, area summaries, measurements and distance tools remain separate from report recommendations.
 
+## Check workbook values
+
+When a borehole has no report, **View SBC** can show a separate **Workbook SBC values** table. Each row gives its worksheet cell and the recorded layer depth. The note above the table identifies the source cell or merged range. A ≤ sign marks an upper limit. Only clearly labelled metre values populate the dimension columns. Check the original note for ranges, minimums, other units and compound sizes.
+
+In **Bearing Capacity → Review workbook data**, select the municipality, barangay and borehole record. The records here match the source workbook. Report scope and project membership still require confirmation from the original report. Saving a report takes priority over workbook values on the public map.
+
+After a municipality import, check the unchanged XLSX against the active rows. From the repository root, run the preview first and inspect its counts.
+
+```text
+php tools/encode-workbook-sbc.php "path/to/COMPILED DATA.xlsx"
+php tools/encode-workbook-sbc.php "path/to/COMPILED DATA.xlsx" --apply
+```
+
+The command checks the file fingerprint, import links, cell values, foundation notes and measured capacities. It skips blank capacities and inactive or unlinked rows. It writes checked entries in a single transaction and leaves existing measurements, memberships and reports intact. Rerunning it on the same rows skips matching entries. Replacing an import hides the old evidence. Run the check again with the replacement source.
+
 ## Administrator workflow
 
 1. Save or locate the borehole in **Soil Records**. Choose **Verify project** or its linked project name. This opens the existing **Bearing Capacity** workspace. Project assignment does not require re-saving the layers.
@@ -28,7 +43,7 @@ Follow [production deployment](deployment.md) for the existing site, TLS, access
 
 1. Pause writes and take a full database backup outside the web root. Keep a copy of the previous application. Confirm the target with `SELECT DATABASE()`. Compare counts of boreholes and soil layers before and after. First rehearse the migration and restore on an isolated copy.
 2. Check for `boreholes.source_dataset_id`, `soil_layers.source_spt_text` and the municipality dataset tables. If all are absent on an otherwise up-to-date legacy installation, run [municipality_dataset_migration.sql](../database/municipality_dataset_migration.sql) once. It adds source columns and makes latitude and longitude nullable for unmapped imports. If `municipality_dataset_rows.is_current` and `municipality_dataset_imports.import_mode` are absent run [municipality_import_modes_migration.sql](../database/municipality_import_modes_migration.sql) once. Skip applied migrations. Inspect partial schemas individually. MySQL DDL commits implicitly.
-3. Run [sbc_recommendations.sql](../database/sbc_recommendations.sql) in the selected schema with a migration account. For example, from the MySQL client at the repository root run `SOURCE database/sbc_recommendations.sql`. It creates five tables if absent and never seeds, deletes or rewrites existing engineering records. Deploy all changed PHP, JavaScript and CSS together after the tables exist. Clear any external asset caches.
+3. Run [sbc_recommendations.sql](../database/sbc_recommendations.sql) in the selected schema with a migration account. For example, from the MySQL client at the repository root run `SOURCE database/sbc_recommendations.sql`. It creates five tables if absent and never seeds, deletes or rewrites existing engineering records. Then run `SOURCE database/sbc_workbook_entries.sql` for the workbook evidence table. Deploy all changed PHP, JavaScript and CSS together after the tables exist. Clear any external asset caches.
 4. Allow 5 MiB per image, 10 pages per report and up to 16 megapixels per page. Set `upload_max_filesize` to at least `10M` for workbook support, `post_max_size=54M`, `max_file_uploads=10` or higher and provision the proxy for the full request. The test server used `memory_limit=256M`. Allow at least 16 MiB for MySQL client and server packets when restoring hex-encoded pages. The authenticated SQL backup includes private report images. Protect it according to [disaster recovery](disaster-recovery.md).
 5. Check a signed-out map, a signed-in administration page, reports, image controls and a backup restoration before opening traffic. Run `php tools/test-sbc-recommendations.php` and `php tools/test-backup-restore.php` with a test account allowed to create isolated databases. For application rollback, restore the prior code and leave the additive tables intact. If database recovery is necessary, restore into a separate database and reconcile subsequent writes before switching.
 
@@ -38,7 +53,7 @@ One verified project per borehole is enforced by the membership key. Each projec
 
 Image bytes are stored in MySQL under generated integer keys. No client-provided filename becomes a filesystem path. The endpoint checks session, membership, page visibility, active borehole and public boundary on retrieval. Saves require an administrator session and CSRF token. The existing audit log records project creation, membership and recommendation changes.
 
-All 121 local boreholes initially require manual membership review. The 460 existing layers remain measurements. Review legacy description and foundation text against the original source before encoding recommendations. This query lists records without verified membership.
+Each unassigned borehole needs a membership review. Soil layer values remain measurements. Review legacy description and foundation text against the original source before encoding recommendations. This query lists records without verified membership.
 
 ```sql
 SELECT b.borehole_id, b.borehole_code, b.source_project, b.archived_at

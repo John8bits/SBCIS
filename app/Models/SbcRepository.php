@@ -20,9 +20,29 @@ final class SbcRepository
         return $stmt;
     }
 
+    // Evidence follows the exact active import row. Never transfer it through project membership.
+    private const EVIDENCE = ' FROM sbc_workbook_entries w
+        JOIN municipality_dataset_rows r ON r.row_id=w.row_id AND r.is_current=1 AND r.active_eligible=1
+        JOIN municipality_dataset_imports i ON r.import_id=i.import_id AND CAST(i.source_sha256 AS BINARY)=w.source_sha256
+        JOIN soil_layers l ON r.soil_layer_id=l.soil_layer_id AND l.borehole_id=r.borehole_id
+        JOIN boreholes b ON b.borehole_id=r.borehole_id AND b.archived_at IS NULL
+        WHERE l.bearing_capacity_kpa=w.capacity AND CAST(l.source_depth_text AS BINARY)=r.depth_raw
+        AND CAST(l.source_foundation AS BINARY)=r.foundation_condition AND CAST(b.source_worksheet AS BINARY)=r.source_sheet
+        AND CAST(b.source_borehole_id AS BINARY)=r.borehole_label AND CAST(b.source_project AS BINARY)=r.project AND CAST(b.source_barangay AS BINARY)=r.barangay';
+
+    private function workbookValues(int $id): array
+    {
+        return $this->query('SELECT r.project, r.municipality, r.barangay, r.source_sheet, w.sbc_cell,
+            r.depth_raw, r.bearing_capacity_raw AS capacity, w.capacity_type, w.note_range, w.source_note,
+            w.foundation_depth_m, w.footing_width_m, w.width_limit, i.source_file'
+            .self::EVIDENCE.' AND r.borehole_id=? ORDER BY r.source_row', [$id])->fetchAll(PDO::FETCH_ASSOC);
+    }
+
     public function catalogue(): array
     {
         return [
+            'workbookCounts' => $this->query('SELECT r.borehole_id, COUNT(*)'.self::EVIDENCE.
+                ' GROUP BY r.borehole_id')->fetchAll(PDO::FETCH_KEY_PAIR),
             'projects' => $this->query('SELECT p.*, r.report_id FROM sbc_projects p
                 LEFT JOIN sbc_reports r ON r.project_id=p.project_id AND r.borehole_id IS NULL ORDER BY name,location')->fetchAll(),
             'members' => $this->query('SELECT b.borehole_id, COALESCE(b.source_borehole_id,b.borehole_code) code,
@@ -83,6 +103,7 @@ final class SbcRepository
                 if ($report) $hole['reports'][] = $report;
             }
         }
+        $hole['workbook'] = $admin || !$hole['reports'] ? $this->workbookValues($id) : [];
         return $hole;
     }
 

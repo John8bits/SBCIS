@@ -105,6 +105,8 @@ $escape = [View::class, 'escape'];
     <script src="../../src/js/modal-origin.js?v=<?= filemtime(__DIR__ . '/../../src/js/modal-origin.js') ?>"></script>
 <link rel="stylesheet" href="../../src/css/admin_simple.css?v=<?= filemtime(__DIR__ . '/../../src/css/admin_simple.css') ?>">
 <script src="../../src/js/admin_tables.js" defer></script>
+    <link rel="stylesheet" href="../../src/css/admin-workspace.css?v=<?= filemtime(__DIR__ . '/../../src/css/admin-workspace.css') ?>">
+    <script defer src="../../src/js/admin-navigation.js?v=<?= filemtime(__DIR__ . '/../../src/js/admin-navigation.js') ?>"></script>
 </head>
 
 <body>
@@ -113,8 +115,8 @@ $escape = [View::class, 'escape'];
     <div class="main">
         <header class="topbar">
             <div class="topbar-title">
-                <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Open menu">
-                    <i class="fa-solid fa-bars"></i>
+                <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">
+                    <span aria-hidden="true">&#9776;</span>
                 </button>
                 <div class="topbar-title-icon">
                     <i class="fa-solid <?= $escape($page['icon']) ?>"></i>
@@ -124,15 +126,17 @@ $escape = [View::class, 'escape'];
                     <p><?= $escape($page['subtitle']) ?></p>
                 </div>
             </div>
+            <?php if ($rows || $pagination['search'] !== ''): ?>
             <div class="topbar-actions">
                 <a href="soil_records.php?new=1" class="public-site">
                     <i class="fa-solid fa-plus"></i>
-                    <span>Add Soil Record</span>
+                    <span>Add borehole</span>
                 </a>
             </div>
+            <?php endif; ?>
         </header>
 
-        <main class="content">
+        <main id="adminContent" tabindex="-1" class="content">
             <?php if ($databaseError): ?>
                 <div hidden data-toast data-icon="error" data-title="Database unavailable"><?= $escape($databaseError) ?></div>
             <?php endif; ?>
@@ -144,6 +148,14 @@ $escape = [View::class, 'escape'];
                     <span><?= number_format($pagination['total']) ?> total</span>
                 </div>
 
+                <?php if (!$databaseError && !$rows && $pagination['search'] === ''): ?>
+                    <?php $emptyTitle = match ($activePage) {
+                        'soil_layers', 'bearing_capacity' => 'No soil layers yet',
+                        'soil_reports' => 'No soil reports yet',
+                        default => 'No boreholes yet',
+                    };
+                    require __DIR__ . '/../partials/admin_empty.php'; ?>
+                <?php elseif (!$databaseError): ?>
                 <form class="table-toolbar" method="GET" data-server-search role="search">
                     <div class="table-search-control">
                         <label for="record-search">Search</label>
@@ -173,7 +185,7 @@ $escape = [View::class, 'escape'];
                                 <?php elseif ($activePage === 'barangays'): ?>
                                     <tr><th>Barangay</th><th>Municipality</th><th>Boreholes</th><th>Soil Layers</th></tr>
                                 <?php elseif ($activePage === 'soil_reports'): ?>
-                                    <tr><th>Borehole</th><th>Location</th><th>Borehole Depth</th><th>Layers</th><th>Layer Range</th><th>Highest Capacity</th></tr>
+                                    <tr><th>Borehole</th><th>Location</th><th>Boundary</th><th>Borehole Depth</th><th>Layers</th><th>Layer Range</th><th>Highest Capacity</th></tr>
                                 <?php elseif ($activePage === 'bearing_capacity'): ?>
                                     <tr><th>Borehole</th><th>Layer</th><th>Soil Type</th><th>Depth</th><th>SPT N</th><th>Bearing Capacity</th></tr>
                                 <?php else: ?>
@@ -210,7 +222,7 @@ $escape = [View::class, 'escape'];
                                         <tr>
                                             <td><strong><?= $escape($row['borehole_code']) ?></strong></td>
                                             <td><?= $escape(trim(($row['barangay_name'] ?: '') . ', ' . ($row['municipality_name'] ?: ''), ', ') ?: 'Not recorded') ?></td>
-                                            <?php $boundaryStatus = $row['boundary_status'] ?? 'unknown'; ?>
+                                            <?php $boundaryStatus = $row['latitude'] === null || $row['longitude'] === null ? 'unknown' : $row['boundary_status']; ?>
                                             <td><span class="badge<?= $boundaryStatus !== 'inside' ? ' danger' : '' ?>"><?= $boundaryStatus === 'outside' ? 'Review: outside study area' : ($boundaryStatus === 'inside' ? 'Inside study area' : 'Boundary unavailable') ?></span></td>
                                             <td><?= $escape($row['borehole_depth_m']) ?> m</td>
                                             <td><span class="badge"><?= number_format((int) $row['layer_count']) ?></span></td>
@@ -230,6 +242,8 @@ $escape = [View::class, 'escape'];
                                         <tr>
                                             <td><strong><?= $escape($row['display_borehole_id']) ?></strong></td>
                                             <td><?= $escape(trim(($row['barangay_name'] ?: '') . ', ' . ($row['municipality_name'] ?: ''), ', ') ?: 'Not recorded') ?></td>
+                                            <?php $boundaryStatus = $row['latitude'] === null || $row['longitude'] === null ? 'unknown' : $row['boundary_status']; ?>
+                                            <td><span class="badge<?= $boundaryStatus !== 'inside' ? ' danger' : '' ?>"><?= $boundaryStatus === 'outside' ? 'Review: outside study area' : ($boundaryStatus === 'inside' ? 'Inside study area' : 'Boundary unavailable') ?></span></td>
                                             <td><?= $escape($row['borehole_depth_m']) ?> m</td>
                                             <td><?= $escape($row['latitude']) ?></td>
                                             <td><?= $escape($row['longitude']) ?></td>
@@ -254,20 +268,12 @@ $escape = [View::class, 'escape'];
                 <?php else: ?>
                     <div class="system-message"><?= $pagination['search'] !== '' ? 'No records match this search.' : 'No records have been added yet.' ?></div>
                 <?php endif; ?>
+                <?php endif; ?>
             </section>
         </main>
     </div>
 
-    <script>
-        const mobileMenu = document.getElementById("mobileMenu");
-        const sidebar = document.getElementById("sidebar");
 
-        if (mobileMenu && sidebar) {
-            mobileMenu.addEventListener("click", function () {
-                sidebar.classList.toggle("open");
-            });
-        }
-    </script>
 </body>
 
 </html>

@@ -36,6 +36,7 @@ try {
     $db->exec('INSERT INTO municipality_dataset_state(state_id) VALUES (1)');
     $migration = file_get_contents(dirname(__DIR__).'/database/sbc_recommendations.sql');
     $db->exec($migration);
+    $db->exec(file_get_contents(dirname(__DIR__).'/database/sbc_workbook_entries.sql'));
     $imports = new MunicipalityImportService($db);
     $workbook = static fn($project) => (new MunicipalityWorkbook())->parseSheets(['Bontoc'=>[
         ['Bontoc','Beniton',$project,'QA-1','10.3730731','124.9234203','1.5','Clay','50/15','120','Footing'],
@@ -51,6 +52,29 @@ try {
     $layers = $db->query('SELECT * FROM soil_layers ORDER BY soil_layer_id')->fetchAll();
     $repo = new SbcRepository($db);
     $assert($repo->forMap($a,false)['reports'] === [],'Imported measurements appeared as recommendations');
+    $assert($repo->forMap($a,false)['workbook'] === [],'Unchecked import rendered as workbook evidence');
+    $dimensions = static fn(string $note) => App\Services\WorkbookSbc::dimensions($note);
+    $assert($dimensions('1.5 m footing, 0.8 m embedment') === ['0.8','1.5',0], 'Foundation dimensions');
+    $assert($dimensions('not more than 2.5m footing, 2.5m embedment depth') === ['2.5','2.5',1], 'Footing limit');
+    $assert($dimensions('1.5 footing, 0.8 embedment') === [null,null,0], 'Assumed missing units');
+    $assert($dimensions('3.0m footing, 1.5m or greater embedment') === [null,'3.0',0], 'Minimum became exact depth');
+    $assert($dimensions('footing siize = 6 x 1(meters)') === [null,null,0], 'Assumed orientation');
+    $db->exec("INSERT INTO sbc_workbook_entries(row_id,source_sha256,sbc_cell,capacity,capacity_type,source_note)
+        SELECT row_id, REPEAT('a',64), 'J1', 120,'Unspecified',foundation_condition FROM municipality_dataset_rows
+        WHERE borehole_id=$a");
+    $evidence = $repo->forMap($a,false);
+    $assert(!$evidence['reports'] && count($evidence['workbook'])===1 &&
+        $evidence['workbook'][0]['foundation_depth_m']===null, 'Workbook evidence and reports must be separate');
+    $assert(!$repo->forMap($b,false)['workbook'], 'Workbook values leaked across boreholes');
+    $assert($repo->catalogue()['workbookCounts']===[$a=>1], 'Admin review counts');
+    $db->beginTransaction();
+    $db->exec("UPDATE soil_layers SET bearing_capacity_kpa=125 WHERE borehole_id=$a");
+    $assert(!$repo->forMap($a,false)['workbook'], 'Stale layer value');
+    $db->rollBack();
+    $db->beginTransaction();
+    $db->exec("UPDATE municipality_dataset_rows SET is_current=0 WHERE borehole_id=$a");
+    $assert(!$repo->forMap($a,false)['workbook'], 'Replaced import still visible');
+    $db->rollBack();
     $db->beginTransaction();
     $p = $repo->createProject(['name'=>'Scope A'],1);
     $q = $repo->createProject(['name'=>'Scope B'],1);
@@ -64,6 +88,8 @@ try {
     $repo->save($p,$a,['rows'=>[$shared['rows'][1]],'pages'=>[]],[],1,false);
     $db->commit();
     $db->exec($migration);
+    $assert(!$repo->forMap($a,false)['workbook'] && $repo->forMap($a,true)['workbook'],
+        'Approved recommendations take priority on public maps while evidence stays available to admins');
     $reports = $repo->forMap($a,false)['reports'];
     $assert(count($reports)===2 && $reports[1]['borehole_id']===$a,'Combined scope');
     $assert($repo->forMap($b,false)['reports']===[$reports[0]],'Shared scope');

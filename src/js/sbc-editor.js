@@ -171,8 +171,45 @@
         describeMember();
         return loadScope();
     }
+    let workbookRequest = 0;
+    async function showWorkbook() {
+        const output = $('workbookValues');
+        const id = $('workbookBorehole').value;
+        const ticket = ++workbookRequest;
+        output.replaceChildren();
+        if (!id) return;
+        output.textContent = 'Loading workbook values…';
+        try {
+            const data = await call('map&borehole=' + encodeURIComponent(id));
+            if (ticket !== workbookRequest) return;
+            output.replaceChildren();
+            if (data.workbook.length) window.renderWorkbookSbc(output, data.workbook);
+            else output.textContent = 'No current workbook values for this borehole.';
+        } catch {
+            if (ticket === workbookRequest) output.textContent = errorText;
+        }
+    }
+    $('workbookBorehole').onchange = showWorkbook;
+    function listWorkbook(counts, memberId) {
+        const input = $('workbookBorehole');
+        const selected = input.value || String(memberId || '');
+        const available = members.filter(b => counts[b.borehole_id]).sort((a,b) =>
+            (a.municipality_name + a.barangay + a.code).localeCompare(b.municipality_name + b.barangay + b.code));
+        $('workbookReview').hidden = !available.length;
+        $('workbookCount').textContent = Object.values(counts).reduce((total,count) => total + Number(count),0)
+            + ' SBC values across ' + available.length + ' boreholes';
+        input.replaceChildren(new Option('Choose a workbook record',''), ...available.map(b =>
+            new Option([b.municipality_name,b.barangay,b.code,'#' + b.borehole_id].filter(Boolean).join(' · '), b.borehole_id)));
+        if (counts[selected]) {
+            input.value = selected;
+            if (memberId === requested) $('workbookReview').open = true;
+        }
+        showWorkbook();
+    }
     async function catalogue(id, target, memberId) {
-        ({projects,members} = await call('catalogue'));
+        const data = await call('catalogue');
+        ({projects,members} = data);
+        listWorkbook(data.workbookCounts || {}, memberId);
         $('projectList').replaceChildren(...projects.map(p=>new Option('',projectLabel(p))));
         $('memberList').replaceChildren(...members.map(b=>new Option('',memberLabel(b))));
         const member = members.find(b=>b.borehole_id === memberId);

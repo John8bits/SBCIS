@@ -49,10 +49,32 @@
         const records = runtime.SBCIS_BOREHOLES;
         if (records.length) {
             assert(badges().length > 0, 'Overview borehole counts are missing');
+            const markers = () => layers().filter(layer =>
+                ['gis-data-marker-wrap', 'sbc-cluster', 'sbc-pin'].includes(layer.options?.icon?.options?.className));
+            function checkMarkers() {
+                const visible = markers();
+                let total = 0;
+                for (const [index, layer] of visible.entries()) {
+                    const icon = layer.getElement();
+                    const point = map.latLngToLayerPoint(layer.getLatLng());
+                    total += Number(icon.querySelector('strong')?.textContent ?? 1);
+                    for (const other of visible.slice(0, index)) {
+                        const distance = point.distanceTo(map.latLngToLayerPoint(other.getLatLng()));
+                        assert(distance >= (icon.offsetWidth + other.getElement().offsetWidth) / 2,
+                            'Overlapping markers at zoom ' + map.getZoom());
+                    }
+                }
+                if (!runtime.SBCIS_CATALOGUE_TRUNCATED) assert(total === records.length, 'Incorrect marker total at zoom ' + map.getZoom());
+            }
+            checkMarkers();
+            assert(markers().length === badges().length, 'Individual pins overlap overview counts');
             badges()[0].fire('click');
             await wait(600);
             map.stop();
-            map.setView([Number(records[0].latitude), Number(records[0].longitude)], 16, { animate: false, reset: true });
+            for (const zoom of [11, 12, 14, 18, map.getMaxZoom(), 16]) {
+                map.setView([Number(records[0].latitude), Number(records[0].longitude)], zoom, { animate: false, reset: true });
+                checkMarkers();
+            }
             await wait(300);
             assert(badges().length === 0, 'Detailed zoom should display individual boreholes (zoom ' + map.getZoom() + ')');
             const pin = layers().find(layer => layer.options?.icon?.options?.className === 'sbc-pin');
@@ -61,7 +83,9 @@
             const dialog = preview.contentDocument.querySelector('#sbcDialog');
             assert(dialog.open, 'Borehole dialog did not open');
             assert(!/kPa|bearing capacity/i.test(dialog.textContent), 'Initial view includes capacity');
-            const record = records.find(r=>r.borehole_code===dialog.querySelector('h2').textContent);
+            const point = pin.getLatLng();
+            const record = records.find(r => Number(r.latitude) === point.lat && Number(r.longitude) === point.lng);
+            assert(record?.borehole_code === dialog.querySelector('h2').textContent, 'Pin opened the wrong record');
             assert(record && dialog.querySelectorAll('tbody tr').length===record.layers.length, 'Missing soil layers');
             pin.fire('mouseout');
             await wait(450);

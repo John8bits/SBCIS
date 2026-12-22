@@ -53,6 +53,7 @@ Back up the database, then apply these additive migrations in order before switc
 6. `database/municipality_dataset_migration.sql` if the dataset tables and source columns are absent
 7. `database/municipality_import_modes_migration.sql` if the import modes are absent
 8. `database/sbc_recommendations.sql` on MySQL 8.0.16 or later
+9. `database/sbc_workbook_entries.sql` for checked workbook values
 
 Check the [SBC rollout and review guide](sbc-recommendations.md) before upgrading. Enable PHP GD for report page validation. Set the request limit high enough for the full batch, including multipart overhead.
 

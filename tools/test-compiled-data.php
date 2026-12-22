@@ -87,9 +87,12 @@ try {
         $created[] = $name;
     }
     $source = str_replace('`', '``', $source);
+    // Build the legacy sample in isolation even when the configured database is empty.
+    $db->exec("USE `$test`");
+    compiledSql($db, $seed);
     $db->exec("USE `$legacy`");
-    $db->exec("CREATE TABLE compiled_data_records LIKE `$source`.compiled_data_records");
-    $db->exec("INSERT INTO compiled_data_records SELECT * FROM `$source`.compiled_data_records");
+    $db->exec("CREATE TABLE compiled_data_records LIKE `$test`.compiled_data_records");
+    $db->exec("INSERT INTO compiled_data_records SELECT * FROM `$test`.compiled_data_records");
     $db->exec('DELETE FROM compiled_data_records ORDER BY compiled_id LIMIT 1');
     $oldRows = $db->query('SELECT * FROM compiled_data_records ORDER BY compiled_id')->fetchAll();
     compiledSql($db, $seed);
@@ -99,7 +102,6 @@ try {
     compiledCheck(count((new CompiledDataService($db))->sheets()) >= 2, 'Legacy sheets were not registered.');
 
     $db->exec("USE `$test`");
-    compiledSql($db, $seed);
     $service = new CompiledDataService($db);
     $sheets = $service->sheets();
     compiledCheck(array_column($sheets, 'sheet_label') === ['Sheet3', 'DP1'] &&
@@ -127,7 +129,7 @@ try {
         ->execute(['compiled@example.test', password_hash($password, PASSWORD_DEFAULT)]);
     foreach (['municipalities', 'barangays', 'municipality_dataset_imports', 'municipality_dataset_state',
         'boreholes', 'soil_layers', 'municipality_dataset_rows', 'municipality_dataset_backups',
-        'sbc_projects', 'sbc_memberships', 'sbc_reports', 'sbc_conditions', 'sbc_pages', 'system_revisions'] as $table) {
+        'sbc_projects', 'sbc_memberships', 'sbc_reports', 'sbc_conditions', 'sbc_pages', 'sbc_workbook_entries', 'system_revisions'] as $table) {
         $db->exec("CREATE TABLE `$table` LIKE `$source`.`$table`");
         if (in_array($table, ['municipalities', 'barangays', 'system_revisions'], true)) {
             $db->exec("INSERT INTO `$table` SELECT * FROM `$source`.`$table`");
@@ -170,6 +172,14 @@ try {
         'email' => 'compiled@example.test', 'password' => $password, 'csrf' => compiledToken($loginHtml, 'csrf'),
     ]);
     compiledCheck($status === 302 && str_contains($location, 'login=success'), 'Admin login failed: ' . $location);
+    [$status, $dashboard] = compiledHttp($base . '/views/admin/admin_dashboard.php', $cookies);
+    compiledCheck($status === 200 && str_contains($dashboard, 'id="pageFinder"') &&
+        str_contains($dashboard, 'Add your first soil records') && !str_contains($dashboard, 'class="ov-grid"') &&
+        !str_contains($dashboard, 'settings.php?section=accounts'), 'Empty dashboard or role-specific navigation failed.');
+    [$status, $entry] = compiledHttp($base . '/views/admin/soil_records.php?new=1', $cookies);
+    compiledCheck($status === 200 && str_contains($entry, 'data-auto-open="true"'), 'Add borehole shortcut failed.');
+    [$status, $uploadPage] = compiledHttp($base . '/views/admin/municipality_data.php?upload=1', $cookies);
+    compiledCheck($status === 200 && str_contains($uploadPage, 'open data-initial-open'), 'Import shortcut failed.');
     [$status, , $location] = compiledHttp($page . '?sheet=Sheet3&manage=new', $cookies);
     $page = $base . '/views/admin/municipality_data.php';
     compiledCheck($status === 302 && $location === $page, 'Legacy route must redirect to Municipality Data.');
@@ -204,6 +214,12 @@ try {
         'Preview was reused.');
     [, $html] = compiledHttp($page . '?municipality=Bontoc&search=Beniton', $cookies);
     compiledCheck(str_contains($html, 'Sandy SILT'), 'Imported record search failed.');
+    compiledCheck(str_contains($html, 'class="municipality-select"') && str_contains($html, 'value="Limasawa"'),
+        'Municipality selection is missing.');
+    [$status, $dashboard] = compiledHttp($base . '/views/admin/admin_dashboard.php', $cookies);
+    compiledCheck($status === 200 && str_contains($dashboard, 'class="ov-grid"') &&
+        str_contains($dashboard, 'Recently added boreholes'), 'Imported records did not restore dashboard insights.');
+
     // Use the same authenticated test server to exercise PHP's real multipart upload and GD decoder.
     [$status, $editor] = compiledHttp($base . '/views/admin/bearing_capacity.php', $cookies);
     compiledCheck($status === 200 && preg_match('/id="sbcEditor" data-token="([a-f0-9]{64})"/', $editor, $token) === 1,

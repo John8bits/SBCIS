@@ -47,14 +47,14 @@ function sbcis_backup_schema_tables(): array
 {
     return ['municipalities', 'barangays', 'boreholes', 'soil_layers', 'admins', 'login_attempts', 'audit_log', 'system_revisions',
         'municipality_dataset_imports', 'municipality_dataset_state', 'municipality_dataset_rows', 'municipality_dataset_backups',
-        'sbc_projects', 'sbc_memberships', 'sbc_reports', 'sbc_conditions', 'sbc_pages'];
+        'sbc_projects', 'sbc_memberships', 'sbc_reports', 'sbc_conditions', 'sbc_pages', 'sbc_workbook_entries'];
 }
 
 function sbcis_backup_data_tables(): array
 {
     return ['municipalities', 'barangays', 'boreholes', 'soil_layers', 'audit_log', 'system_revisions',
         'municipality_dataset_imports', 'municipality_dataset_state', 'municipality_dataset_rows', 'municipality_dataset_backups',
-        'sbc_projects', 'sbc_memberships', 'sbc_reports', 'sbc_conditions', 'sbc_pages'];
+        'sbc_projects', 'sbc_memberships', 'sbc_reports', 'sbc_conditions', 'sbc_pages', 'sbc_workbook_entries'];
 }
 
 function sbcis_csv_cell($value): string

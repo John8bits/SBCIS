@@ -3,6 +3,7 @@
   window.SBCIS_UNKNOWN_BEARING_CAPACITY = <?= json_encode(Config\InterpolationConfig::UNKNOWN_BEARING_CAPACITY, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
 </script>
 <script defer src="<?= !empty($interpolationAdmin) ? '../../' : '../' ?>src/js/distance-measure.js?v=<?= filemtime(__DIR__ . '/../../src/js/distance-measure.js') ?>"></script>
+<script defer src="<?= !empty($interpolationAdmin) ? '../../' : '../' ?>src/js/sbc-workbook.js?v=<?= filemtime(__DIR__ . '/../../src/js/sbc-workbook.js') ?>"></script>
 <script defer src="<?= !empty($interpolationAdmin) ? '../../' : '../' ?>src/js/sbc-map.js?v=<?= filemtime(__DIR__ . '/../../src/js/sbc-map.js') ?>"></script>
 <div class="gis-map-shell">
   <dialog id="sbcDialog" aria-labelledby="sbcTitle">
@@ -225,7 +226,7 @@
   </div>
 
   <button id="gisBackdrop" class="gis-backdrop" type="button" aria-label="Close map panel" tabindex="-1"></button>
-  <div id="gisDataKey" class="gis-data-key" hidden><span aria-hidden="true">1</span><strong>Boreholes in area</strong></div>
+  <div id="gisDataKey" class="gis-data-key" hidden><span aria-hidden="true">1</span><strong>Borehole count</strong></div>
   <div id="gisStatus" class="gis-status" role="status">Loading map&hellip;</div>
   <button id="retryMap" class="gis-retry" type="button" hidden>Retry loading map</button>
 </div>

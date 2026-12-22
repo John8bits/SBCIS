@@ -25,7 +25,9 @@ if (!isset($title, $activePage, $escape) || ($_SESSION['admin_logged_in'] ?? fal
     <script src="../../src/js/toast.js"></script>
     <script src="../../src/js/loading-state.js?v=<?= filemtime(__DIR__ . '/../../src/js/loading-state.js') ?>"></script>
     <script src="../../src/js/admin_feedback.js" defer></script>
-    <script src="../../src/js/overview.js" defer></script>
+    <script src="../../src/js/overview.js?v=<?= filemtime(__DIR__ . '/../../src/js/overview.js') ?>" defer></script>
+    <link rel="stylesheet" href="../../src/css/admin-workspace.css?v=<?= filemtime(__DIR__ . '/../../src/css/admin-workspace.css') ?>">
+    <script defer src="../../src/js/admin-navigation.js?v=<?= filemtime(__DIR__ . '/../../src/js/admin-navigation.js') ?>"></script>
 </head>
 
 <body class="overview-page<?= isset($bodyClass) && $bodyClass !== '' ? ' ' . $escape($bodyClass) : '' ?>">
@@ -43,10 +45,10 @@ if (!isset($title, $activePage, $escape) || ($_SESSION['admin_logged_in'] ?? fal
                 <div class="topbar-actions"><?php if ($activePage === 'admin_dashboard.php'): ?><div class="dashboard-clock" aria-label="Current date and time">
                     <div class="dashboard-clock-item"><i class="fa-regular fa-calendar" aria-hidden="true"></i><span><small>Date</small><time data-live-date>Loading date</time></span></div>
                     <div class="dashboard-clock-item"><i class="fa-regular fa-clock" aria-hidden="true"></i><span><small>Local time</small><time data-live-time>--:--</time></span></div>
-                </div><?php $headerEmail = (string) ($_SESSION['admin_email'] ?? 'administrator'); $headerUsername = strstr($headerEmail, '@', true) ?: $headerEmail; $headerRole = (string) ($_SESSION['admin_role'] ?? 'admin'); $headerRoleLabel = $headerRole === 'super_admin' ? 'superadmin' : 'admin'; ?><span class="admin-panel-indicator"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span><strong><?= $escape($headerUsername) ?></strong><small><?= $escape($headerRoleLabel) ?></small></span></span><?php else: ?><?php foreach (($topbarActions ?? []) as $action): ?><a
+                </div><?php else: ?><?php foreach (($topbarActions ?? []) as $action): ?><a
                         class="ov-button <?= !empty($action['primary']) ? '' : 'secondary' ?>"
                         href="<?= $escape($action['href'] ?? '#') ?>"<?= !empty($action['dialog']) ? ' data-open-dialog="' . $escape($action['dialog']) . '"' : '' ?>><?php if (!empty($action['icon'])): ?><i
                                 class="fa-solid <?= $escape($action['icon']) ?>"
                         aria-hidden="true"></i><?php endif; ?><?= $escape($action['label'] ?? 'Open') ?></a><?php endforeach; ?><?php endif; ?></div>
         </header>
-        <main class="content ov-content">
+        <main id="adminContent" tabindex="-1" class="content ov-content">

@@ -44,3 +44,17 @@
     #sbcEditor .sbc-content { padding-inline: 12px; }
     #sbcEditor .panel-header { flex-wrap: wrap; }
 }
+
+#workbookReview { margin-bottom: 14px; }
+#workbookValues { margin: 14px 0; overflow-wrap: anywhere; }
+#workbookValues table { width: 100%; font-size: 13px; border-collapse: collapse; white-space: normal; }
+#workbookValues :is(td,th) { padding: 10px; text-align: left; border-bottom: 1px solid #dde7e1; white-space: normal; }
+#workbookValues th { background: #edf5f1; color: #164936; font-size: 12px; }
+#workbookValues td:nth-child(3) { font-weight: 700; color: #13593e; }
+@media (max-width: 760px) {
+    #workbookValues :is(table,tbody,tr) { display: block; min-width: 0; }
+    #workbookValues thead { display: none; }
+    #workbookValues tr { padding: 8px 0; border-top: 1px solid #dde7e1; }
+    #workbookValues td { padding: 5px 0; display: grid; grid-template-columns: 50% 1fr; gap: 6px; border: 0; }
+    #workbookValues td::before { content: attr(data-label); font-weight: 600; }
+}

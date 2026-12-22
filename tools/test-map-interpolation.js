@@ -41,8 +41,8 @@ async function testMap(mobile, base, capacity = 135, expectedClass = 'Low', embe
     document.getElementById('gisDataModal').hidden = true;
     document.getElementById('gisCapacityCard').hidden = true;
     document.getElementById('toggleSurface').setAttribute('aria-pressed', 'false');
-    let inspected;
-    window.SbcMap = { open(record) { inspected = record; } };
+    let inspected, choices;
+    window.SbcMap = { open(record, interval, records) { inspected = record; choices = records; } };
     document.getElementById('toggleSurface').click = () => document.getElementById('toggleSurface').fire('click');
     window.SBCIS_BEARING_CAPACITY_CLASSES = palette[0];
     window.SBCIS_UNKNOWN_BEARING_CAPACITY = palette[1];
@@ -135,7 +135,7 @@ async function testMap(mobile, base, capacity = 135, expectedClass = 'Low', embe
         return { type: 'FeatureCollection', features: [url.includes('_boundary.') ? provinceFeature : feature] };
     } });
     window.fetch = fetcher;
-    const context = vm.createContext({ window, document, L, fetch: fetcher, AbortController, URLSearchParams,
+    const context = vm.createContext({ window, document, L, queueMicrotask, fetch: fetcher, AbortController, URLSearchParams,
         CustomEvent: class { constructor(type, options = {}) { this.type = type; this.detail = options.detail; } },
         Option: class { constructor(text, value) { this.text = text; this.value = value; } },
         ResizeObserver: class { observe() {} } });
@@ -155,7 +155,7 @@ async function testMap(mobile, base, capacity = 135, expectedClass = 'Low', embe
     await document.events.DOMContentLoaded();
     assert.equal(map.options.scrollWheelZoom, !embedded, 'Embedded preview preserves non-scrolling map behavior');
     const get = id => document.getElementById(id);
-    assert.equal(get('gisStatus').textContent, '1 source borehole record available through area details');
+    assert.equal(get('gisStatus').textContent, '1 borehole mapped');
     const estimateRoot = get('gisInterpolation');
     await new Promise(resolve => setImmediate(resolve));
     assert.equal(estimateRoot.dataset.state, base === '../../' ? 'no_data' : 'current');
@@ -223,9 +223,14 @@ async function testMap(mobile, base, capacity = 135, expectedClass = 'Low', embe
     satellite.events.loading();
     satellite.events.tileerror();
     satellite.events.load();
+    assert.ok(map.hasLayer(satellite), 'Keep the layer attached until Leaflet finishes its callback');
+    await Promise.resolve();
     assert.ok(map.hasLayer(streets), 'A failed imagery view falls back to streets');
     assert.equal(get('gisBasemapStatus').hidden, false);
     assert.equal(basemap.getAttribute('aria-pressed'), 'false');
+    assert.ok(!markers.some(marker => marker.options.icon?.className === 'sbc-pin'), 'Overview hides individual pins');
+    map.zoom = 12;
+    map.events.zoomend();
     const boreholePin = markers.find(marker => marker.options.title === 'Fixture: view soil record');
     assert.ok(boreholePin, 'Borehole point is rendered above the interpolation map');
     assert.equal(boreholePin.options.icon.className,'sbc-pin');
@@ -236,6 +241,8 @@ async function testMap(mobile, base, capacity = 135, expectedClass = 'Low', embe
     boreholePin.events.keydown({originalEvent:{key:'Enter',preventDefault(){}}});
     assert.equal(inspected.borehole_code,'Fixture');
     assert.equal(boreholePin.events.mouseout, undefined, 'Pointer exit does not dismiss the dialog');
+    map.zoom = 10;
+    map.events.zoomend();
     const availabilityBadge = markers.find(marker => /borehole.*available/.test(marker.options.title || ''));
     assert.ok(availabilityBadge, 'Area data-availability badge rendered with an accessible count');
     const badgeGroup = availabilityBadge.parent;
@@ -248,7 +255,8 @@ async function testMap(mobile, base, capacity = 135, expectedClass = 'Low', embe
         assert.equal([...badgeGroup.children][0].options.title, 'Test Barangay: 1 borehole available');
         map.zoom = 12;
         map.events.zoomend();
-        assert.equal(map.hasLayer(badgeGroup), false, 'Detailed zoom hides badges in favor of individual pins');
+        assert.deepEqual([...badgeGroup.children].map(pin => pin.options.icon.className), ['sbc-pin'],
+            'Detail replaces area counts with pins');
         assert.equal(map.hasLayer(boreholePin.parent), true);
 
         assert.equal(boreholePin.options.icon.className, 'sbc-pin', 'Zoom preserves neutral markers');
@@ -259,7 +267,7 @@ async function testMap(mobile, base, capacity = 135, expectedClass = 'Low', embe
         assert.equal([...badgeGroup.children][0].options.title, 'Maasin: 1 borehole available',
             'Province overview restores municipality counts despite the retained barangay selection');
         assert.match([...badgeGroup.children][0].options.icon.html, /<strong>1<\/strong>/);
-        assert.equal(map.hasLayer(boreholePin.parent), true, 'Overview retains individual pins');
+        assert.equal([...badgeGroup.children][0].options.icon.className, 'gis-data-marker-wrap');
     }
 
     const fitBeforeBadge = map.fitCount;
@@ -404,6 +412,24 @@ async function testMap(mobile, base, capacity = 135, expectedClass = 'Low', embe
     window.SBCIS_BOREHOLES.pop();
     window.SBCIS_BOREHOLES.pop();
     window.SBCIS_BOREHOLES.pop();
+
+    const first = window.SBCIS_BOREHOLES[0];
+    first.borehole_id = 1;
+    window.SBCIS_BOREHOLES.push({ ...first, borehole_id: 2 });
+    map.zoom = 16;
+    map.events.zoomend();
+    assert.equal(badgeGroup.children.size, 1, 'Shared coordinates display one marker');
+    const grouped = [...badgeGroup.children][0];
+    assert.equal(grouped.options.title, '2 boreholes: choose a record');
+    grouped.events.keydown({originalEvent:{key:' ',preventDefault(){}}});
+    assert.deepEqual(Array.from(choices, row => row.borehole_id), [1, 2], 'Both records can be selected');
+    window.SBCIS_BOREHOLES.push({ ...first, borehole_id: 3, latitude: 10.1500001 });
+    map.events.zoomend();
+    assert.equal([...badgeGroup.children][0].options.title, '3 boreholes: zoom in');
+    map.zoom = map.options.maxZoom;
+    map.events.zoomend();
+    [...badgeGroup.children][0].events.click();
+    assert.deepEqual(Array.from(choices, row => row.borehole_id), [1, 2, 3], 'Max zoom exposes all nearby records');
 }
 (async () => {
     const gisSource = fs.readFileSync(path.join(__dirname, '../src/js/gis.js'), 'utf8');

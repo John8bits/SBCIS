@@ -106,6 +106,12 @@ window.SbcMap = (() => {
         load(0);
     }
     function recommendations(hole, back) {
+        if (!hole.reports.length && hole.workbook?.length) {
+            view('Soil Bearing Capacity · ' + hole.code, 'report', button('Back to borehole', back));
+            body.append(element('p','No SBC recommendation is available for this borehole or project.'));
+            window.renderWorkbookSbc(body, hole.workbook);
+            return;
+        }
         view('Soil Bearing Capacity Recommendation', 'report', button('Back to borehole', back));
         body.append(element('h3','Project information'));
         fields([['Project name',hole.name],['Project location',hole.location],['Selected borehole',hole.code]]);
@@ -130,7 +136,7 @@ window.SbcMap = (() => {
         }
     }
     async function loadReport(record, back) {
-        view('Soil Bearing Capacity Recommendation','report',button('Back to borehole',back));
+        view('Soil Bearing Capacity','report',button('Back to borehole',back));
         body.append(element('p','Loading recommendation…'));
         const controller = request = new AbortController();
         try {
@@ -160,7 +166,9 @@ window.SbcMap = (() => {
         },true);
         view(record.borehole_code || 'Borehole','hole',action);
         if (choices.length > 1) {
-            const label = element('label','Boreholes at these coordinates');
+            const sameSite = choices.every(item => Number(item.latitude) === Number(record.latitude) &&
+                Number(item.longitude) === Number(record.longitude));
+            const label = element('label', sameSite ? 'Boreholes at these coordinates' : 'Nearby boreholes');
             const select = element('select');
             choices.forEach(item => {
                 const name = [item.borehole_code,item.project_name,'Record #' + item.borehole_id].filter(Boolean).join(' · ');

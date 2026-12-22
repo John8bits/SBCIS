@@ -315,7 +315,12 @@ document.addEventListener('DOMContentLoaded', async () => {
         satelliteTiles.on('load', () => {
             if (!satelliteActive || !satelliteFailed) return;
             if (!satelliteLoaded) {
-                setBasemap(false, 'Satellite imagery is unavailable. Showing Street Map.');
+                // Leaflet still needs the attached layer while it finishes the last tile callback.
+                queueMicrotask(() => {
+                    if (satelliteActive && satelliteFailed && !satelliteLoaded) {
+                        setBasemap(false, 'Satellite imagery is unavailable. Showing Street Map.');
+                    }
+                });
             } else if (!map.hasLayer(streetTiles)) {
                 // Keep the surviving imagery above a street basemap that fills local gaps.
                 streetTiles.addTo(map);
@@ -330,16 +335,12 @@ document.addEventListener('DOMContentLoaded', async () => {
         basemapToggle?.addEventListener('click', () => setBasemap(!satelliteActive));
         if (basemapToggle) basemapToggle.disabled = false;
         setBasemap(true);
-        const availabilityLayer = L.layerGroup().addTo(map);
-        const placeLabelLayer = L.layerGroup().addTo(map);
         const boreholeLayer = L.layerGroup().addTo(map);
 
         let boreholes = Array.isArray(window.SBCIS_BOREHOLES) ? window.SBCIS_BOREHOLES : [];
         let distanceMeasure = null;
-        document.getElementById('visibleBoreholeCount').textContent = String(boreholes.length) + (window.SBCIS_CATALOGUE_TRUNCATED ? '+' : '');
         const dataKey = document.getElementById('gisDataKey');
-        dataKey.hidden = boreholes.length === 0;
-        let availabilityMarkersVisible = true;
+        let areaCache = null;
         let selectedDataFeature = null;
         let selectedDataType = null;
         let selectedCapacityFeature = null;
@@ -361,60 +362,28 @@ document.addEventListener('DOMContentLoaded', async () => {
                 ? depths.map(value => Number(value).toLocaleString()).join('–') + ' m' : 'depth not recorded';
         }
 
-        function inspectBorehole(borehole) {
+        function inspectBorehole(borehole, choices) {
             capacityCard.hidden = true;
             // Coincident points cannot be separated by zooming. Selection still uses the record ID.
-            const coincident = boreholes.filter(other => other.borehole_id !== borehole.borehole_id &&
-                Number(other.latitude) === Number(borehole.latitude) && Number(other.longitude) === Number(borehole.longitude));
-            window.SbcMap.open(borehole, depthInterval, [borehole, ...coincident]);
+            const sites = choices || [borehole, ...boreholes.filter(other => other.borehole_id !== borehole.borehole_id &&
+                Number(other.latitude) === Number(borehole.latitude) && Number(other.longitude) === Number(borehole.longitude))];
+            window.SbcMap.open(borehole, depthInterval, sites);
         }
 
+        const detailZoom = 12;
         const pinIcon = L.divIcon({
             className: 'sbc-pin', html: '<span class="sbc-dot"></span>',
-            iconSize: [26, 26], iconAnchor: [13, 13]
+            iconSize: [32, 32], iconAnchor: [16, 16]
         });
 
-        function renderBoreholes(records, truncated = false) {
+        function setBoreholes(records, truncated = false) {
             boreholes = Array.isArray(records) ? records : [];
-            boreholeLayer.clearLayers();
-            boreholes.forEach(borehole => {
-                const latitude = Number(borehole.latitude);
-                const longitude = Number(borehole.longitude);
-                if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return;
-                const marker = L.marker([latitude, longitude], {
-                    icon: pinIcon, keyboard: true, riseOnHover: true, bubblingMouseEvents: false,
-                    title: (borehole.borehole_code || 'Borehole') + ': view soil record'
-                }).addTo(boreholeLayer);
-                const inspect = () => {
-                    if (!distanceMeasure?.handleBoreholeClick(borehole)) inspectBorehole(borehole);
-                };
-                marker.on('click', inspect);
-                marker.on('keydown', event => {
-                    if (['Enter', ' '].includes(event.originalEvent.key)) {
-                        event.originalEvent.preventDefault();
-                        inspect();
-                    }
-                });
-            });
+            areaCache = null;
             document.getElementById('visibleBoreholeCount').textContent = String(boreholes.length) + (truncated ? '+' : '');
-            dataKey.hidden = boreholes.length === 0;
             distanceMeasure?.refreshRecords();
         }
-        renderBoreholes(boreholes, window.SBCIS_CATALOGUE_TRUNCATED);
-
-        // Counts give context at overview zooms. Individual points stay interactive.
-        function updateBoreholePinVisibility() {
-            const shouldShowAvailability = map.getZoom() < 12;
-            dataKey.hidden = !shouldShowAvailability || !boreholes.length;
-            if (shouldShowAvailability !== availabilityMarkersVisible) {
-                availabilityMarkersVisible = shouldShowAvailability;
-                if (shouldShowAvailability) map.addLayer(availabilityLayer);
-                else map.removeLayer(availabilityLayer);
-            }
-        }
-        // A selection replaces the overview badges with barangay badges. Rebuild
-        // their scope on zoom, rather than reattaching a group with stale contents.
-        map.on('zoomend', renderAvailabilityMarkers);
+        setBoreholes(boreholes, window.SBCIS_CATALOGUE_TRUNCATED);
+        map.on('zoomend', renderMapMarkers);
 
         let viewportRequest = null;
         let viewportTimer = null;
@@ -433,10 +402,9 @@ document.addEventListener('DOMContentLoaded', async () => {
                 });
                 if (!response.ok) throw new Error('Viewport records are unavailable.');
                 const payload = await response.json();
-                renderBoreholes(payload.records, Boolean(payload.truncated));
+                setBoreholes(payload.records, Boolean(payload.truncated));
                 if (selectedDataFeature && !dataModal.hidden) renderAreaData(selectedDataFeature, selectedDataType);
-                renderAvailabilityMarkers();
-                updateBoreholePinVisibility();
+                renderMapMarkers();
                 status.textContent = payload.truncated
                     ? 'Showing the first 2,000 boreholes in this map area. Zoom in for more detail.'
                     : `${payload.count} borehole${payload.count === 1 ? '' : 's'} loaded in this map area.`;
@@ -504,47 +472,142 @@ document.addEventListener('DOMContentLoaded', async () => {
             return point ? [point[1], point[0]] : null;
         }
 
-        function renderAvailabilityMarkers() {
-            const activeMunicipality = municipalitiesByCode.get(municipalitySelect.value);
-            // Use the province's fitted zoom so the overview also works across
-            // different screen sizes. Keep the selected area and its details intact.
-            const provinceOverview = typeof map.getZoom === 'function' && typeof map.getBoundsZoom === 'function'
-                && map.getZoom() <= map.getBoundsZoom(provinceLayer.getBounds());
-            const municipalityBoundaryId = activeMunicipality?.boundaryId;
-            const type = !provinceOverview && municipalityById.has(municipalityBoundaryId) ? 'barangay' : 'municipality';
-            availabilityLayer.clearLayers();
-            const features = type === 'barangay'
-                ? barangays.features.filter(feature => feature.properties.GID_2 === municipalityBoundaryId)
-                : municipalities.features;
-            features.forEach(feature => {
-                const records = boreholesIn(feature);
-                if (!records.length) return;
-                const position = availabilityPosition(feature, records);
-                if (!position) return;
-                const name = type === 'barangay'
-                    ? (feature.properties?.NAME_3 || 'Barangay')
-                    : (feature.properties?.NAME_2 || 'Municipality / city');
-                const unit = records.length === 1 ? 'borehole' : 'boreholes';
-                const icon = L.divIcon({
-                    className: 'gis-data-marker-wrap',
-                    html: `<span class="gis-data-availability-marker"><i aria-hidden="true">✓</i><strong>${records.length}</strong></span>`,
-                    iconSize: [34, 26],
-                    iconAnchor: [17, 38]
-                });
-                const marker = L.marker(position, {
-                    pane: 'availabilityPane', icon, keyboard: true, riseOnHover: true,
-                    title: `${name}: ${records.length} ${unit} available`
-                }).addTo(availabilityLayer);
-                marker.bindTooltip(`${name}: ${records.length} ${unit}. View bearing-capacity summary.`, {
-                    direction: 'top', offset: [0, -10]
-                });
-                marker.on('click', () => {
-                    if (distanceMeasure?.handleMapClick({ latlng: marker.getLatLng() })) return;
-                    selectBoundary(feature, type);
-                });
+        function locationOf(record) {
+            return [Number(record.latitude), Number(record.longitude)];
+        }
+
+        // Count each record once, including boundary points and points without a polygon.
+        function overviewGroups(zoom) {
+            const selected = municipalitiesByCode.get(municipalitySelect.value)?.boundaryId;
+            const scope = municipalityById.has(selected) && zoom > map.getBoundsZoom(provinceLayer.getBounds())
+                ? selected : null;
+            if (areaCache?.scope === scope) return areaCache.groups;
+
+            const groups = [];
+            const remaining = new Set(boreholes);
+            function addAreas(features, type) {
+                for (const feature of features) {
+                    const records = [];
+                    for (const record of remaining) {
+                        const [lat, lng] = locationOf(record);
+                        if (!pointInFeature(lng, lat, feature)) continue;
+                        records.push(record);
+                        remaining.delete(record);
+                    }
+                    if (records.length) groups.push({ feature, type, records, position: availabilityPosition(feature, records) });
+                }
+            }
+            if (scope) addAreas(barangays.features.filter(area => area.properties.GID_2 === scope), 'barangay');
+            addAreas(municipalities.features, 'municipality');
+            for (const record of remaining) groups.push({ position: locationOf(record), records: [record] });
+            areaCache = { scope, groups };
+            return groups;
+        }
+
+        // Work in projected pixels so the spacing stays stable when the map pans.
+        // Recheck after merging because a group's new center can approach a neighbor.
+        function separateMarkers(groups, zoom, spacing) {
+            let pending = groups.filter(group => group.position?.every(Number.isFinite));
+            while (pending.length > 1) {
+                const grid = new Map();
+                const next = [];
+                for (const group of pending) {
+                    const [lat, lng] = group.position;
+                    const { x, y } = map.project({ lat, lng }, zoom);
+                    const col = Math.floor(x / spacing);
+                    const row = Math.floor(y / spacing);
+                    let nearest;
+                    let distance = spacing;
+                    for (let i = col - 1; i <= col + 1; i++) {
+                        for (let j = row - 1; j <= row + 1; j++) {
+                            for (const anchor of grid.get(i + ',' + j) || []) {
+                                const gap = Math.hypot(anchor.x - x, anchor.y - y);
+                                if (gap < distance) {
+                                    nearest = anchor;
+                                    distance = gap;
+                                }
+                            }
+                        }
+                    }
+                    if (!nearest) {
+                        const key = col + ',' + row;
+                        if (!grid.has(key)) grid.set(key, []);
+                        grid.get(key).push({ x, y, index: next.length });
+                        next.push(group);
+                        continue;
+                    }
+                    const target = next[nearest.index];
+                    const weight = group.records.length / (target.records.length + group.records.length);
+                    // A combined count no longer represents one administrative boundary.
+                    next[nearest.index] = {
+                        position: target.position.map((value, axis) => value + (group.position[axis] - value) * weight),
+                        records: target.records.concat(group.records)
+                    };
+                }
+                if (next.length === pending.length) break;
+                pending = next;
+            }
+            return pending;
+        }
+
+        function countIcon(count, overview) {
+            const size = count >= 100 ? 40 : count >= 10 ? 34 : 30;
+            return L.divIcon({
+                className: overview ? 'gis-data-marker-wrap' : 'sbc-cluster',
+                html: '<span class="gis-data-availability-marker"><strong>' + count + '</strong></span>',
+                iconSize: [size, size], iconAnchor: [size / 2, size / 2]
             });
-            updateBoreholePinVisibility();
-            // renderPlaceLabels();
+        }
+
+        function renderMapMarkers() {
+            const zoom = map.getZoom();
+            if (!Number.isFinite(zoom)) return;
+            const overview = zoom < detailZoom;
+            barangayPane.style.opacity = overview ? '0.32' : '1';
+            dataKey.hidden = !overview || !boreholes.length;
+            boreholeLayer.clearLayers();
+            const groups = overview ? overviewGroups(zoom)
+                : boreholes.map(record => ({ position: locationOf(record), records: [record] }));
+            const spacing = overview && zoom >= 10 ? 52 : 42;
+            for (const { position, records, feature, type } of separateMarkers(groups, zoom, spacing)) {
+                const count = records.length;
+                const first = records[0];
+                const single = !overview && count === 1;
+                const sameSite = records.every(record => Number(record.latitude) === Number(first.latitude) &&
+                    Number(record.longitude) === Number(first.longitude));
+                const canInspect = !feature && (zoom >= maximumMapZoom || (sameSite && !overview));
+                const name = feature && (type === 'barangay' ? feature.properties.NAME_3 : feature.properties.NAME_2);
+                const total = count + (count === 1 ? ' borehole' : ' boreholes');
+                const title = single ? (first.borehole_code || 'Borehole') + ': view soil record'
+                    : feature ? name + ': ' + total + ' available'
+                    : total + (canInspect ? ': choose a record' : ': zoom in');
+                const marker = L.marker(position, {
+                    pane: single ? 'markerPane' : 'availabilityPane',
+                    icon: single ? pinIcon : countIcon(count, overview),
+                    keyboard: true, riseOnHover: true, bubblingMouseEvents: false, title
+                }).addTo(boreholeLayer);
+                if (!single) marker.bindTooltip(title, { direction: 'top', offset: [0, -16] });
+
+                function activate() {
+                    if (canInspect) {
+                        if (distanceMeasure?.handleBoreholeClick(first)) return;
+                        inspectBorehole(first, records);
+                    } else if (feature && !distanceMeasure?.active) {
+                        selectBoundary(feature, type);
+                    } else {
+                        const bounds = L.latLngBounds(records.map(locationOf));
+                        const fitZoom = map.getBoundsZoom(bounds, false, [80, 80]);
+                        map.setView(bounds.getCenter(), Math.min(maximumMapZoom, zoom + 4, Math.max(zoom + 1, fitZoom)));
+                    }
+                }
+                marker.on('click', activate);
+                marker.on('keydown', event => {
+                    if (['Enter', ' '].includes(event.originalEvent.key)) {
+                        event.originalEvent.preventDefault();
+                        activate();
+                    }
+                });
+            }
         }
 
         function surfaceMatchesFor(feature, type) {
@@ -767,20 +830,20 @@ document.addEventListener('DOMContentLoaded', async () => {
             selectedMunicipalityBoundary = record?.boundaryId || null;
             styleBarangays();
             if (!record) {
-                renderAvailabilityMarkers();
+                renderMapMarkers();
                 details('PROVINCE', 'Southern Leyte', directory.municipalities.length + ' municipalities / cities, ' + directory.barangays.length + ' barangays. Select a borehole to view its record or an area to see estimates.');
                 if (zoom) fit(provinceLayer);
                 status.textContent = window.SBCIS_RECORDS_AVAILABLE === false ? 'Soil records unavailable. Location search remains available.' :
-                    boreholes.length ? boreholes.length + (window.SBCIS_CATALOGUE_TRUNCATED ? '+ loaded' : '') + ' source borehole record' + (boreholes.length === 1 ? '' : 's') + ' available through area details' :
+                    boreholes.length ? boreholes.length + (window.SBCIS_CATALOGUE_TRUNCATED ? '+' : '') + (boreholes.length === 1 ? ' borehole' : ' boreholes') + ' mapped' :
                     'No verified boreholes are currently available within Southern Leyte';
                 return;
             }
             if (feature) {
                 selection.addData(feature);
-                renderAvailabilityMarkers();
+                renderMapMarkers();
                 if (zoom) fit(selection);
             } else {
-                renderAvailabilityMarkers();
+                renderMapMarkers();
                 if (zoom) fit(provinceLayer);
             }
             details('MUNICIPALITY / CITY', record.name, children.length + ' barangays. Select a borehole to view its record or an area to see estimates.');

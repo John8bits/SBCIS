@@ -12,7 +12,7 @@ AdminSession::requireLogin();
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
 $escape = [View::class, 'escape'];
 $title = 'Municipality Data';
-$subtitle = 'Official soil investigation dataset / Administration';
+$subtitle = 'Import workbooks and review records by municipality';
 $activePage = 'municipality_data.php';
 $bodyClass = 'compiled-data-page municipality-data-screen';
 $extraHead = '<link rel="stylesheet" href="../../src/css/compiled-data.css?v=' . filemtime(__DIR__ . '/../../src/css/compiled-data.css') . '">' .
@@ -197,7 +197,7 @@ try {
     error_log('Municipality Data: ' . $failure->getMessage());
     $loadError = 'Municipality Data could not be loaded. Apply database/municipality_dataset_migration.sql before using this page.';
 }
-$topbarActions = $loadError ? [] : [['href' => '#municipality-upload', 'label' => 'Upload Municipality Dataset',
+$topbarActions = $loadError || empty($state['active_import_id']) ? [] : [['href' => '#municipality-upload', 'label' => 'Import workbook',
     'icon' => 'fa-arrow-up-from-bracket', 'primary' => true, 'dialog' => 'municipality-upload']];
 $url = static fn(array $change = []): string => '?' . http_build_query(array_merge([
     'municipality' => $selection, 'search' => $search, 'rows' => $perPage, 'page' => $data['page'] ?? 1,
@@ -208,6 +208,15 @@ require __DIR__ . '/overview_shell.php';
     <?php if ($loadError || $error): ?><div class="ov-alert" role="alert"><?= $escape($loadError ?? $error) ?></div><?php endif; ?>
     <?php if ($notice): ?><div class="compiled-notice" role="status"><?= $escape($notice) ?></div><?php endif; ?>
     <?php if (!$loadError): ?>
+    <?php if (empty($state['active_import_id'])): ?>
+        <div class="admin-empty">
+            <i class="fa-solid fa-file-excel" aria-hidden="true"></i>
+            <h2>Import municipality data</h2>
+            <p>Choose an Excel workbook (.xlsx, up to 10 MB) with a worksheet for each municipality you want to import.</p>
+            <button type="button" class="admin-action" data-open-dialog="municipality-upload"><i class="fa-solid fa-upload" aria-hidden="true"></i>Import workbook</button>
+            <p>Review the validation results before confirming any changes.</p>
+        </div>
+    <?php else: ?>
     <div class="municipality-summary" aria-label="Dataset statistics">
         <div><span>Depth Records</span><strong><?= number_format((int) ($state['active_rows'] ?? 0)) ?></strong></div>
         <div><span>Boreholes</span><strong><?= number_format((int) ($state['borehole_count'] ?? 0)) ?></strong></div>
@@ -220,12 +229,14 @@ require __DIR__ . '/overview_shell.php';
         </div>
         <?php if ($state['active_import_id'] ?? null): ?><a href="?download=active_validation"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Download Active Validation Report</a><?php endif; ?>
     </section>
-    <nav class="compiled-tabs municipality-tabs" aria-label="Municipalities">
-        <?php foreach (MunicipalityWorkbook::SHEETS as $name): ?><a href="<?= $escape($url(['municipality' => $name, 'search' => '', 'page' => 1])) ?>"<?= $selection === $name ? ' class="active" aria-current="page"' : '' ?>><?= $escape($name) ?> <span><?= number_format($counts[$name]['records'] ?? 0) ?></span></a><?php endforeach; ?>
-    </nav>
     <section class="compiled-table-card" aria-label="<?= $escape($selection) ?> records">
         <div class="compiled-table-head municipality-table-head"><div><h2><?= $escape($selection) ?></h2><span><?= number_format((int) ($counts[$selection]['boreholes'] ?? 0)) ?> boreholes · <?= number_format((int) ($counts[$selection]['gis_boreholes'] ?? 0)) ?> GIS verified</span></div><strong class="municipality-table-count"><?= number_format((int) ($data['total'] ?? 0)) ?> records</strong></div>
-        <form class="compiled-filters municipality-filters" method="get" role="search"><input type="hidden" name="municipality" value="<?= $escape($selection) ?>">
+        <form class="compiled-filters municipality-filters" method="get" role="search">
+            <label class="municipality-select"><span>Municipality</span><select name="municipality">
+                <?php $townNames = MunicipalityWorkbook::SHEETS; sort($townNames); foreach ($townNames as $name): ?>
+                    <option value="<?= $escape($name) ?>"<?= $name === $selection ? ' selected' : '' ?>><?= $escape($name) ?> (<?= number_format($counts[$name]['records'] ?? 0) ?>)</option>
+                <?php endforeach; ?>
+            </select></label>
             <label class="compiled-search-field"><span>Search records</span><input type="search" name="search" value="<?= $escape($search) ?>" maxlength="100" placeholder="Barangay, project, or borehole ID"></label>
             <label class="compiled-rows-field"><span>Rows</span><select name="rows"><?php foreach ([10,25,50,100] as $size): ?><option value="<?= $size ?>"<?= $perPage === $size ? ' selected' : '' ?>><?= $size ?></option><?php endforeach; ?></select></label>
             <button class="ov-button" type="submit">Apply</button><?php if ($search !== '' || $perPage !== 25): ?><a class="ov-button secondary" href="<?= $escape($url(['search' => '', 'rows' => 25, 'page' => 1])) ?>">Reset</a><?php endif; ?></form>
@@ -248,9 +259,10 @@ require __DIR__ . '/overview_shell.php';
                 </tr>
             <?php endforeach; ?>
         </tbody></table></div>
-        <?php if (empty($data['rows'])): ?><div class="compiled-empty"><strong>No records found</strong><p><?= $search !== '' ? 'Try a different search.' : ($selection === 'Limasawa' ? 'Limasawa has no data in this workbook.' : 'Upload an official municipality workbook to begin.') ?></p></div><?php endif; ?>
+        <?php if (empty($data['rows'])): ?><div class="compiled-empty"><strong>No records found</strong><p><?= $search !== '' ? 'Try a different search.' : 'Select another municipality to view its records.' ?></p></div><?php endif; ?>
         <div class="compiled-pagination"><span><?= number_format((int) ($data['total'] ?? 0)) ?> records</span><div><span>Page <?= $data['page'] ?? 1 ?> of <?= $data['pages'] ?? 1 ?></span><?php if (($data['page'] ?? 1) > 1): ?><a href="<?= $escape($url(['page' => $data['page'] - 1])) ?>">Previous</a><?php endif; ?><?php if (($data['page'] ?? 1) < ($data['pages'] ?? 1)): ?><a href="<?= $escape($url(['page' => $data['page'] + 1])) ?>">Next</a><?php endif; ?></div></div>
     </section>
+    <?php endif; ?>
     <details class="municipality-history"><summary>Import history <span><?= number_format(count($history)) ?> recent upload<?= count($history) === 1 ? '' : 's' ?></span></summary>
         <?php if (!$history): ?><p>No municipality workbook has been imported yet.</p><?php else: ?>
             <div class="compiled-scroll"><table class="ov-table"><thead><tr><th>Imported</th><th>Workbook</th><th>Mode</th><th>Source rows</th><th>Active rows</th><th>GIS boreholes</th><th>Issues</th><th>Status</th></tr></thead><tbody>
@@ -258,7 +270,7 @@ require __DIR__ . '/overview_shell.php';
             </tbody></table></div>
         <?php endif; ?>
     </details>
-    <dialog class="compiled-dialog municipality-upload-dialog" id="municipality-upload" aria-labelledby="municipality-upload-title"<?= $error && !$preview ? ' open data-initial-open' : '' ?>>
+    <dialog class="compiled-dialog municipality-upload-dialog" id="municipality-upload" aria-labelledby="municipality-upload-title"<?= !$preview && ($error || ($_GET['upload'] ?? '') === '1') ? ' open data-initial-open' : '' ?>>
         <div class="compiled-dialog-head"><h2 id="municipality-upload-title">Upload Municipality Dataset</h2><button type="button" class="compiled-dialog-close" data-close-dialog aria-label="Close upload">&times;</button></div>
         <p>Upload any official municipality worksheets. Consolidation, DP, and summary worksheets are ignored. No records change until you review and confirm the preview.</p>
         <form method="post" enctype="multipart/form-data" class="compiled-manage-form" data-compiled-submit>

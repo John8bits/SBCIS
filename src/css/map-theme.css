@@ -260,3 +260,7 @@
     #sbcDialog button { min-height: 34px; padding: 6px; }
     .sbc-tools { gap: 4px; padding-bottom: 4px; }
 }
+
+#sbcDetails .sbc-evidence td:nth-child(3) { color: var(--map-primary-dark); font-weight: 700; }
+#sbcDetails .sbc-evidence th:first-child { width: 11%; }
+#sbcDetails .sbc-evidence p:last-child { font-size: 12px; }
