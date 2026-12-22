@@ -12,10 +12,12 @@ function sbcis_fetch_map_boreholes(PDO $db): array
 {
     $stmt = $db->query("
         SELECT
-            b.borehole_id, b.borehole_code, m.municipality_name, br.barangay_name,
+            b.borehole_id, COALESCE(b.source_borehole_id,b.borehole_code) AS borehole_code,
+            m.municipality_name, COALESCE(br.barangay_name,b.source_barangay) AS barangay_name,
             b.latitude, b.longitude, b.elevation_m, b.borehole_depth_m,
             sl.soil_layer_id, sl.layer_number, sl.soil_type, sl.soil_classification,
-            sl.soil_description, sl.depth_from_m, sl.depth_to_m, sl.spt_n_value, sl.bearing_capacity_kpa
+            sl.soil_description, sl.depth_from_m, sl.depth_to_m,
+            COALESCE(sl.source_spt_text,CAST(sl.spt_n_value AS CHAR)) AS spt_n_value, sl.bearing_capacity_kpa
         FROM boreholes b
         LEFT JOIN municipalities m ON m.municipality_id=b.municipality_id
         LEFT JOIN barangays br ON br.barangay_id=b.barangay_id
@@ -71,12 +73,13 @@ function sbcis_fetch_recent_boreholes(PDO $db, ?int $limit = 50): array
         SELECT
             b.borehole_id,
             b.borehole_code,
+            COALESCE(b.source_borehole_id,b.borehole_code) AS display_borehole_id,
             b.borehole_depth_m,
             b.latitude,
             b.longitude,
             b.elevation_m,
             m.municipality_name,
-            br.barangay_name,
+            COALESCE(br.barangay_name,b.source_barangay) AS barangay_name,
             COUNT(sl.soil_layer_id) AS layer_count
         FROM boreholes b
         LEFT JOIN municipalities m ON b.municipality_id = m.municipality_id
@@ -298,7 +301,7 @@ function sbcis_fetch_map_boreholes_window(PDO $db, array $bbox, int $limit, stri
         WHERE b.archived_at IS NULL
           AND b.longitude BETWEEN :min_longitude AND :max_longitude
           AND b.latitude BETWEEN :min_latitude AND :max_latitude';
-    if ($search !== '') $sql .= " AND (b.borehole_code LIKE :search_code ESCAPE '\\\\' OR m.municipality_name LIKE :search_municipality ESCAPE '\\\\' OR br.barangay_name LIKE :search_barangay ESCAPE '\\\\')";
+    if ($search !== '') $sql .= " AND (COALESCE(b.source_borehole_id,b.borehole_code) LIKE :search_code ESCAPE '\\\\' OR m.municipality_name LIKE :search_municipality ESCAPE '\\\\' OR COALESCE(br.barangay_name,b.source_barangay) LIKE :search_barangay ESCAPE '\\\\')";
     $sql .= ' ORDER BY b.borehole_id LIMIT :limit';
     $statement = $db->prepare($sql);
     $statement->bindValue(':min_longitude', $minLongitude);
@@ -317,10 +320,12 @@ function sbcis_fetch_map_boreholes_window(PDO $db, array $bbox, int $limit, stri
     if (!$ids) return [];
 
     $placeholders = implode(',', array_fill(0, count($ids), '?'));
-    $details = $db->prepare("SELECT b.borehole_id, b.borehole_code, m.municipality_name, br.barangay_name,
+    $details = $db->prepare("SELECT b.borehole_id, COALESCE(b.source_borehole_id,b.borehole_code) AS borehole_code,
+        m.municipality_name, COALESCE(br.barangay_name,b.source_barangay) AS barangay_name,
         b.latitude, b.longitude, b.elevation_m, b.borehole_depth_m,
         sl.soil_layer_id, sl.layer_number, sl.soil_type, sl.soil_classification, sl.soil_description,
-        sl.depth_from_m, sl.depth_to_m, sl.spt_n_value, sl.bearing_capacity_kpa
+        sl.depth_from_m, sl.depth_to_m,
+        COALESCE(sl.source_spt_text,CAST(sl.spt_n_value AS CHAR)) AS spt_n_value, sl.bearing_capacity_kpa
         FROM boreholes b
         LEFT JOIN municipalities m ON m.municipality_id=b.municipality_id
         LEFT JOIN barangays br ON br.barangay_id=b.barangay_id

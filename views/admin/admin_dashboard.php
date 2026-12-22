@@ -272,7 +272,7 @@ require __DIR__ . '/overview_shell.php';
                 <tbody>
                     <?php foreach ($recent as $row): ?>
                         <tr>
-                            <td><strong><?= $escape($row['borehole_code']) ?></strong></td>
+                            <td><strong><?= $escape($row['display_borehole_id']) ?></strong></td>
                             <td><?= $escape($row['municipality_name'] ?: 'Unassigned') ?><small><?= $escape($row['barangay_name'] ?: 'Barangay not recorded') ?></small>
                             </td>
                             <td><?= $escape($row['borehole_depth_m']) ?> m</td>

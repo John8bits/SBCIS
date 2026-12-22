@@ -227,7 +227,7 @@ $escape = [View::class, 'escape'];
                                         </tr>
                                     <?php else: ?>
                                         <tr>
-                                            <td><strong><?= $escape($row['borehole_code']) ?></strong></td>
+                                            <td><strong><?= $escape($row['display_borehole_id']) ?></strong></td>
                                             <td><?= $escape(trim(($row['barangay_name'] ?: '') . ', ' . ($row['municipality_name'] ?: ''), ', ') ?: 'Not recorded') ?></td>
                                             <td><?= $escape($row['borehole_depth_m']) ?> m</td>
                                             <td><?= $escape($row['latitude']) ?></td>

@@ -1,0 +1,27 @@
+.municipality-page .compiled-intro{margin-bottom:14px}
+.municipality-summary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-bottom:12px}
+.municipality-summary>div{min-width:0;padding:12px 14px;border:1px solid #dfe7e2;border-radius:9px;background:#fff}
+.municipality-summary span{display:block;margin-bottom:5px;color:#718278;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.35px}
+.municipality-summary strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#244b36;font-size:15px}
+.municipality-summary>div:first-child{grid-column:span 1}
+.municipality-validation-link{margin:0 0 12px;color:#62796a;font-size:12px}
+.municipality-validation-link a{color:#17694b;font-weight:700}
+.municipality-page .compiled-sheets{padding:7px 10px}
+.municipality-tabs{overflow-x:auto;max-width:100%;padding-bottom:2px}
+.municipality-tabs a{gap:7px}
+.municipality-tabs a span{color:#6f8175;font-size:10px}
+.municipality-page .compiled-filters .compiled-search-field{max-width:none}
+.municipality-page .compiled-scroll .ov-table td{max-width:260px}
+.municipality-page .compiled-scroll .ov-table td:last-child{min-width:115px}
+.municipality-history{margin-top:12px;padding:13px 16px;border:1px solid #dfe7e2;border-radius:10px;background:#fff}
+.municipality-history h2{margin:0 0 9px;font-size:14px}
+.municipality-history>p{margin:0;color:#718278;font-size:12px}
+.municipality-history .ov-table{width:100%;font-size:11px}
+.municipality-history .ov-table th,.municipality-history .ov-table td{padding:9px 10px}
+.municipality-preview-list{max-height:245px;overflow:auto;border:1px solid #e2eae4;border-radius:7px}
+.municipality-preview-list .ov-table th,.municipality-preview-list .ov-table td{padding:7px 9px;font-size:11px}
+.municipality-issues{margin:12px 0;color:#576b5d;font-size:12px}
+.municipality-issues summary{cursor:pointer;font-weight:700}
+.municipality-issues ul{max-height:150px;overflow:auto;margin:8px 0;padding-left:20px;line-height:1.5}
+@media(max-width:1000px){.municipality-summary{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.municipality-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.municipality-summary>div:first-child{grid-column:span 2}.municipality-page .compiled-intro{align-items:flex-start}}

@@ -87,25 +87,25 @@ final class AdminDataService
     {
         $definitions = [
             'boreholes' => [
-                'select' => 'SELECT b.borehole_id, b.borehole_code, b.borehole_depth_m, b.latitude, b.longitude,
+                'select' => 'SELECT b.borehole_id, b.borehole_code, COALESCE(b.source_borehole_id,b.borehole_code) AS display_borehole_id, b.borehole_depth_m, b.latitude, b.longitude,
                     b.elevation_m, b.created_at, b.updated_at, b.archived_at, b.archived_by,
-                    m.municipality_name, br.barangay_name,
+                    m.municipality_name, COALESCE(br.barangay_name,b.source_barangay) AS barangay_name,
                     (SELECT COUNT(*) FROM soil_layers sl WHERE sl.borehole_id=b.borehole_id) AS layer_count
                     FROM boreholes b LEFT JOIN municipalities m ON m.municipality_id=b.municipality_id
                     LEFT JOIN barangays br ON br.barangay_id=b.barangay_id',
                 'count_source' => 'SELECT b.borehole_id FROM boreholes b
                     LEFT JOIN municipalities m ON m.municipality_id=b.municipality_id
                     LEFT JOIN barangays br ON br.barangay_id=b.barangay_id',
-                'search' => ['b.borehole_code', 'm.municipality_name', 'br.barangay_name'],
+                'search' => ['b.borehole_code', 'b.source_borehole_id', 'm.municipality_name', 'br.barangay_name', 'b.source_barangay'],
                 'sorts' => ['created' => 'b.created_at', 'code' => 'b.borehole_code', 'depth' => 'b.borehole_depth_m'],
                 'default_sort' => 'created', 'tie_breaker' => 'b.borehole_id DESC',
             ],
             'soil_layers' => [
-                'select' => 'SELECT sl.layer_number, b.borehole_code, sl.soil_type, sl.soil_classification,
-                    sl.soil_description, sl.depth_from_m, sl.depth_to_m, sl.spt_n_value, sl.bearing_capacity_kpa
+                'select' => 'SELECT sl.layer_number, COALESCE(b.source_borehole_id,b.borehole_code) AS borehole_code, sl.soil_type, sl.soil_classification,
+                    sl.soil_description, sl.depth_from_m, sl.depth_to_m, COALESCE(sl.source_spt_text,CAST(sl.spt_n_value AS CHAR)) AS spt_n_value, sl.bearing_capacity_kpa
                     FROM soil_layers sl INNER JOIN boreholes b ON b.borehole_id=sl.borehole_id',
                 'count_source' => 'SELECT sl.soil_layer_id FROM soil_layers sl INNER JOIN boreholes b ON b.borehole_id=sl.borehole_id',
-                'search' => ['b.borehole_code', 'sl.soil_type', 'sl.soil_classification'],
+                'search' => ['b.borehole_code', 'b.source_borehole_id', 'sl.soil_type', 'sl.soil_classification'],
                 'conditions' => ['b.archived_at IS NULL'],
                 'sorts' => ['borehole' => 'b.borehole_code', 'depth' => 'sl.depth_from_m', 'created' => 'sl.created_at'],
                 'default_sort' => 'borehole', 'tie_breaker' => 'sl.layer_number ASC',
@@ -131,7 +131,7 @@ final class AdminDataService
                 'default_sort' => 'municipality', 'tie_breaker' => 'br.barangay_name ASC',
             ],
             'soil_reports' => [
-                'select' => 'SELECT b.borehole_code, m.municipality_name, br.barangay_name, b.borehole_depth_m,
+                'select' => 'SELECT COALESCE(b.source_borehole_id,b.borehole_code) AS borehole_code, m.municipality_name, COALESCE(br.barangay_name,b.source_barangay) AS barangay_name, b.borehole_depth_m,
                     b.latitude, b.longitude,
                     (SELECT COUNT(*) FROM soil_layers sl WHERE sl.borehole_id=b.borehole_id) AS layer_count,
                     (SELECT MIN(depth_from_m) FROM soil_layers sl WHERE sl.borehole_id=b.borehole_id) AS shallowest_layer_m,
@@ -141,17 +141,17 @@ final class AdminDataService
                     LEFT JOIN barangays br ON br.barangay_id=b.barangay_id',
                 'count_source' => 'SELECT b.borehole_id FROM boreholes b LEFT JOIN municipalities m ON m.municipality_id=b.municipality_id
                     LEFT JOIN barangays br ON br.barangay_id=b.barangay_id',
-                'search' => ['b.borehole_code', 'm.municipality_name', 'br.barangay_name'],
+                'search' => ['b.borehole_code', 'b.source_borehole_id', 'm.municipality_name', 'br.barangay_name', 'b.source_barangay'],
                 'conditions' => ['b.archived_at IS NULL'],
                 'sorts' => ['created' => 'b.created_at', 'code' => 'b.borehole_code', 'capacity' => 'highest_capacity_kpa'],
                 'default_sort' => 'created', 'tie_breaker' => 'b.borehole_id DESC',
             ],
             'bearing_capacity' => [
-                'select' => 'SELECT b.borehole_code, sl.layer_number, sl.soil_type, sl.depth_from_m, sl.depth_to_m,
-                    sl.spt_n_value, sl.bearing_capacity_kpa FROM soil_layers sl
+                'select' => 'SELECT COALESCE(b.source_borehole_id,b.borehole_code) AS borehole_code, sl.layer_number, sl.soil_type, sl.depth_from_m, sl.depth_to_m,
+                    COALESCE(sl.source_spt_text,CAST(sl.spt_n_value AS CHAR)) AS spt_n_value, sl.bearing_capacity_kpa FROM soil_layers sl
                     INNER JOIN boreholes b ON b.borehole_id=sl.borehole_id',
                 'count_source' => 'SELECT sl.soil_layer_id FROM soil_layers sl INNER JOIN boreholes b ON b.borehole_id=sl.borehole_id',
-                'search' => ['b.borehole_code', 'sl.soil_type'],
+                'search' => ['b.borehole_code', 'b.source_borehole_id', 'sl.soil_type'],
                 'conditions' => ['b.archived_at IS NULL'],
                 'sorts' => ['capacity' => 'sl.bearing_capacity_kpa', 'borehole' => 'b.borehole_code', 'created' => 'sl.created_at'],
                 'default_sort' => 'capacity', 'tie_breaker' => 'sl.soil_layer_id DESC',

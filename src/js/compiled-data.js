@@ -15,8 +15,7 @@
     };
 
     const initial = document.querySelector('#compiled-preview-dialog[data-initial-open]')
-        || document.querySelector('#compiled-new-dialog[data-initial-open], #compiled-rename-dialog[data-initial-open], #compiled-replace-dialog[data-initial-open]')
-        || document.querySelector('.compiled-detail-dialog[data-initial-open]');
+        || document.querySelector('.compiled-page dialog.compiled-dialog[data-initial-open]');
     dialogs.forEach((dialog) => {
         if (dialog.hasAttribute('data-initial-open')) dialog.removeAttribute('open');
         dialog.addEventListener('close', () => {

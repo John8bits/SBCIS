@@ -480,7 +480,7 @@ function old_raw(string $key, string $default = ''): string
                                 <tbody>
                                     <?php foreach ($recentBoreholes as $borehole): ?>
                                         <tr>
-                                            <td><strong><?= $escape($borehole['borehole_code']) ?></strong></td>
+                                            <td><strong><?= $escape($borehole['display_borehole_id']) ?></strong></td>
                                             <td><?= $escape(trim(($borehole['barangay_name'] ?: '') . ' ' . ($borehole['municipality_name'] ?: '')) ?: 'Not recorded') ?></td>
                                             <td><span class="badge<?= $borehole['boundary_status'] === 'outside' || $borehole['domain_warnings'] ? ' danger' : '' ?>"><?= $borehole['boundary_status'] === 'outside' ? 'Review: outside area' : ($borehole['domain_warnings'] ? 'Review: domain threshold' : 'Inside study area') ?></span></td>
                                             <td><?= $escape($borehole['borehole_depth_m']) ?> m</td>
