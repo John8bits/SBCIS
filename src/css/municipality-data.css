@@ -128,9 +128,20 @@
 }
 
 .municipality-tabs a.active {
+    position: relative;
     background: #e3f1e7;
-    box-shadow: inset 0 -2px #247a50;
     color: #155b3d
+}
+
+.municipality-tabs a.active::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background: #247a50;
+    border-radius: 0
 }
 
 .municipality-tabs a.active span {
