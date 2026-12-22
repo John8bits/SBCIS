@@ -85,6 +85,18 @@
   background: #dfe8e4;
 }
 
+/* Hide tile seams without additive blending brightening the overlaps. */
+#gisMap .leaflet-tile {
+  width: 257px !important;
+  height: 257px !important;
+  max-width: none !important;
+  max-height: none !important;
+  mix-blend-mode: normal !important;
+  outline: none !important;
+  border: 0;
+  padding: 0;
+}
+
 /* Live borehole records always sit above boundaries and interpolation. */
 .gis-borehole-marker {
   display: grid;

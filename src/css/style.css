@@ -87,19 +87,6 @@ img {
   max-width: 100%;
 }
 
-/* Hide tile seams without additive blending brightening the overlaps. */
-#heroMap .leaflet-tile,
-#gisMap .leaflet-tile {
-  width: 257px !important;
-  height: 257px !important;
-  max-width: none !important;
-  max-height: none !important;
-  mix-blend-mode: normal !important;
-  outline: none !important;
-  border: 0;
-  padding: 0;
-}
-
 a {
   color: inherit;
   text-decoration: none;
