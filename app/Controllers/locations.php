@@ -7,4 +7,4 @@ use App\Models\LocationDirectory;
 
 require_once __DIR__ . '/../../config/bootstrap.php';
 
-(new LocationController(new LocationDirectory()))->json($_SERVER['REQUEST_METHOD'] ?? 'GET');
+(new LocationController(new LocationDirectory()))->json($_SERVER['REQUEST_METHOD'] ?? 'GET', $_GET['part'] ?? null);

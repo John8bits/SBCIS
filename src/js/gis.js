@@ -33,6 +33,52 @@ document.addEventListener('DOMContentLoaded', async () => {
     const nativeImageryButton = document.querySelector('#gisNativeImagery');
     const fullscreenToggle = document.querySelector('#toggleFullscreen');
     const fullscreenTarget = document.querySelector('.admin-map-workspace') || workspace;
+    const compactTools = window.matchMedia('(max-width: 960px)');
+    const toolsButton = document.getElementById('toggleMapTools');
+    const tools = document.getElementById('gisMapTools');
+    const measureButton = document.getElementById('toggleMeasure');
+
+    function setToolsOpen(open, restoreFocus = false) {
+        toolsButton.setAttribute('aria-expanded', String(open));
+        tools.classList.toggle('is-open', open);
+        if (restoreFocus) toolsButton.focus({ preventScroll: true });
+    }
+
+    function syncToolbar() {
+        // Keep map data directly reachable on small screens and restore desktop order.
+        if (compactTools.matches) toolsButton.before(insightsToggle);
+        else measureButton.before(insightsToggle);
+        setToolsOpen(false);
+    }
+
+    syncToolbar();
+    compactTools.addEventListener('change', syncToolbar);
+    document.querySelector('[data-measure="close"]').addEventListener('click', () => {
+        if (compactTools.matches) toolsButton.focus({ preventScroll: true });
+    });
+    toolsButton.addEventListener('click', () => {
+        setToolsOpen(!tools.classList.contains('is-open'));
+    });
+    tools.addEventListener('click', event => {
+        if (compactTools.matches && event.target.closest('button') && tools.classList.contains('is-open')) {
+            const measuring = measureButton.getAttribute('aria-expanded') === 'true' && event.target.closest('button') === measureButton;
+            setToolsOpen(false, !measuring && tools.contains(document.activeElement));
+            if (measuring) document.getElementById('gisMeasureMode').focus({ preventScroll: true });
+        }
+    });
+    document.addEventListener('pointerdown', event => {
+        if (!tools.contains(event.target) && !toolsButton.contains(event.target)) setToolsOpen(false);
+    });
+    document.addEventListener('focusin', event => {
+        if (!tools.contains(event.target) && event.target !== toolsButton) setToolsOpen(false);
+    });
+    toolsButton.closest('.gis-toolbar').addEventListener('keydown', event => {
+        if (event.key === 'Escape' && tools.classList.contains('is-open')) {
+            event.stopPropagation();
+            setToolsOpen(false, true);
+        }
+    });
+
     let modalReturnFocus = null;
 
     function closeNavigation() {
@@ -211,17 +257,45 @@ document.addEventListener('DOMContentLoaded', async () => {
         ));
         L.control.scale({ imperial: false }).addTo(map);
 
-        const datasets = await Promise.all(['boundary', 'municipalities', 'barangays'].map(async name => {
-            const response = await fetch(`${window.SBCIS_MAP_BASE || '../'}src/qgis/southern_leyte_${name}.geojson`);
-            if (!response.ok) throw new Error(`Unable to load ${name} boundaries. Please retry.`);
-            const data = await response.json();
-            if (data.type !== 'FeatureCollection' || !data.features?.length) throw new Error(`The ${name} boundary file is empty or invalid.`);
-            return data;
-        }));
-        const [province, municipalities, barangays] = datasets;
-        const directoryResponse = await fetch((window.SBCIS_MAP_BASE || '../') + 'app/Controllers/locations.php');
-        if (!directoryResponse.ok) throw new Error('Location directory unavailable. Please retry.');
-        const directory = await directoryResponse.json();
+        const loadMapJson = async (url, isValid, errorMessage) => {
+            const validate = data => {
+                if (!isValid(data)) throw new Error('Invalid map data');
+                return data;
+            };
+            try {
+                const response = await fetch(url);
+                if (!response.ok) throw new Error('Boundary request failed');
+                return validate(await response.json());
+            } catch {
+                try {
+                    const partUrl = url + (url.includes('?') ? '&' : '?') + 'part=';
+                    const first = await fetch(partUrl + '0');
+                    const parts = Number(first.headers.get('X-SBCIS-JSON-Parts'));
+                    if (!first.ok || !Number.isInteger(parts) || parts < 1 || parts > 128) throw new Error('Invalid boundary response');
+                    const chunks = [atob(await first.text())];
+                    for (let part = 1; part < parts; part++) {
+                        const next = await fetch(partUrl + part);
+                        if (!next.ok) throw new Error('Boundary part unavailable');
+                        chunks.push(atob(await next.text()));
+                    }
+                    return validate(JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(
+                        Uint8Array.from(chunks.join(''), char => char.charCodeAt(0))
+                    )));
+                } catch {
+                    throw new Error(errorMessage);
+                }
+            }
+        };
+        const mapEndpoint = (window.SBCIS_MAP_BASE || '../') + 'app/Controllers/';
+        const [province, municipalities, barangays, directory] = await Promise.all([
+            ...['boundary', 'municipalities', 'barangays'].map(name => loadMapJson(
+                mapEndpoint + 'map_boundaries.php?name=' + name,
+                data => data?.type === 'FeatureCollection' && Array.isArray(data.features) && data.features.length > 0,
+                `Unable to load ${name} boundaries. Please retry.`
+            )),
+            loadMapJson(mapEndpoint + 'locations.php', data => Array.isArray(data?.municipalities) &&
+                Array.isArray(data.barangays), 'Location directory unavailable. Please retry.')
+        ]);
         const municipalitiesByCode = new Map(directory.municipalities.map(row => [row.code, row]));
         const barangaysByCode = new Map(directory.barangays.map(row => [row.code, row]));
         const municipalitiesByBoundary = new Map(directory.municipalities.filter(row => row.boundaryId).map(row => [row.boundaryId, row]));
@@ -422,7 +496,6 @@ document.addEventListener('DOMContentLoaded', async () => {
             const latitude = Number(borehole.latitude);
             const longitude = Number(borehole.longitude);
             if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return;
-            if (typeof map.setView === 'function') map.setView([latitude, longitude], 16);
             inspectBorehole(borehole);
         }
 
@@ -559,6 +632,37 @@ document.addEventListener('DOMContentLoaded', async () => {
             });
         }
 
+        let selectedBoreholeId;
+
+        function openMapPin(record, records) {
+            if (distanceMeasure?.handleBoreholeClick(record)) return;
+            const position = locationOf(record);
+            const targetZoom = (satelliteActive ? satelliteTiles : streetTiles).options.maxNativeZoom;
+            const centered = map.getZoom() === targetZoom && map.getCenter().equals(position, 0.0001);
+            if (selectedBoreholeId === record.borehole_id && centered) {
+                inspectBorehole(record, records);
+                return;
+            }
+
+            selectedBoreholeId = record.borehole_id;
+            map.stop();
+            renderMapMarkers();
+            const animate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            map.setView(position, targetZoom, { animate, duration: 0.45 });
+        }
+
+        function boreholeSites() {
+            const sites = new Map();
+            for (const record of boreholes) {
+                const position = locationOf(record);
+                if (!position.every(Number.isFinite)) continue;
+                const key = position.join(',');
+                if (!sites.has(key)) sites.set(key, { position, records: [] });
+                sites.get(key).records.push(record);
+            }
+            return sites.values();
+        }
+
         function renderMapMarkers() {
             const zoom = map.getZoom();
             if (!Number.isFinite(zoom)) return;
@@ -566,43 +670,42 @@ document.addEventListener('DOMContentLoaded', async () => {
             barangayPane.style.opacity = overview ? '0.32' : '1';
             dataKey.hidden = !overview || !boreholes.length;
             boreholeLayer.clearLayers();
-            const groups = overview ? overviewGroups(zoom)
-                : boreholes.map(record => ({ position: locationOf(record), records: [record] }));
-            const spacing = overview && zoom >= 10 ? 52 : 42;
-            for (const { position, records, feature, type } of separateMarkers(groups, zoom, spacing)) {
+            const groups = overview
+                ? separateMarkers(overviewGroups(zoom), zoom, zoom >= 10 ? 52 : 42)
+                : boreholeSites();
+
+            for (const { position, records, feature, type } of groups) {
                 const count = records.length;
-                const first = records[0];
-                const single = !overview && count === 1;
-                const sameSite = records.every(record => Number(record.latitude) === Number(first.latitude) &&
-                    Number(record.longitude) === Number(first.longitude));
-                const canInspect = !feature && (zoom >= maximumMapZoom || (sameSite && !overview));
-                const name = feature && (type === 'barangay' ? feature.properties.NAME_3 : feature.properties.NAME_2);
-                const total = count + (count === 1 ? ' borehole' : ' boreholes');
-                const title = single ? (first.borehole_code || 'Borehole') + ': view soil record'
-                    : feature ? name + ': ' + total + ' available'
-                    : total + (canInspect ? ': choose a record' : ': zoom in');
-                const marker = L.marker(position, {
-                    pane: single ? 'markerPane' : 'availabilityPane',
-                    icon: single ? pinIcon : countIcon(count, overview),
+                const selected = records.find(record => record.borehole_id === selectedBoreholeId);
+                const record = selected || records[0];
+                const areaSummary = overview && count > 1;
+                const area = feature && (type === 'barangay' ? feature.properties.NAME_3 : feature.properties.NAME_2);
+                const title = areaSummary
+                    ? (area ? area + ': ' : '') + count + ' boreholes · zoom to area'
+                    : (count > 1 ? count + ' boreholes at this location' : record.borehole_code || 'Borehole') +
+                        (selected ? ': open record' : ': zoom to location');
+                const marker = L.marker(areaSummary ? position : locationOf(record), {
+                    pane: areaSummary ? 'availabilityPane' : 'markerPane',
+                    icon: count > 1 ? countIcon(count, overview) : pinIcon,
+                    zIndexOffset: selected && !overview ? 2000 : 0,
                     keyboard: true, riseOnHover: true, bubblingMouseEvents: false, title
                 }).addTo(boreholeLayer);
-                if (!single) marker.bindTooltip(title, { direction: 'top', offset: [0, -16] });
+                if (selected && !overview) marker.getElement()?.classList.add('sbc-pin-selected');
+                if (count > 1) marker.bindTooltip(title, { direction: 'top', offset: [0, -16] });
 
                 function activate() {
-                    if (canInspect) {
-                        if (distanceMeasure?.handleBoreholeClick(first)) return;
-                        inspectBorehole(first, records);
-                    } else if (feature && !distanceMeasure?.active) {
-                        selectBoundary(feature, type);
-                    } else {
+                    if (areaSummary) {
                         const bounds = L.latLngBounds(records.map(locationOf));
-                        const fitZoom = map.getBoundsZoom(bounds, false, [80, 80]);
-                        map.setView(bounds.getCenter(), Math.min(maximumMapZoom, zoom + 4, Math.max(zoom + 1, fitZoom)));
+                        const fitZoom = map.getBoundsZoom(bounds, false, [64, 144]);
+                        const targetZoom = Math.max(detailZoom, Math.min(detailZoom + 3, fitZoom));
+                        map.setView(bounds.getCenter(), targetZoom);
+                        return;
                     }
+                    openMapPin(record, records);
                 }
                 marker.on('click', activate);
                 marker.on('keydown', event => {
-                    if (['Enter', ' '].includes(event.originalEvent.key)) {
+                    if (event.originalEvent.key === ' ') {
                         event.originalEvent.preventDefault();
                         activate();
                     }
@@ -935,6 +1038,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
         search.addEventListener('input', () => renderSearch());
         const resetView = () => {
+            selectedBoreholeId = undefined;
             distanceMeasure?.close();
             if (window.SBCIS_INTERPOLATION_VIEWER?.visible) surfaceToggle.click();
             search.value = '';

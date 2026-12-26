@@ -1,3 +1,4 @@
+<link rel="stylesheet" href="<?= !empty($interpolationAdmin) ? '../../' : '../' ?>src/css/gis-controls.css?v=<?= filemtime(__DIR__ . '/../../src/css/gis-controls.css') ?>">
 <script>
   window.SBCIS_BEARING_CAPACITY_CLASSES = <?= json_encode(Config\InterpolationConfig::bearingCapacityClasses(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
   window.SBCIS_UNKNOWN_BEARING_CAPACITY = <?= json_encode(Config\InterpolationConfig::UNKNOWN_BEARING_CAPACITY, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
@@ -19,12 +20,17 @@
   <?php endif; ?>
   <div id="gisMap" tabindex="0" role="region" aria-label="Southern Leyte borehole and interpolation map"></div>
 
+  <div class="gis-toolbar" role="group" aria-label="Map controls">
   <button id="toggleExplorer" class="gis-panel-toggle gis-explorer-toggle" type="button" aria-expanded="false" aria-controls="gisExplorer">
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
     <span class="toggle-label">Locations</span>
   </button>
 
-  <div class="gis-map-actions" aria-label="Map controls">
+  <button id="toggleMapTools" class="gis-panel-toggle gis-tools-toggle" type="button" aria-controls="gisMapTools" aria-expanded="false">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"></path><circle cx="9" cy="7" r="2"></circle><circle cx="15" cy="17" r="2"></circle></svg>
+    <span>Tools</span>
+  </button>
+  <div class="gis-map-actions" id="gisMapTools" role="group" aria-label="Map tools">
     <button id="toggleBasemap" class="gis-panel-toggle gis-basemap-toggle" type="button" aria-label="Satellite basemap" aria-pressed="true" title="Switch to Street Map" disabled>
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="m12 4 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 17l9 5 9-5"></path></svg>
       <span>Satellite</span>
@@ -42,15 +48,16 @@
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M5 5h14v14H5zM8 9h8M8 12h8M8 15h5"></path></svg>
       <span>Map data</span>
     </button>
-    <button id="toggleMeasure" class="gis-panel-toggle gis-measure-toggle" type="button" aria-expanded="false" aria-controls="gisMeasurePanel" disabled>
+    <button id="toggleMeasure" class="gis-panel-toggle gis-measure-toggle" type="button" aria-expanded="false" aria-controls="gisMeasurePanel" aria-label="Measure distance" disabled>
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="m4 16 12-12 4 4L8 20zM8 12l2 2m2-6 2 2m2-6 2 2"></path></svg>
-      <span>Measure Distance</span>
+      <span>Measure</span>
     </button>
     <button id="toggleFullscreen" class="gis-panel-toggle gis-fullscreen-toggle" type="button" aria-label="View map fullscreen" aria-pressed="false">
       <svg class="gis-fullscreen-enter" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"></path></svg>
       <svg class="gis-fullscreen-exit" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M3 8h5V3M21 8h-5V3M3 16h5v5M21 16h-5v5"></path></svg>
       <span>Fullscreen</span>
     </button>
+  </div>
   </div>
   <p id="gisBasemapStatus" class="gis-basemap-status" role="status" hidden></p>
   <div id="gisImageryDetail" class="gis-imagery-detail" hidden>

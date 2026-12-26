@@ -104,7 +104,28 @@ final class SbcRepository
             }
         }
         $hole['workbook'] = $admin || !$hole['reports'] ? $this->workbookValues($id) : [];
+        try {
+            $hole['workbook_images'] = $this->query('SELECT p.image_id' . self::WORKBOOK_PICTURES .
+                ' ORDER BY p.source_row,p.image_id', [$id])->fetchAll(PDO::FETCH_COLUMN);
+        } catch (\PDOException $error) {
+            if (($error->errorInfo[1] ?? null) !== 1146) throw $error;
+            $hole['workbook_images'] = [];
+        }
         return $hole;
+    }
+
+    private const WORKBOOK_PICTURES = ' FROM municipality_workbook_images p
+        WHERE EXISTS (SELECT 1 FROM municipality_dataset_rows r
+            WHERE r.import_id=p.import_id AND (r.group_key=p.group_key OR JSON_CONTAINS(p.related_groups, JSON_QUOTE(r.group_key))) AND r.is_current=1
+                AND r.active_eligible=1 AND r.borehole_id=?)';
+
+    public function workbookImage(int $image, int $id, bool $admin): array
+    {
+        $this->member($id, $admin);
+        $row = $this->query('SELECT p.mime,p.image_bytes' . self::WORKBOOK_PICTURES . ' AND p.image_id=?',
+            [$id, $image])->fetch(PDO::FETCH_ASSOC);
+        if (!$row) throw new InvalidArgumentException('No image available.');
+        return $row;
     }
 
     public function image(int $page, bool $admin, ?int $id): array

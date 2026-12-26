@@ -119,6 +119,111 @@ try {
     $db->exec("UPDATE boreholes SET archived_at=NOW() WHERE borehole_id=$a");
     $reject(fn()=>$repo->forMap($a,false),'Archived borehole');
     $assert((int)$db->query('SELECT COUNT(*) FROM audit_log')->fetchColumn()>=7,'Missing audit entries');
+
+    $imageMigration = file_get_contents(dirname(__DIR__).'/database/municipality_workbook_images.sql');
+    [$createImages, $addSourceNo] = explode(';', $imageMigration, 3);
+    $db->exec($createImages);
+    if (!$db->query("SHOW COLUMNS FROM municipality_dataset_rows LIKE 'source_no'")->fetchColumn()) $db->exec($addSourceNo);
+    $photoFixture = (new MunicipalityWorkbook())->parseSheets([
+        'Bontoc' => [
+            MunicipalityWorkbook::HEADERS,
+            ['07','Bontoc','Beniton','Photo project A','BH-1','10.3730731','124.9234203','0.5-1.5','Clay','11','110',''],
+            ['','','','','','','','3','Sand','22','220','Second layer'],
+            ['09','','','','','','','','','','',''],
+            ['08','Bontoc','Beniton','Photo project B','BH-1','10.3731731','124.9234203','1.5','Sand','33','330',''],
+            ['10','Bontoc','Beniton','Photo project A','BH-2','10.3732731','124.9234203','1.5','Sand','33','330','']
+        ],
+        'Macrohon' => [MunicipalityWorkbook::HEADERS]
+    ]);
+    $photoFixture['retain_source_rows'] = true;
+    $groupKeys = array_keys($photoFixture['groups']);
+    $extraBytes = file_get_contents(dirname(__DIR__).'/src/images/logo.png');
+    $photoFixture['images'] = [
+        ['sheet'=>'Bontoc','group_key'=>$groupKeys[0],'source_row'=>1,'mime'=>'image/png','bytes'=>base64_encode($bytes),
+            'related_groups'=>[$groupKeys[2]]],
+        ['sheet'=>'Bontoc','group_key'=>$groupKeys[0],'source_row'=>2,'mime'=>'image/png','bytes'=>base64_encode($extraBytes)],
+        ['sheet'=>'Bontoc','group_key'=>$groupKeys[1],'source_row'=>3,'mime'=>'image/png','bytes'=>base64_encode($bytes)],
+        ['sheet'=>null,'group_key'=>hash('sha256','unassigned test picture'),'source_row'=>99,'mime'=>'image/png',
+            'bytes'=>base64_encode($bytes)],
+    ];
+    $apply($photoFixture,1);
+    [$first,$second] = $db->query("SELECT borehole_id FROM boreholes WHERE source_borehole_id='BH-1'
+        ORDER BY source_project")->fetchAll(PDO::FETCH_COLUMN);
+    $firstImages = $repo->forMap($first,false)['workbook_images'];
+    $secondImages = $repo->forMap($second,false)['workbook_images'];
+    $assert(count($firstImages)===2 && count($secondImages)===1 && !array_intersect($firstImages,$secondImages),
+        'Repeated labels shared a workbook picture or the additional page was lost');
+    $assert($repo->workbookImage($firstImages[0],$first,false)['image_bytes']===$bytes, 'Workbook picture load');
+    $reject(fn()=>$repo->workbookImage($secondImages[0],$first,false),'Workbook picture leaked across projects');
+    $sibling = (int) $db->query("SELECT borehole_id FROM boreholes WHERE source_borehole_id='BH-2'
+        AND source_project='Photo project A'")->fetchColumn();
+    $assert($repo->forMap($sibling,false)['workbook_images']===[$firstImages[0]] &&
+        $repo->workbookImage($firstImages[0],$sibling,false)['image_bytes']===$bytes,
+        'A shared project picture was missing on its covered sibling borehole');
+    $assert(!$repo->forMap($b,false)['workbook_images'], 'Missing workbook picture fallback data');
+
+    $export = tempnam(sys_get_temp_dir(), 'sbcis-test-export-');
+    require_once dirname(__DIR__).'/vendor/autoload.php';
+    $reader = new OpenSpout\Reader\XLSX\Reader();
+    try {
+        (new App\Services\MunicipalityDatasetService($db))->exportWorkbook($export);
+        $reader->open($export);
+        $tabs = $exported = [];
+        foreach ($reader->getSheetIterator() as $sheet) {
+            $tabs[] = $sheet->getName();
+            if ($sheet->getName() !== 'Bontoc') continue;
+            foreach ($sheet->getRowIterator() as $row) $exported[] = $row->toArray();
+        }
+        $assert($tabs === [...MunicipalityWorkbook::SHEETS, App\Services\MunicipalityWorkbookImages::ADDITIONAL_SHEET,
+            App\Services\MunicipalityWorkbookImages::REVIEW_SHEET] && $exported[0] === [
+            ...MunicipalityWorkbook::HEADERS, 'Image', MunicipalityWorkbook::BLOCK_COLUMN], 'Incorrect export tabs or headers');
+        foreach ($exported as $i => $row) {
+            if (($row[3] ?? '') === 'Photo project A') break;
+        }
+        $assert($row[0] === '07' && $row[7] === '0.5-1.5' && $exported[$i+1][7] === '3' &&
+            $exported[$i+1][9] === '22' && $exported[$i+1][11] === 'Second layer' &&
+            empty($exported[$i+1][4]), 'Excel depth continuation lost its source values or alignment');
+        $assert($exported[$i+2][0] === '09' && empty($exported[$i+2][7]),
+            'Excel export lost a source row without layer measurements');
+        $roundTrip = (new MunicipalityWorkbook())->parseFile($export);
+        $assigned = array_values(array_filter($roundTrip['images'], static fn(array $image): bool => $image['assigned']));
+        $unassigned = array_values(array_filter($roundTrip['images'], static fn(array $image): bool => !$image['assigned']));
+        $assert(count($assigned) === 4 && $assigned[0]['group_key'] !== $assigned[1]['group_key'],
+            'Embedded Excel pictures could not be matched to distinct borehole rows');
+        $assert($assigned[0]['group_key'] === $assigned[3]['group_key'] &&
+            base64_decode($assigned[3]['bytes'], true) === $extraBytes,
+            'The additional picture did not round-trip to its original borehole');
+        $assert(count($unassigned) === 1 && $unassigned[0]['source_row'] === 99 &&
+            base64_decode($unassigned[0]['bytes'], true) === $bytes, 'An unassigned picture or its source row was lost during export');
+        $page = (new App\Services\MunicipalityDatasetService($db))->page('Bontoc', 'Photo project B', 1, 25);
+        $assert(count($page['rows']) === 1 && array_column($page['rows'][0]['images'], 'image_id') === $secondImages,
+            'Municipality table selected a picture from the wrong borehole');
+    } finally {
+        $reader->close();
+        unlink($export);
+    }
+    $reordered = tempnam(sys_get_temp_dir(), 'sbcis-reordered-source-');
+    try {
+        $writer = new OpenSpout\Writer\XLSX\Writer();
+        $writer->openToFile($reordered);
+        $writer->getCurrentSheet()->setName('Contributor');
+        foreach ([MunicipalityWorkbook::HEADERS,
+            ['07','Sogod project 2','','','BH-1','10.393671','124.983460.','0:00-1:50','Clay','11','110',''],
+            ['','','','','','','','3.0','','22','220','Second layer'],
+            ['','','Other barangay','','','','','','','','','']
+        ] as $cells) $writer->addRow(OpenSpout\Common\Entity\Row::fromValues(array_reverse($cells)));
+        $writer->close();
+        $parsedReordered = (new MunicipalityWorkbook())->parseFile($reordered);
+        [$firstSource,$secondSource,$thirdSource] = $parsedReordered['rows'];
+        $assert($parsedReordered['retain_source_rows'] && $firstSource['sheet'] === 'Sogod' &&
+            $firstSource['project'] === 'Sogod project 2' && $firstSource['depth_raw'] === '0:00-1:50' &&
+            $firstSource['depth_to'] === 1.5 && $firstSource['longitude_raw'] === '124.983460.' &&
+            $secondSource['group_key'] === $firstSource['group_key'] && $secondSource['soil'] === '' &&
+            $thirdSource['latitude_raw'] === '' && $thirdSource['longitude_raw'] === '',
+            'Reordered columns, repairable formats, or source blanks were lost during import');
+    } finally {
+        unlink($reordered);
+    }
     echo "$checks isolated SBC scope, import, precision, privacy, audit and transaction checks passed.\n";
 } finally {
     if ($db->inTransaction()) $db->rollBack();

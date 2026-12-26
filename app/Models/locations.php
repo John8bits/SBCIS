@@ -6,7 +6,7 @@ function sbcis_location_key(string $name): string
     $name = preg_replace('/\([^)]*\)/u', '', $name);
     $name = preg_replace('/\bcity of\b|\bcity\b/iu', '', $name);
     $name = preg_replace('/\bpob\.?\b/iu', 'poblacion', $name);
-    $ascii = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $name);
+    $ascii = function_exists('iconv') ? iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $name) : false;
     return strtolower(preg_replace('/[^a-zA-Z0-9]/', '', $ascii === false ? $name : $ascii));
 }
 
@@ -62,12 +62,49 @@ function sbcis_locations(): array
 {
     static $catalogue;
     if ($catalogue !== null) return $catalogue;
-    $source = sbcis_location_source();
-    $municipalFeatures = json_decode(file_get_contents(__DIR__ . '/../../src/qgis/southern_leyte_municipalities.geojson'), true)['features'];
-    $barangayFeatures = json_decode(file_get_contents(__DIR__ . '/../../src/qgis/southern_leyte_barangays.geojson'), true)['features'];
+    $boundaryDirectory = dirname(__DIR__, 2) . '/src/qgis/';
+    return $catalogue = sbcis_build_locations(sbcis_location_source(),
+        sbcis_location_boundary_features($boundaryDirectory . 'southern_leyte_municipalities.geojson', 'municipalities'),
+        sbcis_location_boundary_features($boundaryDirectory . 'southern_leyte_barangays.geojson', 'barangays'));
+}
+
+function sbcis_location_boundary_features(string $path, ?string $dataset = null): array
+{
+    if ($dataset !== null) {
+        require_once __DIR__ . '/../Services/BoundaryData.php';
+        try {
+            $json = \App\Services\BoundaryData::read($dataset, dirname($path));
+        } catch (RuntimeException) {
+            $json = false;
+        }
+    } else {
+        $json = @file_get_contents($path);
+    }
+    if ($json !== false && str_starts_with($json, "\xEF\xBB\xBF")) $json = substr($json, 3);
+    $collection = $json === false ? null : json_decode($json, true);
+    if (!is_array($collection) || ($collection['type'] ?? null) !== 'FeatureCollection' ||
+        !is_array($collection['features'] ?? null)) {
+        error_log('Location directory: unavailable or invalid boundary file ' . basename($path));
+        return [];
+    }
+    return $collection['features'];
+}
+
+function sbcis_build_locations(array $source, array $municipalFeatures, array $barangayFeatures): array
+{
     $municipalIndex = []; $barangayIndex = [];
-    foreach ($municipalFeatures as $f) $municipalIndex[sbcis_location_key($f['properties']['NAME_2'])][] = $f['properties']['GID_2'];
-    foreach ($barangayFeatures as $f) $barangayIndex[$f['properties']['GID_2'] . ':' . sbcis_location_key($f['properties']['NAME_3'])][] = $f['properties']['GID_3'];
+    foreach ($municipalFeatures as $feature) {
+        $properties = $feature['properties'] ?? [];
+        if (!is_string($properties['NAME_2'] ?? null) || !is_string($properties['GID_2'] ?? null)) continue;
+        $municipalIndex[sbcis_location_key($properties['NAME_2'])][] = $properties['GID_2'];
+    }
+    foreach ($barangayFeatures as $feature) {
+        $properties = $feature['properties'] ?? [];
+        if (!is_string($properties['NAME_3'] ?? null) || !is_string($properties['GID_2'] ?? null) ||
+            !is_string($properties['GID_3'] ?? null)) continue;
+        $key = $properties['GID_2'] . ':' . sbcis_location_key($properties['NAME_3']);
+        $barangayIndex[$key][] = $properties['GID_3'];
+    }
     $municipalities = []; $parents = []; $barangays = [];
     foreach ($source['municipalities'] as $row) {
         $matches = $municipalIndex[sbcis_location_key($row['name'])] ?? [];
@@ -81,5 +118,5 @@ function sbcis_locations(): array
     }
     usort($municipalities, static fn($a, $b) => strnatcasecmp($a['name'], $b['name']));
     usort($barangays, static fn($a, $b) => strnatcasecmp($a['municipalityName'] . ' ' . $a['name'], $b['municipalityName'] . ' ' . $b['name']));
-    return $catalogue = ['source' => $source['source'], 'fetchedAt' => $source['fetchedAt'], 'status' => $source['status'] ?? 'cached', 'municipalities' => $municipalities, 'barangays' => $barangays];
+    return ['source' => $source['source'], 'fetchedAt' => $source['fetchedAt'], 'status' => $source['status'] ?? 'cached', 'municipalities' => $municipalities, 'barangays' => $barangays];
 }

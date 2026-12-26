@@ -1,0 +1,1530 @@
+﻿Category,Municipality sheet,Workbook row,Original sheet,Original row,Borehole ID,Column,Finding
+SBCIS merge review,Bontoc,6,Jemicah,22,BH-1,,Invalid or missing depth.; Bearing capacity is not recorded; this layer cannot contribute to SBC interpolation.
+SBCIS merge review,Bontoc,7,Jemicah,23,BH-1,,Invalid or missing depth.; Bearing capacity is not recorded; this layer cannot contribute to SBC interpolation.
+SBCIS merge review,Bontoc,8,Jemicah,24,BH-1,,Invalid or missing depth.; Bearing capacity is not recorded; this layer cannot contribute to SBC interpolation.
+SBCIS merge review,Bontoc,13,Jemicah,29,BH-2,,Invalid or missing depth.; Bearing capacity is not recorded; this layer cannot contribute to SBC interpolation.
+SBCIS merge review,Bontoc,14,Jemicah,30,BH-2,,Invalid or missing depth.; Bearing capacity is not recorded; this layer cannot contribute to SBC interpolation.
+SBCIS merge review,Bontoc,15,Jemicah,31,BH-2,,Invalid or missing depth.; Bearing capacity is not recorded; this layer cannot contribute to SBC interpolation.
+SBCIS merge review,Bontoc,20,Jemicah,36,BH-3,,Invalid or missing depth.; Bearing capacity is not recorded; this layer cannot contribute to SBC interpolation.
+SBCIS merge review,Bontoc,21,Jemicah,37,BH-3,,Invalid or missing depth.; Bearing capacity is not recorded; this layer cannot contribute to SBC interpolation.
+SBCIS merge review,Bontoc,22,Jemicah,38,BH-3,,Invalid or missing depth.; Bearing capacity is not recorded; this layer cannot contribute to SBC interpolation.
+SBCIS merge review,Bontoc,144,Jemicah,162,,,Missing borehole identity.; Invalid or missing depth.; Missing soil classification.; Bearing capacity is not recorded; this layer cannot contribute to SBC interpolation.
+SBCIS merge review,Bontoc,145,Jemicah,163,,,Missing borehole identity.; Invalid or missing depth.; Missing soil classification.; Bearing capacity is not recorded; this layer cannot contribute to SBC interpolation.
+SBCIS merge review,Maasin,112,Petalio,277,,,Missing borehole identity.; Invalid or missing depth.; Missing soil classification.; Bearing capacity is not recorded; this layer cannot contribute to SBC interpolation.
+SBCIS merge review,Maasin,127,Petalio,292,,,Missing borehole identity.; Invalid or missing depth.; Missing soil classification.; Bearing capacity is not recorded; this layer cannot contribute to SBC interpolation.
+SBCIS merge review,Maasin,149,Petalio,315,BH-2,,Invalid or missing depth.; Missing soil classification.; Bearing capacity is not recorded; this layer cannot contribute to SBC interpolation.
+SBCIS merge review,Maasin,170,Petalio,336,,,Missing borehole identity.; Invalid or missing depth.; Missing soil classification.; Bearing capacity is not recorded; this layer cannot contribute to SBC interpolation.
+SBCIS merge review,Tomas Oppus,65,Petalio,220,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Tomas Oppus,66,Petalio,221,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Tomas Oppus,67,Petalio,222,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Tomas Oppus,68,Petalio,223,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Tomas Oppus,69,Petalio,224,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Tomas Oppus,70,Petalio,225,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Tomas Oppus,71,Petalio,226,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Tomas Oppus,72,Petalio,227,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Tomas Oppus,73,Petalio,228,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Tomas Oppus,74,Petalio,229,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Tomas Oppus,75,Petalio,230,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Tomas Oppus,76,Petalio,231,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Tomas Oppus,77,Petalio,232,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Tomas Oppus,78,Petalio,233,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Sogod,63,Petalio,139,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Sogod,64,Petalio,140,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Sogod,65,Petalio,141,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Sogod,66,Petalio,142,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Sogod,67,Petalio,143,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Sogod,68,Petalio,144,BH-2,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Sogod,69,Petalio,145,BH-2,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Sogod,70,Petalio,146,BH-2,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Sogod,71,Petalio,147,BH-2,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Sogod,72,Petalio,148,BH-2,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Sogod,73,Petalio,149,BH-3,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Sogod,74,Petalio,150,BH-3,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Sogod,75,Petalio,151,BH-3,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Sogod,76,Petalio,152,BH-3,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Sogod,77,Petalio,153,BH-3,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Sogod,78,Petalio,341,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Sogod,79,Petalio,342,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Sogod,80,Petalio,343,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Sogod,81,Petalio,344,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Sogod,82,Petalio,345,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Sogod,83,Petalio,346,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Sogod,84,Petalio,347,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Sogod,85,Petalio,348,BH-2,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Sogod,86,Petalio,349,BH-2,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Sogod,87,Petalio,350,BH-2,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Sogod,88,Petalio,351,BH-2,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Sogod,89,Petalio,352,BH-2,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Sogod,90,Petalio,353,BH-2,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Sogod,91,Petalio,354,BH-2,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Sogod,92,Petalio,355,BH-3,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Sogod,93,Petalio,356,BH-3,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Sogod,94,Petalio,357,BH-3,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Sogod,95,Petalio,358,BH-3,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Sogod,96,Petalio,359,BH-3,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Sogod,97,Petalio,360,BH-3,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Sogod,98,Petalio,361,BH-3,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Libagon,44,Jemicah,377,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Libagon,45,Jemicah,378,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Libagon,46,Jemicah,379,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Libagon,47,Jemicah,380,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Libagon,48,Jemicah,381,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Libagon,49,Jemicah,382,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Libagon,50,Jemicah,383,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Libagon,51,Jemicah,384,BH-2,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Libagon,52,Jemicah,385,BH-2,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Libagon,53,Jemicah,386,BH-2,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Libagon,54,Jemicah,387,BH-2,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Libagon,55,Jemicah,388,BH-2,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Libagon,56,Jemicah,389,BH-2,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Libagon,57,Jemicah,390,BH-2,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Libagon,58,Junel,247,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Libagon,59,Junel,248,BH-2,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Saint Bernard,5,Joana,5,BH-2,,The upload would replace verified coordinates with unverified coordinates.
+SBCIS merge review,Saint Bernard,6,Joana,6,BH-2,,The upload would replace verified coordinates with unverified coordinates.
+SBCIS merge review,Saint Bernard,7,Joana,7,BH-2,,The upload would replace verified coordinates with unverified coordinates.
+SBCIS merge review,Saint Bernard,8,Joana,8,BH-3,,The upload would replace verified coordinates with unverified coordinates.
+SBCIS merge review,Saint Bernard,9,Joana,9,BH-3,,The upload would replace verified coordinates with unverified coordinates.
+SBCIS merge review,Saint Bernard,10,Joana,10,BH-3,,The upload would replace verified coordinates with unverified coordinates.
+SBCIS merge review,Saint Bernard,38,Joana,38,BH-1,,Missing soil classification.
+SBCIS merge review,Saint Bernard,39,Joana,39,BH-1,,Missing soil classification.
+SBCIS merge review,Saint Bernard,45,Joana,45,BH-2,,Missing soil classification.
+SBCIS merge review,Saint Bernard,46,Joana,46,BH-2,,Missing soil classification.
+SBCIS merge review,Saint Bernard,52,Joana,52,BH-3,,Missing soil classification.
+SBCIS merge review,Saint Bernard,53,Joana,53,BH-3,,Missing soil classification.
+SBCIS merge review,Saint Bernard,56,Joana,56,BH-1,,Invalid or missing depth.
+SBCIS merge review,Saint Bernard,58,Joana,58,BH-2,,Invalid or missing depth.
+SBCIS merge review,Saint Bernard,59,Joana,59,BH-2,,Invalid or missing depth.
+SBCIS merge review,Saint Bernard,93,Joana,93,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Saint Bernard,94,Joana,94,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Saint Bernard,95,Joana,95,BH-1,,Missing soil classification.
+SBCIS merge review,Saint Bernard,96,Joana,96,BH-1,,Missing soil classification.
+SBCIS merge review,Saint Bernard,97,Joana,97,BH-1,,Missing soil classification.
+SBCIS merge review,Saint Bernard,98,Joana,98,BH-1,,Missing soil classification.
+SBCIS merge review,Saint Bernard,99,Joana,99,BH-1,,Missing soil classification.
+SBCIS merge review,Saint Bernard,100,Joana,100,BH-2,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Saint Bernard,101,Joana,101,BH-2,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Saint Bernard,102,Joana,102,BH-2,,Missing soil classification.
+SBCIS merge review,Saint Bernard,103,Joana,103,BH-2,,Missing soil classification.
+SBCIS merge review,Saint Bernard,104,Joana,104,BH-2,,Missing soil classification.
+SBCIS merge review,Saint Bernard,105,Joana,105,BH-2,,Missing soil classification.
+SBCIS merge review,Saint Bernard,106,Joana,106,BH-2,,Missing soil classification.
+SBCIS merge review,Saint Bernard,107,Joana,107,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Saint Bernard,108,Joana,108,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Saint Bernard,109,Joana,109,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Saint Bernard,110,Joana,110,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Saint Bernard,111,Joana,111,BH-2,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Saint Bernard,112,Joana,112,BH-2,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Saint Bernard,113,Joana,113,BH-2,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Saint Bernard,114,Joana,114,BH-2,,Borehole or depth interval matches more than one record.
+SBCIS merge review,San Juan,3,Joana,165,BH-2,,The upload would replace verified coordinates with unverified coordinates.
+SBCIS merge review,San Juan,4,Joana,166,BH-3,,The upload would replace verified coordinates with unverified coordinates.
+SBCIS merge review,Hinunangan,95,Junel,59,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Hinunangan,96,Junel,60,BH-2,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Hinunangan,97,Junel,61,BH-3,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Hinunangan,98,Junel,206,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Hinunangan,99,Junel,207,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Hinunangan,100,Junel,208,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Hinunangan,101,Junel,209,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Hinunangan,102,Junel,210,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Hinunangan,103,Junel,211,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Hinunangan,104,Junel,212,BH-1,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Hinunangan,105,Junel,213,BH-2,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Hinunangan,106,Junel,214,BH-2,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Hinunangan,107,Junel,215,BH-2,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Hinunangan,108,Junel,216,BH-2,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Hinunangan,109,Junel,217,BH-2,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Hinunangan,110,Junel,218,BH-2,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Hinunangan,111,Junel,219,BH-2,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Hinunangan,112,Junel,220,BH-3,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Hinunangan,113,Junel,221,BH-3,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Hinunangan,114,Junel,222,BH-3,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Hinunangan,115,Junel,223,BH-3,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Hinunangan,116,Junel,224,BH-3,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Hinunangan,117,Junel,225,BH-3,,Borehole or depth interval matches more than one record.
+SBCIS merge review,Hinunangan,118,Junel,226,BH-3,,Borehole or depth interval matches more than one record.
+SBCIS merge review,San Ricardo,12,Joana,188,BH-1,,Invalid or missing depth.
+SBCIS merge review,San Ricardo,13,Joana,189,BH-1,,Invalid or missing depth.
+SBCIS merge review,San Ricardo,14,Joana,190,BH-1,,Invalid or missing depth.
+SBCIS merge review,San Ricardo,15,Joana,191,BH-1,,Invalid or missing depth.
+SBCIS merge review,Liloan,82,Chloe,82,BH-1,,The upload would replace verified coordinates with unverified coordinates.
+SBCIS merge review,Liloan,83,Chloe,83,BH-1,,The upload would replace verified coordinates with unverified coordinates.
+SBCIS merge review,Liloan,84,Chloe,84,BH-1,,The upload would replace verified coordinates with unverified coordinates.
+SBCIS merge review,Liloan,85,Chloe,85,BH-1,,The upload would replace verified coordinates with unverified coordinates.
+SBCIS merge review,Liloan,86,Chloe,86,BH-1,,The upload would replace verified coordinates with unverified coordinates.
+SBCIS merge review,Liloan,87,Chloe,87,BH-1,,The upload would replace verified coordinates with unverified coordinates.
+SBCIS merge review,Liloan,88,Chloe,88,BH-1,,The upload would replace verified coordinates with unverified coordinates.
+SBCIS merge review,San Francisco,2,Junel,251,BH-1,,Missing barangay.
+SBCIS merge review,San Francisco,3,Junel,252,BH-1,,Missing barangay.
+SBCIS merge review,San Francisco,4,Junel,253,BH-1,,Missing barangay.
+SBCIS merge review,San Francisco,5,Junel,254,BH-1,,Missing barangay.
+SBCIS merge review,San Francisco,6,Junel,255,BH-1,,Missing barangay.
+SBCIS merge review,San Francisco,7,Junel,256,BH-1,,Missing barangay.
+SBCIS merge review,San Francisco,8,Junel,257,BH-1,,Missing barangay.
+SBCIS merge review,San Francisco,9,Junel,258,BH-2,,Missing barangay.
+SBCIS merge review,San Francisco,10,Junel,259,BH-2,,Missing barangay.
+SBCIS merge review,San Francisco,11,Junel,260,BH-2,,Missing barangay.
+SBCIS merge review,San Francisco,12,Junel,261,BH-2,,Missing barangay.
+SBCIS merge review,San Francisco,13,Junel,262,BH-2,,Missing barangay.
+SBCIS merge review,San Francisco,14,Junel,263,BH-2,,Missing barangay.
+SBCIS merge review,San Francisco,15,Junel,264,BH-2,,Missing barangay.
+SBCIS merge review,San Francisco,16,Junel,265,BH-3,,Missing barangay.
+SBCIS merge review,San Francisco,17,Junel,266,BH-3,,Missing barangay.
+SBCIS merge review,San Francisco,18,Junel,267,BH-3,,Missing barangay.
+SBCIS merge review,San Francisco,19,Junel,268,BH-3,,Missing barangay.
+SBCIS merge review,San Francisco,20,Junel,269,BH-3,,Missing barangay.
+SBCIS merge review,San Francisco,21,Junel,270,BH-3,,Missing barangay.
+SBCIS merge review,San Francisco,22,Junel,271,BH-3,,Missing barangay.
+SBCIS merge review,San Francisco,34,Joana,132,BH-1,,Invalid or missing depth.
+SBCIS merge review,San Francisco,40,Joana,138,BH-2,,Invalid or missing depth.
+GIS review,Bontoc,146,Jemicah,391,BH-1,F:G,"Invalid coordinates (10.38472, 12.91669)."
+GIS review,Bontoc,178,Junel,35,BH-2,F:G,"Missing coordinates (, )."
+GIS review,Bontoc,181,Junel,38,BH-3,F:G,"Missing coordinates (, )."
+GIS review,Malitbog,72,Chloe,509,BH-1,F:G,"Invalid coordinates (10.198780, 124.981908)."
+GIS review,Malitbog,79,Chloe,516,BH-2,F:G,"Invalid coordinates (10.198760, 124.981861)."
+GIS review,Malitbog,103,Junel,26,BH-2,F:G,"Missing coordinates (, )."
+GIS review,Malitbog,106,Junel,29,BH-3,F:G,"Missing coordinates (, )."
+GIS review,Maasin,2,Junel,122,BH-1,F:G,"Suspicious coordinates (10.310056, 124.976751)."
+GIS review,Maasin,23,Junel,143,BH-2,F:G,"Suspicious coordinates (10.310079, 124.976535)."
+GIS review,Maasin,171,Petalio,363,BH-1,F:G,"Suspicious coordinates (10.310056, 124.976751)."
+GIS review,Maasin,192,Petalio,384,BH-2,F:G,"Suspicious coordinates (10.310079, 124.976535)."
+GIS review,Padre Burgos,37,Junel,62,BH-1,F:G,"Invalid coordinates (10.075087, 10.075087)."
+GIS review,Sogod,2,Junel,2,BH-1,F:G,"Invalid coordinates (10.4119444444, 125.9905555556)."
+GIS review,Sogod,3,Junel,3,BH-2,F:G,"Missing coordinates (, )."
+GIS review,Sogod,4,Junel,4,BH-3,F:G,"Missing coordinates (, )."
+GIS review,Sogod,50,Petalio,126,BH-2,F:G,"Missing coordinates (, )."
+GIS review,Sogod,53,Petalio,129,BH-3,F:G,"Missing coordinates (, )."
+GIS review,Sogod,85,Petalio,348,BH-2,F:G,"Invalid coordinates (10..393106, 124.983902)."
+GIS review,Saint Bernard,5,Joana,5,BH-2,F:G,"Invalid coordinates (11.341632, 125.116266)."
+GIS review,Saint Bernard,8,Joana,8,BH-3,F:G,"Invalid coordinates (12.341632, 125.11628)."
+GIS review,Saint Bernard,31,Joana,31,BH-1,F:G,"Invalid coordinates (14.741902, 121.167838)."
+GIS review,San Juan,3,Joana,165,BH-2,F:G,"Missing coordinates (, )."
+GIS review,San Juan,4,Joana,166,BH-3,F:G,"Missing coordinates (, )."
+GIS review,Hinunangan,96,Junel,60,BH-2,F:G,"Missing coordinates (, )."
+GIS review,Hinunangan,97,Junel,61,BH-3,F:G,"Missing coordinates (, )."
+GIS review,Silago,5,Junel,8,BH-2,F:G,"Missing coordinates (, )."
+GIS review,Silago,8,Junel,11,BH-3,F:G,"Missing coordinates (, )."
+GIS review,San Ricardo,5,Joana,181,BH-2,F:G,"Invalid coordinates (9.919993, 125.219954)."
+GIS review,Liloan,82,Chloe,82,BH-1,F:G,"Invalid coordinates (10.2044444444, 125.0938888889)."
+GIS review,Pintuyan,2,Chloe,572,BH-1,F:G,"Invalid coordinates (9.938802, 125.150486)."
+GIS review,Pintuyan,19,Junel,44,BH-2,F:G,"Missing coordinates (, )."
+GIS review,Pintuyan,22,Junel,47,BH-3,F:G,"Missing coordinates (, )."
+GIS review,Pintuyan,28,Junel,53,BH-2,F:G,"Missing coordinates (, )."
+GIS review,Pintuyan,31,Junel,56,BH-3,F:G,"Missing coordinates (, )."
+GIS review,San Francisco,26,Joana,124,BH-2,F:G,"Missing coordinates (, )."
+GIS review,San Francisco,29,Joana,127,BH-3,F:G,"Missing coordinates (, )."
+SBC missing,Bontoc,2,Jemicah,18,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,3,Jemicah,19,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,4,Jemicah,20,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,5,Jemicah,21,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,6,Jemicah,22,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,7,Jemicah,23,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,8,Jemicah,24,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,9,Jemicah,25,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,10,Jemicah,26,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,11,Jemicah,27,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,12,Jemicah,28,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,13,Jemicah,29,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,14,Jemicah,30,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,15,Jemicah,31,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,16,Jemicah,32,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,17,Jemicah,33,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,18,Jemicah,34,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,19,Jemicah,35,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,20,Jemicah,36,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,21,Jemicah,37,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,22,Jemicah,38,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,23,Jemicah,39,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,24,Jemicah,40,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,25,Jemicah,41,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,26,Jemicah,42,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,27,Jemicah,43,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,28,Jemicah,44,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,29,Jemicah,45,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,30,Jemicah,46,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,31,Jemicah,47,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,32,Jemicah,48,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,33,Jemicah,49,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,34,Jemicah,50,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,35,Jemicah,51,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,36,Jemicah,52,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,37,Jemicah,53,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,38,Jemicah,54,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,39,Jemicah,55,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,40,Jemicah,56,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,41,Jemicah,57,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,42,Jemicah,58,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,43,Jemicah,59,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,44,Jemicah,60,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,45,Jemicah,61,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,46,Jemicah,62,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,47,Jemicah,63,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,48,Jemicah,64,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,49,Jemicah,65,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,50,Jemicah,66,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,51,Jemicah,67,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,52,Jemicah,68,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,53,Jemicah,69,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,54,Jemicah,70,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,55,Jemicah,71,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,56,Jemicah,72,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,57,Jemicah,73,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,58,Jemicah,74,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,59,Jemicah,75,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,60,Jemicah,76,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,61,Jemicah,77,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,62,Jemicah,78,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,63,Jemicah,79,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,64,Jemicah,80,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,65,Jemicah,81,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,66,Jemicah,82,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,67,Jemicah,83,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,68,Jemicah,84,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,69,Jemicah,85,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,70,Jemicah,86,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,71,Jemicah,87,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,72,Jemicah,88,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,73,Jemicah,89,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,74,Jemicah,90,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,75,Jemicah,91,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,76,Jemicah,92,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,77,Jemicah,93,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,78,Jemicah,94,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,79,Jemicah,95,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,80,Jemicah,96,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,81,Jemicah,97,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,82,Jemicah,98,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,83,Jemicah,99,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,84,Jemicah,100,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,85,Jemicah,101,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,86,Jemicah,102,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,87,Jemicah,103,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,88,Jemicah,104,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,89,Jemicah,105,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,90,Jemicah,106,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,91,Jemicah,107,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,92,Jemicah,108,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,93,Jemicah,109,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,94,Jemicah,110,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,95,Jemicah,111,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,96,Jemicah,112,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,97,Jemicah,113,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,98,Jemicah,114,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,99,Jemicah,115,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,100,Jemicah,116,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,101,Jemicah,117,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,102,Jemicah,118,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,103,Jemicah,119,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,104,Jemicah,120,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,105,Jemicah,121,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,106,Jemicah,122,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,107,Jemicah,123,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,108,Jemicah,124,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,109,Jemicah,125,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,110,Jemicah,126,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,111,Jemicah,127,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,112,Jemicah,128,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,113,Jemicah,129,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,114,Jemicah,130,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,115,Jemicah,131,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,116,Jemicah,132,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,117,Jemicah,133,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,118,Jemicah,134,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,119,Jemicah,135,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,120,Jemicah,136,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,121,Jemicah,137,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,122,Jemicah,138,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,123,Jemicah,139,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,124,Jemicah,140,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,125,Jemicah,141,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,126,Jemicah,142,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,127,Jemicah,143,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,128,Jemicah,144,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,129,Jemicah,145,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,130,Jemicah,146,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,131,Jemicah,147,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,132,Jemicah,148,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,133,Jemicah,149,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,134,Jemicah,150,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,135,Jemicah,151,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,136,Jemicah,152,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,137,Jemicah,153,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,138,Jemicah,154,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,139,Jemicah,155,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,140,Jemicah,156,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,141,Jemicah,157,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,142,Jemicah,158,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,143,Jemicah,159,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,144,Jemicah,162,,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,145,Jemicah,163,,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,147,Jemicah,392,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,148,Jemicah,393,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,150,Jemicah,395,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,151,Jemicah,396,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,152,Jemicah,397,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,153,Jemicah,398,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,154,Jemicah,399,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,155,Jemicah,400,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,156,Jemicah,401,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Bontoc,159,Jemicah,404,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,2,Chloe,208,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,3,Chloe,209,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,4,Chloe,210,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,5,Chloe,211,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,6,Chloe,212,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,7,Chloe,213,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,8,Chloe,214,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,9,Chloe,215,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,10,Chloe,216,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,11,Chloe,217,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,12,Chloe,218,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,13,Chloe,219,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,14,Chloe,220,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,15,Chloe,221,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,16,Chloe,222,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,17,Chloe,223,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,18,Chloe,224,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,19,Chloe,225,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,20,Chloe,226,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,21,Chloe,227,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,22,Chloe,228,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,23,Chloe,229,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,24,Chloe,230,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,25,Chloe,231,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,26,Chloe,232,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,27,Chloe,233,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,28,Chloe,234,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,29,Chloe,235,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,30,Chloe,236,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,31,Chloe,237,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,32,Chloe,238,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,33,Chloe,239,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,34,Chloe,240,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,35,Chloe,241,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,36,Chloe,242,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,37,Chloe,243,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,38,Chloe,244,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,39,Chloe,245,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,40,Chloe,246,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,41,Chloe,247,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,42,Chloe,248,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,43,Chloe,249,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,44,Chloe,250,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,45,Chloe,251,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,46,Chloe,252,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,47,Chloe,253,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,48,Chloe,254,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,49,Chloe,255,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,50,Chloe,256,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,51,Chloe,257,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,52,Chloe,258,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,53,Chloe,259,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,54,Chloe,260,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,55,Chloe,261,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,56,Chloe,262,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,57,Chloe,263,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,58,Chloe,264,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,59,Chloe,265,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,60,Chloe,266,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,61,Chloe,267,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,62,Chloe,268,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,63,Chloe,269,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,64,Chloe,270,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,65,Chloe,271,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,66,Chloe,272,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,67,Chloe,273,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,68,Chloe,274,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,69,Chloe,275,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,70,Chloe,276,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,71,Chloe,277,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,72,Chloe,278,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,73,Chloe,279,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,74,Chloe,280,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,75,Chloe,281,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,76,Chloe,282,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,77,Chloe,283,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,78,Chloe,284,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,79,Chloe,285,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,80,Chloe,286,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,81,Chloe,287,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,82,Chloe,288,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,83,Chloe,289,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,84,Chloe,290,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,85,Chloe,291,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,86,Chloe,292,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,87,Chloe,293,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,88,Chloe,294,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,89,Chloe,295,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,90,Chloe,296,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,91,Chloe,297,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,92,Chloe,298,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,93,Chloe,299,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,94,Chloe,300,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,95,Chloe,301,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,96,Chloe,302,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,97,Chloe,303,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,98,Chloe,304,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,99,Chloe,305,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,100,Chloe,306,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,101,Chloe,307,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,102,Chloe,308,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,103,Chloe,309,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,104,Chloe,310,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,105,Chloe,311,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,106,Chloe,312,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,107,Chloe,313,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,108,Chloe,314,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,109,Chloe,315,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,110,Chloe,316,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,111,Chloe,317,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,112,Chloe,318,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,113,Chloe,319,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,114,Chloe,320,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,115,Chloe,321,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,116,Chloe,322,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,117,Chloe,323,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,118,Chloe,324,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,119,Chloe,325,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,120,Chloe,326,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,121,Chloe,327,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,122,Chloe,328,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,123,Chloe,329,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,124,Chloe,330,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,125,Chloe,331,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,126,Chloe,332,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,127,Chloe,333,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,128,Chloe,334,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,129,Chloe,335,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,130,Chloe,336,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,131,Chloe,337,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,132,Chloe,338,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,133,Chloe,339,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,134,Chloe,340,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,135,Chloe,341,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,136,Chloe,342,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,137,Chloe,343,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,138,Chloe,344,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,139,Chloe,345,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,140,Chloe,346,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,141,Chloe,347,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,142,Chloe,348,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,143,Chloe,349,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,144,Chloe,350,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,145,Chloe,351,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,146,Chloe,352,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,147,Chloe,353,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,148,Chloe,354,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,149,Chloe,355,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,150,Chloe,356,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,151,Chloe,357,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,152,Chloe,358,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,153,Chloe,359,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,154,Chloe,360,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,155,Chloe,361,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,156,Chloe,362,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,157,Chloe,363,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,158,Chloe,364,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,159,Chloe,365,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,160,Chloe,366,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,161,Chloe,367,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,162,Chloe,368,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,163,Chloe,369,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,164,Chloe,370,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,165,Chloe,371,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,166,Chloe,372,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,167,Chloe,373,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,168,Chloe,374,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,169,Chloe,375,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,170,Chloe,376,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,171,Chloe,377,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,172,Chloe,378,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,173,Chloe,379,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,174,Chloe,380,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,175,Chloe,381,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,176,Chloe,382,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,177,Chloe,383,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,178,Chloe,384,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,179,Chloe,385,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,180,Chloe,386,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,181,Chloe,387,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,182,Chloe,388,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,183,Chloe,389,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,184,Chloe,390,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,185,Chloe,391,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,186,Chloe,392,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,187,Chloe,393,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,188,Chloe,394,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,189,Chloe,395,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,190,Chloe,396,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,191,Chloe,397,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,192,Chloe,398,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,193,Chloe,399,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,194,Chloe,400,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,195,Chloe,401,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,196,Chloe,402,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,197,Chloe,403,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,198,Chloe,404,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,199,Chloe,405,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,200,Chloe,406,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,201,Chloe,407,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,202,Chloe,408,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,203,Chloe,409,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,204,Chloe,410,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,205,Chloe,411,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,206,Chloe,412,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,207,Chloe,413,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,208,Chloe,414,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,209,Chloe,415,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,210,Chloe,416,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,211,Chloe,417,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,212,Chloe,418,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,213,Chloe,419,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,214,Chloe,420,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,215,Chloe,421,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,216,Chloe,422,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,217,Chloe,423,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,218,Chloe,424,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,219,Chloe,425,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,220,Chloe,426,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,221,Chloe,427,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,222,Chloe,428,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,223,Chloe,429,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,224,Chloe,430,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,225,Chloe,431,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,226,Chloe,432,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,227,Chloe,433,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,228,Chloe,434,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,229,Chloe,435,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,230,Chloe,436,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,231,Chloe,437,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Macrohon,232,Chloe,438,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,2,Chloe,439,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,3,Chloe,440,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,4,Chloe,441,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,5,Chloe,442,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,6,Chloe,443,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,7,Chloe,444,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,8,Chloe,445,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,9,Chloe,446,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,10,Chloe,447,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,11,Chloe,448,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,12,Chloe,449,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,13,Chloe,450,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,14,Chloe,451,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,15,Chloe,452,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,16,Chloe,453,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,17,Chloe,454,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,18,Chloe,455,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,19,Chloe,456,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,20,Chloe,457,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,21,Chloe,458,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,22,Chloe,459,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,23,Chloe,460,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,24,Chloe,461,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,25,Chloe,462,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,26,Chloe,463,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,27,Chloe,464,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,28,Chloe,465,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,29,Chloe,466,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,30,Chloe,467,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,31,Chloe,468,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,32,Chloe,469,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,33,Chloe,470,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,34,Chloe,471,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,35,Chloe,472,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,36,Chloe,473,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,37,Chloe,474,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,38,Chloe,475,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,39,Chloe,476,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,40,Chloe,477,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,41,Chloe,478,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,42,Chloe,479,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,43,Chloe,480,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,44,Chloe,481,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,45,Chloe,482,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,46,Chloe,483,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,47,Chloe,484,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,48,Chloe,485,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,49,Chloe,486,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,50,Chloe,487,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,51,Chloe,488,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,52,Chloe,489,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,53,Chloe,490,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,54,Chloe,491,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,55,Chloe,492,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,56,Chloe,493,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,57,Chloe,494,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,58,Chloe,495,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,59,Chloe,496,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,60,Chloe,497,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,61,Chloe,498,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,62,Chloe,499,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,63,Chloe,500,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,64,Chloe,501,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,65,Chloe,502,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,66,Chloe,503,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,67,Chloe,504,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,68,Chloe,505,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,69,Chloe,506,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,70,Chloe,507,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,71,Chloe,508,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,72,Chloe,509,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,73,Chloe,510,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,74,Chloe,511,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,75,Chloe,512,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,76,Chloe,513,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,77,Chloe,514,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,78,Chloe,515,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,79,Chloe,516,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,80,Chloe,517,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,81,Chloe,518,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,82,Chloe,519,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,83,Chloe,520,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,84,Chloe,521,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,85,Chloe,522,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,86,Chloe,523,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,87,Chloe,524,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,88,Chloe,525,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,89,Chloe,526,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,90,Chloe,527,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,91,Chloe,528,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,92,Chloe,529,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,93,Chloe,530,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,94,Chloe,531,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,95,Chloe,532,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,96,Chloe,533,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,97,Chloe,534,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,98,Chloe,535,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Malitbog,99,Chloe,536,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,98,Petalio,263,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,99,Petalio,264,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,100,Petalio,265,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,101,Petalio,266,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,102,Petalio,267,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,103,Petalio,268,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,104,Petalio,269,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,105,Petalio,270,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,106,Petalio,271,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,107,Petalio,272,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,108,Petalio,273,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,109,Petalio,274,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,110,Petalio,275,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,111,Petalio,276,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,112,Petalio,277,,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,113,Petalio,278,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,114,Petalio,279,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,115,Petalio,280,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,116,Petalio,281,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,117,Petalio,282,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,118,Petalio,283,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,119,Petalio,284,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,120,Petalio,285,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,121,Petalio,286,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,122,Petalio,287,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,123,Petalio,288,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,124,Petalio,289,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,125,Petalio,290,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,126,Petalio,291,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,127,Petalio,292,,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,135,Petalio,300,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,136,Petalio,301,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,137,Petalio,302,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,138,Petalio,303,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,139,Petalio,304,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,140,Petalio,305,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,141,Petalio,306,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,142,Petalio,307,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,143,Petalio,308,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,144,Petalio,309,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,145,Petalio,310,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,146,Petalio,311,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,147,Petalio,312,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,148,Petalio,313,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,149,Petalio,315,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Maasin,170,Petalio,336,,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Padre Burgos,2,Chloe,537,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Padre Burgos,3,Chloe,538,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Padre Burgos,4,Chloe,539,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Padre Burgos,5,Chloe,540,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Padre Burgos,6,Chloe,541,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Padre Burgos,7,Chloe,542,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Padre Burgos,8,Chloe,543,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Padre Burgos,9,Chloe,544,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Padre Burgos,10,Chloe,545,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Padre Burgos,11,Chloe,546,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Padre Burgos,12,Chloe,547,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Padre Burgos,13,Chloe,548,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Padre Burgos,14,Chloe,549,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Padre Burgos,15,Chloe,550,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Padre Burgos,16,Chloe,551,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Padre Burgos,17,Chloe,552,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Padre Burgos,18,Chloe,553,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Padre Burgos,19,Chloe,554,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Padre Burgos,20,Chloe,555,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Padre Burgos,21,Chloe,556,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Padre Burgos,22,Chloe,557,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Padre Burgos,23,Chloe,558,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Padre Burgos,24,Chloe,559,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Padre Burgos,25,Chloe,560,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Padre Burgos,26,Chloe,561,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Padre Burgos,27,Chloe,562,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Padre Burgos,28,Chloe,563,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Padre Burgos,29,Chloe,564,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Padre Burgos,30,Chloe,565,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Padre Burgos,31,Chloe,566,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Padre Burgos,32,Chloe,567,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Padre Burgos,33,Chloe,568,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Padre Burgos,34,Chloe,569,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Padre Burgos,35,Chloe,570,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Padre Burgos,36,Chloe,571,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,16,Petalio,171,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,17,Petalio,172,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,18,Petalio,173,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,19,Petalio,174,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,20,Petalio,175,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,21,Petalio,176,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,22,Petalio,177,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,23,Petalio,178,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,24,Petalio,179,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,25,Petalio,180,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,26,Petalio,181,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,27,Petalio,182,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,28,Petalio,183,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,29,Petalio,184,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,30,Petalio,185,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,31,Petalio,186,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,32,Petalio,187,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,33,Petalio,188,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,34,Petalio,189,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,35,Petalio,190,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,36,Petalio,191,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,37,Petalio,192,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,38,Petalio,193,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,39,Petalio,194,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,40,Petalio,195,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,41,Petalio,196,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,42,Petalio,197,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,43,Petalio,198,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,44,Petalio,199,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,45,Petalio,200,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,46,Petalio,201,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,47,Petalio,202,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,48,Petalio,203,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,49,Petalio,204,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,50,Petalio,205,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,51,Petalio,206,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,52,Petalio,207,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,53,Petalio,208,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,54,Petalio,209,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,55,Petalio,210,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,56,Petalio,211,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,57,Petalio,212,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,58,Petalio,213,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,59,Petalio,214,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,60,Petalio,215,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,61,Petalio,216,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,62,Petalio,217,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,63,Petalio,218,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Tomas Oppus,64,Petalio,219,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,5,Petalio,81,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,6,Petalio,82,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,7,Petalio,83,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,8,Petalio,84,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,9,Petalio,85,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,10,Petalio,86,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,11,Petalio,87,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,12,Petalio,88,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,13,Petalio,89,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,14,Petalio,90,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,15,Petalio,91,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,16,Petalio,92,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,17,Petalio,93,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,18,Petalio,94,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,19,Petalio,95,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,20,Petalio,96,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,21,Petalio,97,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,22,Petalio,98,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,23,Petalio,99,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,24,Petalio,100,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,25,Petalio,101,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,26,Petalio,102,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,27,Petalio,103,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,28,Petalio,104,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,29,Petalio,105,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,30,Petalio,106,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,31,Petalio,107,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,32,Petalio,108,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,33,Petalio,109,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,34,Petalio,110,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,35,Petalio,111,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,36,Petalio,112,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,37,Petalio,113,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,38,Petalio,114,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,39,Petalio,115,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,40,Petalio,116,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,41,Petalio,117,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,42,Petalio,118,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,43,Petalio,119,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,44,Petalio,120,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,45,Petalio,121,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Sogod,46,Petalio,122,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,2,Jemicah,335,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,3,Jemicah,336,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,4,Jemicah,337,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,5,Jemicah,338,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,6,Jemicah,339,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,7,Jemicah,340,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,8,Jemicah,341,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,9,Jemicah,342,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,10,Jemicah,343,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,11,Jemicah,344,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,12,Jemicah,345,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,13,Jemicah,346,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,14,Jemicah,347,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,15,Jemicah,348,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,16,Jemicah,349,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,17,Jemicah,350,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,18,Jemicah,351,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,19,Jemicah,352,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,20,Jemicah,353,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,21,Jemicah,354,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,22,Jemicah,355,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,23,Jemicah,356,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,24,Jemicah,357,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,25,Jemicah,358,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,26,Jemicah,359,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,27,Jemicah,360,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,28,Jemicah,361,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,29,Jemicah,362,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,30,Jemicah,363,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,31,Jemicah,364,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,32,Jemicah,365,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,33,Jemicah,366,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,34,Jemicah,367,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,35,Jemicah,368,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,36,Jemicah,369,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,37,Jemicah,370,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,38,Jemicah,371,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,39,Jemicah,372,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,40,Jemicah,373,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,41,Jemicah,374,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,42,Jemicah,375,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,43,Jemicah,376,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,44,Jemicah,377,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,45,Jemicah,378,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,46,Jemicah,379,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,47,Jemicah,380,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,48,Jemicah,381,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,49,Jemicah,382,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,50,Jemicah,383,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,51,Jemicah,384,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,52,Jemicah,385,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,53,Jemicah,386,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,54,Jemicah,387,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,55,Jemicah,388,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,56,Jemicah,389,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Libagon,57,Jemicah,390,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Anahawan,2,Jemicah,3,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Anahawan,3,Jemicah,4,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Anahawan,4,Jemicah,5,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Anahawan,5,Jemicah,6,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Anahawan,6,Jemicah,7,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Anahawan,7,Jemicah,8,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Anahawan,8,Jemicah,9,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Anahawan,9,Jemicah,10,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Anahawan,10,Jemicah,11,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Anahawan,11,Jemicah,12,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Anahawan,12,Jemicah,13,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Anahawan,13,Jemicah,14,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Anahawan,14,Jemicah,15,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Anahawan,15,Jemicah,16,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Anahawan,16,Jemicah,17,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,2,Jemicah,165,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,3,Jemicah,166,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,4,Jemicah,167,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,5,Jemicah,168,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,6,Jemicah,169,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,7,Jemicah,170,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,8,Jemicah,171,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,9,Jemicah,172,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,10,Jemicah,173,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,11,Jemicah,174,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,12,Jemicah,175,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,13,Jemicah,176,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,14,Jemicah,177,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,15,Jemicah,178,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,16,Jemicah,179,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,17,Jemicah,180,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,18,Jemicah,181,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,19,Jemicah,182,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,20,Jemicah,183,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,21,Jemicah,184,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,22,Jemicah,185,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,23,Jemicah,186,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,24,Jemicah,187,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,25,Jemicah,188,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,26,Jemicah,189,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,27,Jemicah,190,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,28,Jemicah,191,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,29,Jemicah,192,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,30,Jemicah,193,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,31,Jemicah,194,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,32,Jemicah,195,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,33,Jemicah,196,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,34,Jemicah,197,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,35,Jemicah,198,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,36,Jemicah,199,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,37,Jemicah,200,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,38,Jemicah,201,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,39,Jemicah,202,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,40,Jemicah,203,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,41,Jemicah,204,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,42,Jemicah,205,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,43,Jemicah,206,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,44,Jemicah,207,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,45,Jemicah,208,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,46,Jemicah,209,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,47,Jemicah,210,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,48,Jemicah,211,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,49,Jemicah,212,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,50,Jemicah,213,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,51,Jemicah,214,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,52,Jemicah,215,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,53,Jemicah,216,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,54,Jemicah,217,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,55,Jemicah,218,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,56,Jemicah,219,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,57,Jemicah,220,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,58,Jemicah,221,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,59,Jemicah,222,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,60,Jemicah,223,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,61,Jemicah,224,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,62,Jemicah,225,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,63,Jemicah,226,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,64,Jemicah,227,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,65,Jemicah,228,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,66,Jemicah,229,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,67,Jemicah,230,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,68,Jemicah,231,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,69,Jemicah,232,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,70,Jemicah,233,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,71,Jemicah,234,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,72,Jemicah,235,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,73,Jemicah,236,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,74,Jemicah,237,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,75,Jemicah,238,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,76,Jemicah,239,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,77,Jemicah,240,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,78,Jemicah,241,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,79,Jemicah,242,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,80,Jemicah,243,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,81,Jemicah,244,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,82,Jemicah,245,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,83,Jemicah,246,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,84,Jemicah,247,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,85,Jemicah,248,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,86,Jemicah,249,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,87,Jemicah,250,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,88,Jemicah,251,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,89,Jemicah,252,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,90,Jemicah,253,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,91,Jemicah,254,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,92,Jemicah,255,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,93,Jemicah,256,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinunangan,94,Jemicah,257,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,2,Jemicah,258,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,3,Jemicah,259,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,4,Jemicah,260,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,5,Jemicah,261,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,6,Jemicah,262,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,7,Jemicah,263,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,8,Jemicah,264,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,9,Jemicah,265,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,10,Jemicah,266,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,11,Jemicah,267,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,12,Jemicah,268,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,13,Jemicah,269,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,14,Jemicah,270,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,15,Jemicah,271,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,16,Jemicah,272,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,17,Jemicah,273,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,18,Jemicah,274,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,19,Jemicah,275,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,20,Jemicah,276,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,21,Jemicah,277,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,22,Jemicah,278,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,23,Jemicah,279,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,24,Jemicah,280,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,25,Jemicah,281,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,26,Jemicah,282,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,27,Jemicah,283,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,28,Jemicah,284,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,29,Jemicah,285,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,30,Jemicah,286,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,31,Jemicah,287,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,32,Jemicah,288,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,33,Jemicah,289,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,34,Jemicah,290,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,35,Jemicah,291,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,36,Jemicah,292,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,37,Jemicah,293,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,38,Jemicah,294,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,39,Jemicah,295,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,40,Jemicah,296,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,41,Jemicah,297,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,42,Jemicah,298,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,43,Jemicah,299,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,44,Jemicah,300,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,45,Jemicah,301,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,46,Jemicah,302,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,47,Jemicah,303,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,48,Jemicah,304,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,49,Jemicah,305,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,50,Jemicah,306,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,51,Jemicah,307,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,52,Jemicah,308,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,53,Jemicah,309,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,54,Jemicah,310,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,55,Jemicah,311,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,56,Jemicah,312,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,57,Jemicah,313,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,58,Jemicah,314,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,59,Jemicah,315,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,60,Jemicah,316,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,61,Jemicah,317,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,62,Jemicah,318,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,63,Jemicah,319,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,64,Jemicah,320,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,65,Jemicah,321,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,66,Jemicah,322,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,67,Jemicah,323,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,68,Jemicah,324,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,69,Jemicah,325,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,70,Jemicah,326,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,71,Jemicah,327,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,72,Jemicah,328,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,73,Jemicah,329,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,74,Jemicah,330,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,75,Jemicah,331,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,76,Jemicah,332,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,77,Jemicah,333,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Hinundayan,78,Jemicah,334,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,11,Petalio,2,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,12,Petalio,3,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,13,Petalio,4,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,14,Petalio,5,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,15,Petalio,6,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,16,Petalio,7,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,17,Petalio,8,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,18,Petalio,10,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,19,Petalio,11,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,20,Petalio,12,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,21,Petalio,13,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,22,Petalio,14,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,23,Petalio,15,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,24,Petalio,16,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,25,Petalio,18,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,26,Petalio,19,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,27,Petalio,20,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,28,Petalio,21,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,29,Petalio,22,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,30,Petalio,23,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,31,Petalio,24,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,32,Petalio,25,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,33,Petalio,26,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,34,Petalio,27,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,35,Petalio,28,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,36,Petalio,29,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,37,Petalio,30,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,38,Petalio,31,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,39,Petalio,32,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,40,Petalio,33,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,41,Petalio,34,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,42,Petalio,35,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,43,Petalio,36,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,44,Petalio,37,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,45,Petalio,38,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,46,Petalio,39,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,47,Petalio,40,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,48,Petalio,41,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,49,Petalio,42,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,50,Petalio,43,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,51,Petalio,44,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,52,Petalio,45,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,53,Petalio,46,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,54,Petalio,47,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,55,Petalio,48,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,56,Petalio,49,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,57,Petalio,50,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,58,Petalio,51,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,59,Petalio,52,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,60,Petalio,53,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,61,Petalio,54,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,62,Petalio,55,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,63,Petalio,56,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,64,Petalio,57,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,65,Petalio,58,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,66,Petalio,59,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,67,Petalio,60,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,68,Petalio,61,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,69,Petalio,62,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,70,Petalio,63,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,71,Petalio,64,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,72,Petalio,65,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,73,Petalio,66,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,74,Petalio,67,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,75,Petalio,68,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,76,Petalio,69,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,77,Petalio,70,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,78,Petalio,71,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,79,Petalio,72,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,80,Petalio,73,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,81,Petalio,74,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,82,Petalio,75,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,83,Petalio,76,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Silago,84,Petalio,77,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Limasawa,2,Chloe,586,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Limasawa,3,Chloe,587,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Limasawa,4,Chloe,588,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Limasawa,5,Chloe,589,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Limasawa,6,Chloe,590,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Limasawa,7,Chloe,591,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Limasawa,8,Chloe,592,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Limasawa,9,Chloe,593,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Limasawa,10,Chloe,594,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Limasawa,11,Chloe,595,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Limasawa,12,Chloe,596,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Limasawa,13,Chloe,597,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Limasawa,14,Chloe,598,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Limasawa,15,Chloe,599,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,2,Chloe,2,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,3,Chloe,3,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,4,Chloe,4,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,5,Chloe,5,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,6,Chloe,6,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,7,Chloe,7,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,8,Chloe,8,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,9,Chloe,9,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,10,Chloe,10,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,11,Chloe,11,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,12,Chloe,12,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,13,Chloe,13,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,14,Chloe,14,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,15,Chloe,15,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,16,Chloe,16,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,17,Chloe,17,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,18,Chloe,18,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,19,Chloe,19,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,20,Chloe,20,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,21,Chloe,21,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,22,Chloe,22,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,23,Chloe,23,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,24,Chloe,24,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,25,Chloe,25,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,26,Chloe,26,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,27,Chloe,27,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,28,Chloe,28,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,29,Chloe,29,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,30,Chloe,30,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,31,Chloe,31,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,32,Chloe,32,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,33,Chloe,33,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,34,Chloe,34,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,35,Chloe,35,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,36,Chloe,36,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,37,Chloe,37,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,38,Chloe,38,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,39,Chloe,39,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,40,Chloe,40,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,41,Chloe,41,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,42,Chloe,42,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,43,Chloe,43,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,44,Chloe,44,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,45,Chloe,45,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,46,Chloe,46,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,47,Chloe,47,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,48,Chloe,48,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,49,Chloe,49,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,50,Chloe,50,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,51,Chloe,51,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,52,Chloe,52,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,53,Chloe,53,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,54,Chloe,54,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,55,Chloe,55,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,56,Chloe,56,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,57,Chloe,57,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,58,Chloe,58,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,59,Chloe,59,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,60,Chloe,60,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,61,Chloe,61,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,62,Chloe,62,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,63,Chloe,63,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,64,Chloe,64,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,65,Chloe,65,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,66,Chloe,66,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,67,Chloe,67,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,68,Chloe,68,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,69,Chloe,69,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,70,Chloe,70,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,71,Chloe,71,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,72,Chloe,72,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,73,Chloe,73,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,74,Chloe,74,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,75,Chloe,75,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,76,Chloe,76,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,77,Chloe,77,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,78,Chloe,78,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,79,Chloe,79,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,80,Chloe,80,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,81,Chloe,81,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,82,Chloe,82,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,83,Chloe,83,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,84,Chloe,84,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,85,Chloe,85,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,86,Chloe,86,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,87,Chloe,87,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,88,Chloe,88,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,89,Chloe,89,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,90,Chloe,90,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,91,Chloe,91,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,92,Chloe,92,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,93,Chloe,93,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,94,Chloe,94,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,95,Chloe,95,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,96,Chloe,96,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,97,Chloe,97,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,98,Chloe,98,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,99,Chloe,99,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,100,Chloe,100,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,101,Chloe,101,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,102,Chloe,102,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,103,Chloe,103,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,104,Chloe,104,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,105,Chloe,105,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,106,Chloe,106,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,107,Chloe,107,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,108,Chloe,108,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,109,Chloe,109,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,110,Chloe,110,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,111,Chloe,111,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,112,Chloe,112,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,113,Chloe,113,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,114,Chloe,114,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,115,Chloe,115,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,116,Chloe,116,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,117,Chloe,117,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,118,Chloe,118,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,119,Chloe,119,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,120,Chloe,120,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,121,Chloe,121,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,122,Chloe,122,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,123,Chloe,123,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,124,Chloe,124,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,125,Chloe,125,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,126,Chloe,126,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,127,Chloe,127,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,128,Chloe,128,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,129,Chloe,129,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,130,Chloe,130,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,131,Chloe,131,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,132,Chloe,132,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,133,Chloe,133,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,134,Chloe,134,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,135,Chloe,135,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,136,Chloe,136,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,137,Chloe,137,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,138,Chloe,138,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,139,Chloe,139,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,140,Chloe,140,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,141,Chloe,141,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,142,Chloe,142,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,143,Chloe,143,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,144,Chloe,144,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,145,Chloe,145,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,146,Chloe,146,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,147,Chloe,147,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,148,Chloe,148,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,149,Chloe,149,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,150,Chloe,150,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,151,Chloe,151,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,152,Chloe,152,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,153,Chloe,153,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,154,Chloe,154,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,155,Chloe,155,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,156,Chloe,156,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,157,Chloe,157,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,158,Chloe,158,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,159,Chloe,159,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,160,Chloe,160,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,161,Chloe,161,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,162,Chloe,162,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,163,Chloe,163,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,164,Chloe,164,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,165,Chloe,165,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,166,Chloe,166,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,167,Chloe,167,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,168,Chloe,168,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,169,Chloe,169,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,170,Chloe,170,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,171,Chloe,171,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,172,Chloe,172,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,173,Chloe,173,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,174,Chloe,174,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,175,Chloe,175,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,176,Chloe,176,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,177,Chloe,177,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,178,Chloe,178,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,179,Chloe,179,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,180,Chloe,180,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,181,Chloe,181,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,182,Chloe,182,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,183,Chloe,183,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,184,Chloe,184,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,185,Chloe,185,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,186,Chloe,186,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,187,Chloe,187,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,188,Chloe,188,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,189,Chloe,189,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,190,Chloe,190,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,191,Chloe,191,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,192,Chloe,192,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,193,Chloe,193,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,194,Chloe,194,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,195,Chloe,195,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,196,Chloe,196,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,197,Chloe,197,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,198,Chloe,198,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,199,Chloe,199,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,200,Chloe,200,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,201,Chloe,201,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,202,Chloe,202,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,203,Chloe,203,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,204,Chloe,204,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,205,Chloe,205,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,206,Chloe,206,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Liloan,207,Chloe,207,BH-3,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Pintuyan,2,Chloe,572,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Pintuyan,3,Chloe,573,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Pintuyan,4,Chloe,574,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Pintuyan,5,Chloe,575,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Pintuyan,6,Chloe,576,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Pintuyan,7,Chloe,577,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Pintuyan,8,Chloe,578,BH-1,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Pintuyan,9,Chloe,579,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Pintuyan,10,Chloe,580,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Pintuyan,11,Chloe,581,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Pintuyan,12,Chloe,582,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Pintuyan,13,Chloe,583,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Pintuyan,14,Chloe,584,BH-2,K,Source row has no recorded SBC value for interpolation.
+SBC missing,Pintuyan,15,Chloe,585,BH-2,K,Source row has no recorded SBC value for interpolation.
+Copied merged value,Maasin,6,Junel,126,,J,"Value 8-37 carried from Junel!J125, the first cell of the original merge."
+Copied merged value,Maasin,7,Junel,127,,J,"Value 8-37 carried from Junel!J125, the first cell of the original merge."
+Copied merged value,Maasin,8,Junel,128,,J,"Value 8-37 carried from Junel!J125, the first cell of the original merge."
+Copied merged value,Maasin,9,Junel,129,,J,"Value 8-37 carried from Junel!J125, the first cell of the original merge."
+Copied merged value,Maasin,10,Junel,130,,J,"Value 8-37 carried from Junel!J125, the first cell of the original merge."
+Copied merged value,Maasin,11,Junel,131,,J,"Value 8-37 carried from Junel!J125, the first cell of the original merge."
+Copied merged value,Maasin,12,Junel,132,,J,"Value 8-37 carried from Junel!J125, the first cell of the original merge."
+Copied merged value,Maasin,13,Junel,133,,J,"Value 8-37 carried from Junel!J125, the first cell of the original merge."
+Copied merged value,Maasin,14,Junel,134,,J,"Value 8-37 carried from Junel!J125, the first cell of the original merge."
+Copied merged value,Maasin,15,Junel,135,,J,"Value 8-37 carried from Junel!J125, the first cell of the original merge."
+Copied merged value,Maasin,17,Junel,137,,J,"Value 40-50 carried from Junel!J136, the first cell of the original merge."
+Copied merged value,Maasin,18,Junel,138,,J,"Value 40-50 carried from Junel!J136, the first cell of the original merge."
+Copied merged value,Maasin,19,Junel,139,,J,"Value 40-50 carried from Junel!J136, the first cell of the original merge."
+Copied merged value,Maasin,20,Junel,140,,J,"Value 40-50 carried from Junel!J136, the first cell of the original merge."
+Copied merged value,Maasin,21,Junel,141,,J,"Value 40-50 carried from Junel!J136, the first cell of the original merge."
+Copied merged value,Maasin,22,Junel,142,,J,"Value 40-50 carried from Junel!J136, the first cell of the original merge."
+Copied merged value,Maasin,27,Junel,147,,J,"Value 46310.0 carried from Junel!J146, the first cell of the original merge."
+Copied merged value,Maasin,28,Junel,148,,J,"Value 46310.0 carried from Junel!J146, the first cell of the original merge."
+Copied merged value,Maasin,32,Junel,152,,J,"Value 20-38 carried from Junel!J151, the first cell of the original merge."
+Copied merged value,Maasin,33,Junel,153,,J,"Value 20-38 carried from Junel!J151, the first cell of the original merge."
+Copied merged value,Maasin,34,Junel,154,,J,"Value 20-38 carried from Junel!J151, the first cell of the original merge."
+Copied merged value,Maasin,35,Junel,155,,J,"Value 20-38 carried from Junel!J151, the first cell of the original merge."
+Copied merged value,Maasin,37,Junel,157,,J,"Value 42-51 carried from Junel!J156, the first cell of the original merge."
+Copied merged value,Maasin,38,Junel,158,,J,"Value 42-51 carried from Junel!J156, the first cell of the original merge."
+Copied merged value,Maasin,40,Junel,160,,J,"Value 54-64 carried from Junel!J159, the first cell of the original merge."
+Copied merged value,Maasin,41,Junel,161,,J,"Value 54-64 carried from Junel!J159, the first cell of the original merge."
+Copied merged value,Maasin,42,Junel,162,,J,"Value 54-64 carried from Junel!J159, the first cell of the original merge."
+Copied merged value,Maasin,43,Junel,163,,J,"Value 54-64 carried from Junel!J159, the first cell of the original merge."
+Copied merged value,Maasin,46,Junel,166,,J,"Value 46350.0 carried from Junel!J165, the first cell of the original merge."
+Copied merged value,Maasin,47,Junel,167,,J,"Value 46350.0 carried from Junel!J165, the first cell of the original merge."
+Copied merged value,Maasin,48,Junel,168,,J,"Value 46350.0 carried from Junel!J165, the first cell of the original merge."
+Copied merged value,Maasin,49,Junel,169,,J,"Value 46350.0 carried from Junel!J165, the first cell of the original merge."
+Copied merged value,Maasin,50,Junel,170,,J,"Value 46350.0 carried from Junel!J165, the first cell of the original merge."
+Copied merged value,Maasin,53,Junel,173,,J,"Value 30-52 carried from Junel!J172, the first cell of the original merge."
+Copied merged value,Maasin,54,Junel,174,,J,"Value 30-52 carried from Junel!J172, the first cell of the original merge."
+Copied merged value,Maasin,56,Junel,176,,J,"Value 42-46 carried from Junel!J175, the first cell of the original merge."
+Copied merged value,Maasin,58,Junel,178,,J,"Value 47-51 carried from Junel!J177, the first cell of the original merge."
+Copied merged value,Maasin,60,Junel,180,,J,"Value 58-63 carried from Junel!J179, the first cell of the original merge."
+Copied merged value,Maasin,62,Junel,182,,J,"Value 67-70 carried from Junel!J181, the first cell of the original merge."
+Copied merged value,Maasin,64,Junel,184,,J,"Value 73.0 carried from Junel!J183, the first cell of the original merge."
+Copied merged value,Maasin,67,Junel,187,,J,"Value 46350.0 carried from Junel!J186, the first cell of the original merge."
+Copied merged value,Maasin,68,Junel,188,,J,"Value 46350.0 carried from Junel!J186, the first cell of the original merge."
+Copied merged value,Maasin,69,Junel,189,,J,"Value 46350.0 carried from Junel!J186, the first cell of the original merge."
+Copied merged value,Maasin,70,Junel,190,,J,"Value 46350.0 carried from Junel!J186, the first cell of the original merge."
+Copied merged value,Maasin,71,Junel,191,,J,"Value 46350.0 carried from Junel!J186, the first cell of the original merge."
+Copied merged value,Maasin,74,Junel,194,,J,"Value 29-39 carried from Junel!J193, the first cell of the original merge."
+Copied merged value,Maasin,75,Junel,195,,J,"Value 29-39 carried from Junel!J193, the first cell of the original merge."
+Copied merged value,Maasin,77,Junel,197,,J,"Value 42-46 carried from Junel!J196, the first cell of the original merge."
+Copied merged value,Maasin,79,Junel,199,,J,"Value 47-51 carried from Junel!J198, the first cell of the original merge."
+Copied merged value,Maasin,81,Junel,201,,J,"Value 55-58 carried from Junel!J200, the first cell of the original merge."
+Copied merged value,Maasin,85,Junel,205,,J,"Value 70.0 carried from Junel!J204, the first cell of the original merge."
+Copied merged value,Maasin,175,Petalio,367,,J,"Value 8-37 carried from Petalio!J366, the first cell of the original merge."
+Copied merged value,Maasin,176,Petalio,368,,J,"Value 8-37 carried from Petalio!J366, the first cell of the original merge."
+Copied merged value,Maasin,177,Petalio,369,,J,"Value 8-37 carried from Petalio!J366, the first cell of the original merge."
+Copied merged value,Maasin,178,Petalio,370,,J,"Value 8-37 carried from Petalio!J366, the first cell of the original merge."
+Copied merged value,Maasin,179,Petalio,371,,J,"Value 8-37 carried from Petalio!J366, the first cell of the original merge."
+Copied merged value,Maasin,180,Petalio,372,,J,"Value 8-37 carried from Petalio!J366, the first cell of the original merge."
+Copied merged value,Maasin,181,Petalio,373,,J,"Value 8-37 carried from Petalio!J366, the first cell of the original merge."
+Copied merged value,Maasin,182,Petalio,374,,J,"Value 8-37 carried from Petalio!J366, the first cell of the original merge."
+Copied merged value,Maasin,183,Petalio,375,,J,"Value 8-37 carried from Petalio!J366, the first cell of the original merge."
+Copied merged value,Maasin,184,Petalio,376,,J,"Value 8-37 carried from Petalio!J366, the first cell of the original merge."
+Copied merged value,Maasin,186,Petalio,378,,J,"Value 40-50 carried from Petalio!J377, the first cell of the original merge."
+Copied merged value,Maasin,187,Petalio,379,,J,"Value 40-50 carried from Petalio!J377, the first cell of the original merge."
+Copied merged value,Maasin,188,Petalio,380,,J,"Value 40-50 carried from Petalio!J377, the first cell of the original merge."
+Copied merged value,Maasin,189,Petalio,381,,J,"Value 40-50 carried from Petalio!J377, the first cell of the original merge."
+Copied merged value,Maasin,190,Petalio,382,,J,"Value 40-50 carried from Petalio!J377, the first cell of the original merge."
+Copied merged value,Maasin,191,Petalio,383,,J,"Value 40-50 carried from Petalio!J377, the first cell of the original merge."
+Copied merged value,Maasin,196,Petalio,388,,J,"Value 46310.0 carried from Petalio!J387, the first cell of the original merge."
+Copied merged value,Maasin,197,Petalio,389,,J,"Value 46310.0 carried from Petalio!J387, the first cell of the original merge."
+Copied merged value,Maasin,201,Petalio,393,,J,"Value 20-38 carried from Petalio!J392, the first cell of the original merge."
+Copied merged value,Maasin,202,Petalio,394,,J,"Value 20-38 carried from Petalio!J392, the first cell of the original merge."
+Copied merged value,Maasin,203,Petalio,395,,J,"Value 20-38 carried from Petalio!J392, the first cell of the original merge."
+Copied merged value,Maasin,204,Petalio,396,,J,"Value 20-38 carried from Petalio!J392, the first cell of the original merge."
+Copied merged value,Maasin,206,Petalio,398,,J,"Value 42-51 carried from Petalio!J397, the first cell of the original merge."
+Copied merged value,Maasin,207,Petalio,399,,J,"Value 42-51 carried from Petalio!J397, the first cell of the original merge."
+Copied merged value,Maasin,209,Petalio,401,,J,"Value 54-64 carried from Petalio!J400, the first cell of the original merge."
+Copied merged value,Maasin,210,Petalio,402,,J,"Value 54-64 carried from Petalio!J400, the first cell of the original merge."
+Copied merged value,Maasin,211,Petalio,403,,J,"Value 54-64 carried from Petalio!J400, the first cell of the original merge."
+Copied merged value,Maasin,212,Petalio,404,,J,"Value 54-64 carried from Petalio!J400, the first cell of the original merge."
+Copied merged value,Maasin,215,Petalio,407,,J,"Value 46350.0 carried from Petalio!J406, the first cell of the original merge."
+Copied merged value,Maasin,216,Petalio,408,,J,"Value 46350.0 carried from Petalio!J406, the first cell of the original merge."
+Copied merged value,Maasin,217,Petalio,409,,J,"Value 46350.0 carried from Petalio!J406, the first cell of the original merge."
+Copied merged value,Maasin,218,Petalio,410,,J,"Value 46350.0 carried from Petalio!J406, the first cell of the original merge."
+Copied merged value,Maasin,219,Petalio,411,,J,"Value 46350.0 carried from Petalio!J406, the first cell of the original merge."
+Copied merged value,Maasin,222,Petalio,414,,J,"Value 30-52 carried from Petalio!J413, the first cell of the original merge."
+Copied merged value,Maasin,223,Petalio,415,,J,"Value 30-52 carried from Petalio!J413, the first cell of the original merge."
+Copied merged value,Maasin,225,Petalio,417,,J,"Value 42-46 carried from Petalio!J416, the first cell of the original merge."
+Copied merged value,Maasin,227,Petalio,419,,J,"Value 47-51 carried from Petalio!J418, the first cell of the original merge."
+Copied merged value,Maasin,229,Petalio,421,,J,"Value 58-63 carried from Petalio!J420, the first cell of the original merge."
+Copied merged value,Maasin,231,Petalio,423,,J,"Value 67-70 carried from Petalio!J422, the first cell of the original merge."
+Copied merged value,Maasin,233,Petalio,425,,J,"Value 73.0 carried from Petalio!J424, the first cell of the original merge."
+Copied merged value,Maasin,236,Petalio,428,,J,"Value 46350.0 carried from Petalio!J427, the first cell of the original merge."
+Copied merged value,Maasin,237,Petalio,429,,J,"Value 46350.0 carried from Petalio!J427, the first cell of the original merge."
+Copied merged value,Maasin,238,Petalio,430,,J,"Value 46350.0 carried from Petalio!J427, the first cell of the original merge."
+Copied merged value,Maasin,239,Petalio,431,,J,"Value 46350.0 carried from Petalio!J427, the first cell of the original merge."
+Copied merged value,Maasin,240,Petalio,432,,J,"Value 46350.0 carried from Petalio!J427, the first cell of the original merge."
+Copied merged value,Maasin,243,Petalio,435,,J,"Value 29-39 carried from Petalio!J434, the first cell of the original merge."
+Copied merged value,Maasin,244,Petalio,436,,J,"Value 29-39 carried from Petalio!J434, the first cell of the original merge."
+Copied merged value,Maasin,246,Petalio,438,,J,"Value 42-46 carried from Petalio!J437, the first cell of the original merge."
+Copied merged value,Maasin,248,Petalio,440,,J,"Value 47-51 carried from Petalio!J439, the first cell of the original merge."
+Copied merged value,Maasin,250,Petalio,442,,J,"Value 55-58 carried from Petalio!J441, the first cell of the original merge."
+Copied merged value,Maasin,254,Petalio,446,,J,"Value 70.0 carried from Petalio!J445, the first cell of the original merge."
+Copied merged value,Libagon,59,Junel,248,,H,"Value 2.0 carried from Junel!H247, the first cell of the original merge."
+Copied merged value,Libagon,59,Junel,248,,K,"Value 175.0 carried from Junel!K247, the first cell of the original merge."
+Copied merged value,Libagon,60,Junel,249,,H,"Value 2.0 carried from Junel!H247, the first cell of the original merge."
+Copied merged value,Libagon,60,Junel,249,,K,"Value 175.0 carried from Junel!K247, the first cell of the original merge."
+Copied merged value,Libagon,61,Junel,250,,H,"Value 2.0 carried from Junel!H247, the first cell of the original merge."
+Copied merged value,Libagon,61,Junel,250,,K,"Value 175.0 carried from Junel!K247, the first cell of the original merge."
+Photo association review,Saint Bernard,2,Joana,2,,P onward,Confirm project for Joana photo 1 (original anchor row 1).
+Photo association review,Hinundayan,41,Jemicah,297,,P onward,Confirm project for Jemicah photo 16 (original anchor row 3).
+Photo association review,Liloan,2,Chloe,2,,P onward,Confirm project for Chloe photo 1 (original anchor row 1).

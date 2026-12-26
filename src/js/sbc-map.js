@@ -6,7 +6,6 @@ window.SbcMap = (() => {
     const actions = document.getElementById('sbcActions');
     const api = (window.SBCIS_MAP_BASE || '../') + 'app/Controllers/sbc.php?';
     const missing = 'Not recorded';
-    const unavailable = 'Original recommendation image is unavailable.';
     let request;
     document.getElementById('sbcClose').onclick = () => dialog.close();
     dialog.addEventListener('close', () => {
@@ -31,7 +30,8 @@ window.SbcMap = (() => {
         title.textContent = name;
         dialog.dataset.view = mode;
         body.replaceChildren();
-        actions.replaceChildren(action);
+        actions.replaceChildren(...(action ? [action] : []));
+        actions.hidden = !action;
         if (!dialog.open) dialog.showModal();
         body.scrollTop = 0;
         title.focus();
@@ -60,90 +60,74 @@ window.SbcMap = (() => {
         });
         body.append(table);
     }
-    function original(report, hole, back) {
-        view('Original SBC Recommendation', 'image', button('Back to recommendation', back));
-        const tools = element('div', null, 'sbc-tools');
+    function pictures(hole, back) {
+        view('SBC images · ' + (hole.code || 'Borehole'), 'image', button('Back to borehole', back));
+        const pages = Array.from(new Set(hole.workbook_images || [])).map(id => ({ id, action: 'workbook_image' }));
+        const reportIds = new Set(hole.reports.flatMap(report => report.pages.map(page => page.page_id)));
+        for (const id of reportIds) pages.push({ id, action: 'image' });
+
+        if (!pages.length) {
+            dialog.dataset.view = 'report';
+            body.append(element('p', 'No image available'));
+            return;
+        }
+
         const frame = element('div', null, 'sbc-frame');
         frame.tabIndex = 0;
-        const count = element('strong');
-        const scale = element('span');
-        let index = 0, zoom = 100, current;
-        const setZoom = value => {
-            zoom = Math.max(50, Math.min(500, value));
-            scale.textContent = zoom + '%';
-            current.style.width = scale.textContent;
-            less.disabled = zoom === 50;
-            more.disabled = zoom === 500;
-        };
-        const less = button('Zoom out', () => setZoom(zoom - 25));
-        const more = button('Zoom in', () => setZoom(zoom + 25));
-        const prev = button('Previous', () => load(index - 1));
+        frame.setAttribute('aria-label', 'SBC image');
+        const count = element('span');
+        count.setAttribute('role', 'status');
+        let index = 0;
+        let current;
+
+        const previous = button('Previous', () => load(index - 1));
         const next = button('Next', () => load(index + 1));
-        function load(i) {
-            index = i;
-            prev.disabled = i === 0;
-            next.disabled = i === report.pages.length - 1;
-            count.textContent = 'Page ' + (i + 1) + ' of ' + report.pages.length;
+        const zoom = button('Actual size', () => {
+            const expanded = frame.classList.toggle('sbc-frame-expanded');
+            zoom.textContent = expanded ? 'Fit image' : 'Actual size';
+            if (!expanded) frame.scrollTo(0, 0);
+        });
+
+        function load(pageIndex) {
+            index = pageIndex;
+            previous.disabled = index === 0;
+            next.disabled = index === pages.length - 1;
+            count.textContent = (index + 1) + ' / ' + pages.length;
+            frame.classList.remove('sbc-frame-expanded');
+            zoom.textContent = 'Actual size';
+            zoom.disabled = true;
+            frame.replaceChildren(element('p', 'Loading image…'));
             const img = current = new Image();
-            img.alt = 'Report recommendation for ' + hole.code + ', page ' + (i + 1);
-            frame.replaceChildren(element('p','Loading image…'));
+            img.alt = 'SBC image for ' + hole.code + ', page ' + (index + 1);
             img.onload = () => {
                 if (img !== current) return;
                 frame.replaceChildren(img);
                 frame.scrollTo(0, 0);
+                zoom.disabled = false;
             };
             img.onerror = () => {
-                if (img !== current) return;
-                frame.replaceChildren(element('p',unavailable));
-                less.disabled = more.disabled = true;
+                if (img === current) frame.replaceChildren(element('p', 'No image available'));
             };
-            setZoom(100);
-            img.src = api + 'action=image&page=' + report.pages[i].page_id + '&borehole=' + hole.id;
+            const page = pages[index];
+            img.src = api + 'action=' + page.action + '&page=' + encodeURIComponent(page.id) +
+                '&borehole=' + encodeURIComponent(hole.id);
         }
-        if (report.pages.length > 1) tools.append(prev,count,next);
-        tools.append(less,scale,more);
-        body.append(tools,frame);
+
+        const tools = element('div', null, 'sbc-tools');
+        if (pages.length > 1) tools.append(previous, count, next);
+        tools.append(zoom);
+        body.append(frame, tools);
         load(0);
-    }
-    function recommendations(hole, back) {
-        if (!hole.reports.length && hole.workbook?.length) {
-            view('Soil Bearing Capacity · ' + hole.code, 'report', button('Back to borehole', back));
-            body.append(element('p','No SBC recommendation is available for this borehole or project.'));
-            window.renderWorkbookSbc(body, hole.workbook);
-            return;
-        }
-        view('Soil Bearing Capacity Recommendation', 'report', button('Back to borehole', back));
-        body.append(element('h3','Project information'));
-        fields([['Project name',hole.name],['Project location',hole.location],['Selected borehole',hole.code]]);
-        if (!hole.reports.length) body.append(element('p','No SBC recommendation is available for this borehole or project.'));
-        for (const report of hole.reports) {
-            body.append(element('h3',report.borehole_id ? 'Borehole-Specific' : 'Project-Wide'),
-                element('p','Source report · ' + (report.source_reference || missing)));
-            table(['Foundation depth (m)','Footing width (m)','Foundation type','SBC (kPa)','Capacity type','Conditions / Remarks'],
-                report.rows.map(row => [row.foundation_depth,row.footing_width,row.foundation_type,row.capacity,
-                    row.capacity_type === 'Unspecified' ? missing : row.capacity_type,
-                    [row.conditions_text,row.remarks && 'Remarks — ' + row.remarks].filter(Boolean).join('\n')]));
-            if (report.pages.length) {
-                const action = button('View Original SBC Recommendation', () => {
-                    const scroll = body.scrollTop;
-                    original(report,hole,() => {
-                        recommendations(hole,back);
-                        body.scrollTop = scroll;
-                    });
-                });
-                body.append(action);
-            } else body.append(element('p',unavailable));
-        }
     }
     async function loadReport(record, back) {
         view('Soil Bearing Capacity','report',button('Back to borehole',back));
-        body.append(element('p','Loading recommendation…'));
+        body.append(element('p','Loading images…'));
         const controller = request = new AbortController();
         try {
             const response = await fetch(api + 'borehole=' + record.borehole_id,{signal:controller.signal,cache:'no-store'});
             if (!response.ok) throw new Error();
             const hole = await response.json();
-            if (!controller.signal.aborted) recommendations({...hole,id:record.borehole_id},back);
+            if (!controller.signal.aborted) pictures({...hole,id:record.borehole_id},back);
         } catch {
             if (!controller.signal.aborted) body.replaceChildren(element('p','Unable to load the information. Please try again.'),
                 button('Retry', () => loadReport(record,back)));

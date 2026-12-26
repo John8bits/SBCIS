@@ -98,9 +98,7 @@ final class InterpolationConfig
             self::MAX_VALIDATION_POINTS, self::APPROVED_VARIABLE, self::allowSyntheticTestData(),
             self::reviewedOutsideCoordinates()];
         foreach (['boundary', 'municipalities', 'barangays'] as $name) {
-            $hash = @hash_file('sha256', dirname(__DIR__) . '/src/qgis/southern_leyte_' . $name . '.geojson');
-            if ($hash === false) throw new \RuntimeException('Publication geometry is unavailable.');
-            $settings[$name] = $hash;
+            $settings[$name] = hash('sha256', \App\Services\BoundaryData::read($name));
         }
         return hash('sha256', json_encode($settings, JSON_THROW_ON_ERROR));
     }

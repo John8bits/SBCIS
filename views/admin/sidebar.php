@@ -41,8 +41,8 @@ $settingsSection = $settingsOpen ? ($section ?? 'account') : '';
         </a>
         <button type="button" id="closeAdminMenu" aria-label="Close menu">&times;</button>
     </div>
-    <button class="find-page" type="button" aria-haspopup="dialog" aria-controls="pageFinder">
-        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>Find a page<kbd>Ctrl K</kbd>
+    <button class="find-page" type="button" aria-haspopup="dialog" aria-controls="pageFinder" aria-keyshortcuts="Control+k Meta+k">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>Find a page<kbd aria-hidden="true">Ctrl K</kbd>
     </button>
     <nav class="sidebar-nav" aria-label="Administration">
         <?php foreach ($navGroups as $group => $links): ?>
@@ -65,7 +65,7 @@ $settingsSection = $settingsOpen ? ($section ?? 'account') : '';
         </div>
     </nav>
     <div class="sidebar-footer">
-        <a class="nav-account" href="settings.php?section=account" aria-label="Account settings">
+        <a class="nav-account" href="settings.php?section=account" aria-label="Account settings for <?= $escape($navUser) ?>">
             <span class="nav-avatar"><?= $escape(mb_strtoupper(mb_substr($navUser, 0, 1))) ?></span>
             <span><strong><?= $escape($navUser) ?></strong><small><?= App\Support\AdminSession::isSuperAdmin() ? 'Super admin' : 'Administrator' ?></small></span>
         </a>

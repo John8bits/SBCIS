@@ -6,6 +6,52 @@
     white-space: nowrap
 }
 
+.municipality-import-warning {
+    margin: 12px 0;
+    padding: 12px 14px;
+    color: #673d0c;
+    background: #fff6e3;
+    border: 1px solid #ead1a0;
+    border-radius: 8px;
+}
+
+.municipality-import-warning p {
+    margin: 4px 0 0;
+}
+
+.municipality-images {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 76px;
+}
+
+.municipality-images img {
+    display: block;
+    border-radius: 4px;
+    object-fit: contain;
+    background: #f2f7f3;
+}
+
+.municipality-image-dialog {
+    width: min(900px, calc(100% - 32px));
+    max-height: calc(100% - 32px);
+    box-sizing: border-box;
+}
+
+.municipality-image-preview {
+    display: grid;
+    justify-items: center;
+    padding-top: 12px;
+}
+
+.municipality-image-preview img {
+    display: block;
+    max-width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+}
+
 .municipality-summary {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));

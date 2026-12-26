@@ -46,7 +46,7 @@ try {
     $admin = AdminSession::isLoggedIn();
     $method = $_SERVER['REQUEST_METHOD'];
     $action = $_GET['action'] ?? 'map';
-    if (!$admin && ($method !== 'GET' || !in_array($action,['map','image'],true))) {
+    if (!$admin && ($method !== 'GET' || !in_array($action,['map','image','workbook_image'],true))) {
         http_response_code(403);
         throw new InvalidArgumentException('Sign in as an administrator.');
     }
@@ -62,6 +62,7 @@ try {
         $result = match ($action) {
             'map' => $repo->forMap(sbcId($id),$admin),
             'image' => $repo->image(sbcId($_GET['page'] ?? null),$admin,$id),
+            'workbook_image' => $repo->workbookImage(sbcId($_GET['page'] ?? null),sbcId($id),$admin),
             'catalogue' => $repo->catalogue(),
             'report' => $repo->report(sbcId($_GET['project'] ?? null),$id,true),
             default => throw new InvalidArgumentException('Unknown request.')
@@ -91,8 +92,9 @@ try {
         throw new InvalidArgumentException('Unsupported request method.');
     }
     $db->commit();
-    if ($action === 'image') {
+    if (in_array($action, ['image', 'workbook_image'], true)) {
         header('Content-Type: '.$result['mime']);
+        header('X-Content-Type-Options: nosniff');
         header("Content-Security-Policy: default-src 'none'; sandbox");
         echo $result['image_bytes'];
     } else echo json_encode($result,JSON_THROW_ON_ERROR);

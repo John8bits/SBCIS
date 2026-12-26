@@ -1,0 +1,211 @@
+/* Landing hero */
+#home.hero {
+  min-height: 0;
+  scroll-margin-top: var(--header-height);
+  color: #142e25;
+  background: linear-gradient(135deg, #f1f6f0 12%, #e4efe8 100%);
+  border-bottom: 1px solid #dbe8df;
+}
+
+/* Decorative terrain from the existing Southern Leyte map backdrop. */
+#home.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: url("../images/hero-terrain.jpg") center 48% / cover no-repeat;
+  filter: grayscale(1);
+  mix-blend-mode: multiply;
+  opacity: .22;
+  mask-image: linear-gradient(90deg, transparent 10%, rgba(0, 0, 0, .26) 48%, #000 100%);
+  pointer-events: none;
+}
+
+#home .hero-copy::before,
+#home .hero-map-card::after {
+  content: none;
+}
+
+#home .hero-content {
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+  gap: clamp(28px, 5vw, 76px);
+  padding-block: clamp(40px, 7vw, 104px);
+}
+
+#home .hero-copy {
+  min-width: 0;
+  text-align: left;
+}
+
+#home .eyebrow {
+  margin: 0 0 16px;
+  color: #3f6656;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+#home h1 {
+  margin: 0;
+  color: #132f25;
+  font-size: clamp(36px, 4.2vw, 64px);
+  font-weight: 780;
+  line-height: 1.04;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+
+#home h1 span {
+  color: #376754;
+}
+
+#home .hero-text {
+  max-width: 43ch;
+  margin: 22px 0 0;
+  color: #425d50;
+  font-size: clamp(15px, 1.25vw, 17px);
+  line-height: 1.65;
+}
+
+#home .hero-actions {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: flex-start;
+  gap: 10px;
+  margin: 28px 0 0;
+}
+
+#home .hero-actions .btn {
+  flex: 0 1 auto;
+  min-height: 46px;
+  gap: 10px;
+  padding: 10px 17px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+#home .btn-primary {
+  background: #155a44;
+  color: #fff;
+}
+
+#home .btn-primary:hover {
+  background: #104735;
+}
+
+#home .btn-outline-light {
+  border: 1px solid #a6c1b0;
+  color: #244c3c;
+  background: #f8fbf8;
+}
+
+#home .btn-outline-light:hover {
+  background: #e7f2ea;
+}
+
+#home :is(a, button, iframe):focus-visible {
+  outline: 2px solid #17624b;
+  outline-offset: 3px;
+}
+
+#home .hero-visual {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+#home .hero-map-card {
+  width: 100%;
+  max-width: none;
+  padding: 12px;
+  border: 1px solid #ccdcd1;
+  border-radius: 16px;
+  background: #fff;
+  color: #15392b;
+  box-shadow: 0 16px 42px rgba(22, 63, 44, .10);
+}
+
+#home .mini-map-header {
+  margin: 0;
+  padding: 5px 4px 12px;
+}
+
+#home .mini-map-header h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -.015em;
+}
+
+#home .hero-map-stage {
+  border: 1px solid #d6e4db;
+  border-radius: 10px;
+}
+
+#home #heroMap {
+  display: block;
+  width: 100%;
+  height: clamp(290px, 30vw, 396px);
+  border: 0;
+}
+
+#home .hero-map-actions {
+  padding: 8px 0 0 4px;
+}
+
+#home .hero-map-note {
+  padding: 0;
+  color: #496458;
+  font-size: 12px;
+}
+
+#home .hero-map-actions button {
+  flex: none;
+  min-height: 40px;
+  padding-inline: 12px;
+  border-color: #c8dbcf;
+  color: #244e3d;
+  background: #f2f7f3;
+  box-shadow: none;
+}
+
+@media (max-width: 900px) {
+  #home.hero::before {
+    background-position: center top;
+    opacity: .16;
+    mask-image: linear-gradient(160deg, transparent 12%, #000 68%, transparent);
+  }
+
+  #home .hero-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  #home h1 {
+    text-wrap: initial;
+  }
+
+  #home #heroMap {
+    height: clamp(270px, 52vw, 365px);
+  }
+}
+
+@media (max-width: 600px) {
+  #home h1 {
+    font-size: clamp(29px, 8.7vw, 42px);
+  }
+
+  #home .hero-actions .btn {
+    width: auto;
+  }
+}
+
+@media (max-width: 380px) {
+  #home .hero-actions .btn {
+    justify-content: center;
+    width: 100%;
+  }
+}

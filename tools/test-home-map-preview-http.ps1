@@ -33,4 +33,38 @@ foreach ($asset in [regex]::Matches($preview.Content, '(?:src|href)="([^"]+)"'))
     if ($response.StatusCode -ne 200) { throw "Preview asset failed: $assetUrl" }
     $checks++
 }
+$mapResources = @{
+    'app/Controllers/map_boundaries.php?name=boundary' = 1
+    'app/Controllers/map_boundaries.php?name=municipalities' = 19
+    'app/Controllers/map_boundaries.php?name=barangays' = 500
+    'app/Controllers/locations.php' = 500
+}
+foreach ($resource in $mapResources.GetEnumerator()) {
+    $mapUrl = [Uri]::new($origin, $resource.Key)
+    $full = Invoke-WebRequest $mapUrl -UseBasicParsing
+    $fullJson = if ($full.Content -is [byte[]]) { [Text.Encoding]::UTF8.GetString($full.Content) } else { $full.Content }
+    $json = $fullJson | ConvertFrom-Json
+    if ($json.type -eq 'FeatureCollection') { $expectedCount = $json.features.Count } else { $expectedCount = $json.barangays.Count }
+    if ($expectedCount -ne $resource.Value) {
+        throw "Incorrect data from $mapUrl."
+    }
+    $stream = [IO.MemoryStream]::new()
+    try {
+        $partCount = 1
+        $partBase = if ($mapUrl.Query) { "$mapUrl&part=" } else { "$mapUrl`?part=" }
+        for ($i = 0; $i -lt $partCount; $i++) {
+            $part = Invoke-WebRequest "$partBase$i" -UseBasicParsing
+            if ($i -eq 0) { $partCount = [int] (@($part.Headers['X-SBCIS-JSON-Parts'])[0]) }
+            if (!$partCount -or $part.Content.Length -gt 24000) { throw 'Invalid map recovery response.' }
+            $bytes = [Convert]::FromBase64String($part.Content)
+            $stream.Write($bytes, 0, $bytes.Length)
+        }
+        if ([Text.Encoding]::UTF8.GetString($stream.ToArray()) -cne $fullJson) {
+            throw "Data from $mapUrl changed during recovery."
+        }
+        $checks++
+    } finally {
+        $stream.Dispose()
+    }
+}
 Write-Output "$checks homepage preview HTTP checks passed: embedding headers, preserved site policy, cache, and local dependencies."

@@ -19,6 +19,28 @@ foreach ([['boreholes','archived_at'], ['boreholes','archived_by'], ['boreholes'
     $column->execute([$schema,$table,$name]);
     $expect((int)$column->fetchColumn() === 1, "Missing {$table}.{$name} migration.");
 }
+foreach ([
+    ['municipality_dataset_rows', 'is_current'],
+    ['municipality_dataset_rows', 'source_no'],
+    ['municipality_workbook_images', 'image_bytes'],
+    ['municipality_workbook_images', 'related_groups'],
+] as [$table, $name]) {
+    $column->execute([$schema, $table, $name]);
+    $expect((int)$column->fetchColumn() === 1, "Missing {$table}.{$name} migration. See the Municipality Data deployment instructions.");
+}
+$expect(class_exists(ZipArchive::class) && extension_loaded('simplexml') && extension_loaded('xmlreader') &&
+    extension_loaded('mbstring') && extension_loaded('gd') && extension_loaded('pdo_mysql'),
+    'The PHP runtime is missing an extension required by Municipality Data.');
+$autoload = dirname(__DIR__) . '/vendor/autoload.php';
+$expect(is_file($autoload), 'Install the locked Composer dependencies before deploying.');
+require_once $autoload;
+$spreadsheetVersion = class_exists(Composer\InstalledVersions::class) &&
+    Composer\InstalledVersions::isInstalled('openspout/openspout') ?
+    Composer\InstalledVersions::getVersion('openspout/openspout') : null;
+$expect($spreadsheetVersion !== null && version_compare($spreadsheetVersion, '5.16.1', '>='),
+    'Install the patched OpenSpout version from composer.lock before accepting workbook uploads.');
+$expect((int)$database->query('SELECT @@max_allowed_packet')->fetchColumn() >= 16 * 1024 * 1024,
+    'MySQL max_allowed_packet must be at least 16 MiB for workbook picture backups and restores.');
 $table = $database->prepare('SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=? AND table_name=?');
 foreach (['audit_log','login_attempts','system_revisions'] as $name) {
     $table->execute([$schema,$name]);

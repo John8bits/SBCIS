@@ -10,7 +10,7 @@ checks for the full SBCIS installation. Select a host with these capabilities
 or separately redesign and verify the production infrastructure before treating
 the site as deployment ready.
 
-Use PHP 8.2+ and MySQL 8 with the web server document root restricted by the supplied Apache `.htaccess`, IIS `web.config`, or equivalent Nginx rules. The repository root remains the application root for compatibility, so the server must deny HTTP access to `tools`, `database`, `config`, `docs`, tests, dot-directories, SQL files, database files, logs, and backups.
+Use PHP 8.4 or 8.5 and MySQL 8 with the web server document root restricted by the supplied Apache `.htaccess`, IIS `web.config`, or equivalent Nginx rules. The repository root remains the application root for compatibility, so the server must deny HTTP access to `tools`, `database`, `config`, `docs`, tests, dot-directories, SQL files, database files, logs, and backups.
 
 ## Required environment
 
@@ -54,17 +54,23 @@ Back up the database, then apply these additive migrations in order before switc
 7. `database/municipality_import_modes_migration.sql` if the import modes are absent
 8. `database/sbc_recommendations.sql` on MySQL 8.0.16 or later
 9. `database/sbc_workbook_entries.sql` for checked workbook values
+10. `database/municipality_workbook_images.sql` for embedded workbook pictures and source record numbers
+11. `database/municipality_workbook_picture_scope.sql` on existing installations whose workbook image table lacks `related_groups`
 
 Check the [SBC rollout and review guide](sbc-recommendations.md) before upgrading. Enable PHP GD for report page validation. Set the request limit high enough for the full batch, including multipart overhead.
 
 ### Municipality Data and report images
 
-Run `composer install --no-dev --optimize-autoloader` with the PHP version serving SBCIS. Enable ZIP, XML, mbstring and GD with JPEG and PNG. On Windows, check the loaded configuration with `php --ini`, enable `extension=gd` and `extension=zip` once in that file, restart the PHP worker and check `php --ri gd` and `php --ri zip`. Allow 10 MiB per workbook and up to ten 5 MiB images per report. The application validates image limits individually.
+Run `composer install --no-dev --optimize-autoloader` with the PHP version serving SBCIS. Enable ZIP, XML, mbstring and GD with JPEG and PNG. On Windows, check the loaded configuration with `php --ini`, enable `extension=gd` and `extension=zip` once in that file, restart the PHP worker and check `php --ri gd` and `php --ri zip`. Allow 40 MiB per workbook and up to ten 5 MiB images per report. The application validates image limits individually.
+
+For imports of `DATA.xlsx`, set `upload_max_filesize=40M`, `post_max_size=54M` and `memory_limit=128M` or higher in the PHP runtime serving the admin page. Allow the same request size at the reverse proxy or web server. Provide a writable PHP upload directory and system temporary directory. Use a MySQL packet limit of at least 16 MiB for picture backups and restores.
+
+Before switching traffic, run `php tools/test-production-readiness.php` against the target database and verify the settings in the web PHP runtime. Import `DATA.xlsx` through **Municipality Data → Import workbook → Replace Entire Dataset**. After confirmation, expect 1,887 rows across 19 municipalities, 1,679 normalized soil layers, 208 rows retained for review, and 98 stored picture entries including two unassigned reports. The Excel export shows one preview per borehole and preserves any other linked pages in **Additional Pictures**. The **Picture Review** tab preserves pictures without a confirmed borehole. Re-import the original XLSX export to preserve these tabs, their embedded images, and their row links. Keep `config/municipality_picture_corrections.php` with the deployed code to apply the reviewed links for the original `DATA.xlsx`.
 
 Run the local server from the project root with these extensions enabled.
 
 ```powershell
-php -d upload_max_filesize=10M -d post_max_size=54M -d memory_limit=256M -S localhost:8000
+php -d upload_max_filesize=40M -d post_max_size=54M -d memory_limit=256M -S localhost:8000
 ```
 
 ### Legacy compiled tables

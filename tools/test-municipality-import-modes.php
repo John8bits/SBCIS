@@ -53,8 +53,10 @@ try {
     assertImport($same['totals']['new'] === 0 && $same['totals']['updated'] === 0 &&
         $same['totals']['removed'] === 0, 'A repeat upload changed the active dataset.');
     $all = $service->preview($parsed, 'replace_all', [], ['finalized' => true]);
-    assertImport(!$all['can_apply'] && $all['totals']['invalid'] > 0,
-        'An incomplete full replacement was allowed.');
+    assertImport($all['can_apply'] && $all['totals']['invalid'] > 0,
+        'Invalid rows should be review warnings in a finalized replacement.');
+    assertImport(!$service->preview($parsed, 'replace_all')['can_apply'],
+        'Full replacement still requires confirmation that the workbook covers the province.');
 
     $bontoc = $parsed;
     $bontoc['sheets'] = ['Bontoc' => $parsed['sheets']['Bontoc']];
@@ -165,12 +167,24 @@ try {
     $finalized = $service->preview($complete, 'replace_all', [], ['finalized' => true]);
     assertImport($finalized['can_apply'] && $finalized['totals']['removed'] > 1000,
         'A finalized full replacement did not identify old active rows.');
+    $invalid = $complete['rows'][0];
+    $invalid['source_row'] = 9998;
+    $invalid['eligible'] = false;
+    $invalid['issues'] = ['Invalid or missing depth.'];
+    $complete['rows'][] = $invalid;
+    $complete['source_issues'] = ['Workbook picture has no eligible borehole at its anchor.'];
+    $finalized = $service->preview($complete, 'replace_all', [], ['finalized' => true]);
+    assertImport($finalized['can_apply'] && $finalized['totals']['invalid'] === 1 &&
+        $finalized['source_warnings'] === $complete['source_issues'],
+        'Row and picture warnings blocked a valid replacement.');
     $service->apply($complete, 'test-finalized.xlsx', str_repeat('e', 64), null,
         (int) $dataset->state()['revision'], $finalized['fingerprint'], 'replace_all', [], ['finalized' => true]);
     assertImport((int) $db->query("SELECT COUNT(*) FROM boreholes WHERE borehole_code='MANUAL-KEEP-TEST'")->fetchColumn() === 1 &&
         (int) $db->query('SELECT COUNT(*) FROM municipality_dataset_rows WHERE is_current=1')->fetchColumn() === 18 &&
         (int) $db->query("SELECT COUNT(*) FROM municipality_dataset_backups WHERE replacement_import_id=(SELECT active_import_id FROM municipality_dataset_state WHERE state_id=1) AND source_table='boreholes'")->fetchColumn() > 200,
         'Full replacement lost manual data, failed to replace imported rows, or missed its backup.');
+    assertImport((int) $db->query('SELECT COUNT(*) FROM municipality_dataset_rows WHERE source_row=9998 AND is_current=0
+        AND soil_layer_id IS NULL')->fetchColumn() === 1, 'Flagged row entered the active dataset or was lost from its audit history.');
     assertImport((int) $db->query("SELECT COUNT(*) FROM soil_layers WHERE borehole_id=$manualParentId AND soil_type='Manual review layer'")->fetchColumn() === 1 &&
         $db->query("SELECT archived_at FROM boreholes WHERE borehole_id=$manualParentId")->fetchColumn() !== null,
         'A manually added layer under a replaced borehole was deleted.');
