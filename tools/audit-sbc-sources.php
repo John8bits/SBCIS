@@ -40,9 +40,7 @@ function layerMatches(array $layer, array $row, bool $imported): bool
 // Read vertical merges only for source comparison. Never fill blanks by proximity.
 function reviewGroups(string $path, MunicipalityWorkbook $parser, array $municipal): Generator
 {
-    $options = new Options();
-    $options->SHOULD_PRESERVE_EMPTY_ROWS = true;
-    $options->SHOULD_LOAD_MERGE_CELLS = true;
+    $options = new Options(SHOULD_PRESERVE_EMPTY_ROWS: true, SHOULD_LOAD_MERGE_CELLS: true);
     $reader = new Reader($options);
     $reader->open($path);
     try {

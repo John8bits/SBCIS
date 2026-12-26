@@ -32,6 +32,11 @@ final class MunicipalityImportService
             }
         }
         $blockers = [];
+        if (!empty($parsed['images'])) {
+            $schemaIssue = MunicipalityPictureSchema::prepare($this->database);
+            if ($schemaIssue !== null) $blockers[] = $schemaIssue;
+        }
+        $sourceWarnings = $parsed['source_issues'] ?? [];
         foreach (array_diff($selected, $present) as $missing) $blockers[] = "Missing selected worksheet: $missing.";
         if ($mode === 'replace_all' && empty($options['finalized'])) {
             $blockers[] = 'Confirm that the complete official workbook is finalized before replacing the entire dataset.';
@@ -40,6 +45,7 @@ final class MunicipalityImportService
         $current = $this->currentRows($scope);
         $existingGroups = $existingIntervals = $existingLocations = [];
         foreach ($current as $record) {
+            if (!$record['active_eligible']) continue;
             $identity = self::identity($record['source_sheet'], $record['barangay'], $record['project'], $record['borehole_label']);
             $group = $record['borehole_id'] !== null ? 'b' . $record['borehole_id'] : 'g' . $record['group_key'];
             $existingGroups[$identity][$group] = $record;
@@ -115,7 +121,7 @@ final class MunicipalityImportService
             }
             $perSheet[$sheet][$type]++;
             if (in_array($type, ['invalid', 'ambiguous'], true) && count($review) < 300) {
-                $review[] = ['sheet' => $sheet, 'row' => $row['source_row'],
+                $review[] = ['sheet' => $row['source_tab'] ?? $sheet, 'row' => $row['physical_row'] ?? $row['source_row'],
                     'borehole' => $row['borehole'], 'depth' => $row['depth_raw'], 'reason' => $reason];
             }
             $actions[$index] = ['type' => $type, 'existing_row_id' => $existing['row_id'] ?? null,
@@ -130,9 +136,6 @@ final class MunicipalityImportService
                 $perSheet[$record['source_sheet']]['removed']++;
             }
             foreach ($perSheet as $name => $counts) {
-                if (($counts['invalid'] || $counts['ambiguous']) && isset($parsed['sheets'][$name])) {
-                    $blockers[] = "$name contains invalid or ambiguous rows. Correct the worksheet before replacement.";
-                }
                 if ($mode === 'replace_selected' && $counts['existing'] > 0 &&
                     $counts['incoming'] === 0 && empty($options['allow_empty'])) {
                     $blockers[] = "$name is empty and would remove existing records. Confirm empty-sheet removal explicitly.";
@@ -147,10 +150,16 @@ final class MunicipalityImportService
         $totals = ['existing' => 0, 'incoming' => 0, 'new' => 0, 'updated' => 0,
             'unchanged' => 0, 'invalid' => 0, 'ambiguous' => 0, 'removed' => 0];
         foreach ($perSheet as $counts) foreach ($totals as $key => $_) $totals[$key] += $counts[$key];
-        $fingerprint = hash('sha256', json_encode([$mode, $selected, $options, $current, $actions, $removed],
+        $images = array_map(static function (array $image): array {
+            $image['bytes'] = hash('sha256', $image['bytes']);
+            return $image;
+        }, $parsed['images'] ?? []);
+        $fingerprint = hash('sha256', json_encode([$mode, $selected, $options, $current, $actions, $removed,
+            $parsed['rows'], $parsed['groups'], $images, $sourceWarnings, $blockers, !empty($parsed['retain_source_rows'])],
             JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE));
         return ['mode' => $mode, 'selected' => $selected, 'options' => $options, 'per_sheet' => $perSheet,
             'totals' => $totals, 'blockers' => array_values(array_unique($blockers)),
+            'source_warnings' => $sourceWarnings,
             'can_apply' => !$blockers, 'fingerprint' => $fingerprint,
             'actions' => $actions, 'removed' => $removed, 'current' => $current, 'review' => $review,
             'group_matches' => $groupMatches];
@@ -170,10 +179,10 @@ final class MunicipalityImportService
             }
             $plan = $this->preview($parsed, $mode, $selected, $options);
             if (!$plan['can_apply'] || !hash_equals($expectedFingerprint, $plan['fingerprint'])) {
-                throw new DomainException('The import preview is stale or contains unresolved validation issues. Upload and review again.');
+                throw new DomainException('The import preview changed or a requirement for replacement is still unmet. Upload and review again.');
             }
             $selectedSet = array_fill_keys($plan['selected'], true);
-            $summary = array_intersect_key($plan, array_flip(['mode', 'selected', 'options', 'per_sheet', 'totals', 'blockers']));
+            $summary = array_intersect_key($plan, array_flip(['mode', 'selected', 'options', 'per_sheet', 'totals', 'blockers', 'source_warnings']));
             $insertImport = $db->prepare('INSERT INTO municipality_dataset_imports
                 (source_file,source_sha256,imported_by,source_sheets,source_rows,active_rows,borehole_count,
                  gis_borehole_count,issue_count,import_mode,selected_sheets,preview_json)
@@ -205,7 +214,8 @@ final class MunicipalityImportService
             }
             $deactivate = $db->prepare('UPDATE municipality_dataset_rows SET is_current=0 WHERE row_id=? AND is_current=1');
             $deleteLayer = $db->prepare('DELETE FROM soil_layers WHERE soil_layer_id=?');
-            foreach ($plan['removed'] as $old) {
+            $replacedRows = $mode === 'replace_all' ? $plan['current'] : $plan['removed'];
+            foreach ($replacedRows as $old) {
                 $deactivate->execute([(int) $old['row_id']]);
                 if ($old['soil_layer_id'] !== null) $deleteLayer->execute([(int) $old['soil_layer_id']]);
             }
@@ -275,16 +285,25 @@ final class MunicipalityImportService
                  foundation_condition,active_eligible,coordinate_status,issue_json,borehole_id,soil_layer_id,is_current)
                 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
             $layerNumbers = [];
+            $saveSourceNo = null;
+            $hasSourceNo = $db->query("SHOW COLUMNS FROM municipality_dataset_rows LIKE 'source_no'")->fetchColumn() !== false;
+            $retainSource = !empty($parsed['retain_source_rows']);
+            $replaceReviewRow = $retainSource && $mode === 'merge' ? $db->prepare('UPDATE municipality_dataset_rows r
+                JOIN municipality_dataset_imports i ON i.import_id=r.import_id
+                SET r.is_current=0 WHERE r.is_current=1 AND r.active_eligible=0 AND i.source_sha256=?
+                    AND r.source_sheet=? AND r.source_row=?') : null;
             foreach ($parsed['rows'] as $index => $row) {
                 if (!isset($selectedSet[$row['sheet']])) continue;
                 $action = $plan['actions'][$index];
                 $active = in_array($action['type'], ['new', 'updated', 'unchanged'], true);
-                $boreholeId = $active ? ($groupIds[$row['group_key']] ?? null) : null;
+                $replaceReviewRow?->execute([$sha256, $row['sheet'], $row['source_row']]);
+                $boreholeId = $active || $retainSource ? ($groupIds[$row['group_key']] ?? null) : null;
                 $layerId = null;
                 if ($active) {
                     if ($boreholeId === null) throw new DomainException('A matched borehole could not be resolved.');
                     if ($action['existing_row_id'] !== null) $deactivate->execute([(int) $action['existing_row_id']]);
-                    $layerId = $action['existing_layer_id'] !== null ? (int) $action['existing_layer_id'] : null;
+                    $layerId = $mode !== 'replace_all' && $action['existing_layer_id'] !== null ?
+                        (int) $action['existing_layer_id'] : null;
                     $soil = mb_substr($row['soil'], 0, 100);
                     $spt = preg_match('/^\d+(?:\.0+)?$/D', $row['spt_raw']) ? (int) $row['spt_raw'] : null;
                     $capacity = $row['sbc_raw'] !== '' ? (float) $row['sbc_raw'] : null;
@@ -307,9 +326,24 @@ final class MunicipalityImportService
                 $addRow->execute([$importId, $row['sheet'], $row['source_row'], $row['group_key'],
                     $row['municipality'], $row['barangay'], mb_substr($row['project'], 0, 255), $row['borehole'],
                     $row['latitude_raw'], $row['longitude_raw'], $row['depth_raw'], $row['soil'],
-                    $row['spt_raw'], $row['sbc_raw'], $row['foundation'], $row['eligible'] ? 1 : 0,
-                    $group['coordinate_status'] ?? 'missing', json_encode($row['issues'], JSON_THROW_ON_ERROR),
-                    $boreholeId, $layerId, $active ? 1 : 0]);
+                    $row['spt_raw'], $row['sbc_raw'], $row['foundation'], $active ? 1 : 0,
+                    $group['coordinate_status'] ?? 'missing',
+                    json_encode(array_values(array_unique(array_filter([...$row['issues'], $action['reason']]))), JSON_THROW_ON_ERROR),
+                    $boreholeId, $layerId, $active || $retainSource ? 1 : 0]);
+                if ($hasSourceNo && ($row['source_no'] ?? '') !== '') {
+                    $rowId = (int) $db->lastInsertId();
+                    $saveSourceNo ??= $db->prepare('UPDATE municipality_dataset_rows SET source_no=? WHERE row_id=?');
+                    $saveSourceNo->execute([$row['source_no'], $rowId]);
+                }
+            }
+            $pictureStatement = null;
+            foreach ($parsed['images'] ?? [] as $image) {
+                if (!isset($groupIds[$image['group_key']]) &&
+                    (!$retainSource || ($image['sheet'] !== null && !isset($selectedSet[$image['sheet']])))) continue;
+                $pictureStatement ??= $db->prepare('INSERT INTO municipality_workbook_images
+                    (import_id,group_key,source_row,mime,image_bytes,related_groups) VALUES (?,?,?,?,?,?)');
+                $pictureStatement->execute([$importId, $image['group_key'], $image['source_row'], $image['mime'],
+                    base64_decode($image['bytes'], true), json_encode($image['related_groups'] ?? [], JSON_THROW_ON_ERROR)]);
             }
             $checkCurrent = $db->prepare('SELECT COUNT(*) FROM municipality_dataset_rows WHERE is_current=1 AND borehole_id=?');
             $remainingLayers = $db->prepare('SELECT COUNT(*) FROM soil_layers WHERE borehole_id=?');
@@ -355,7 +389,7 @@ final class MunicipalityImportService
         } catch (Throwable $error) {
             error_log('Municipality import cache invalidation: ' . $error->getMessage());
         }
-        return ['import_id' => $importId, 'mode' => $mode, 'totals' => $plan['totals'],
+        return ['import_id' => $importId, 'mode' => $mode, 'totals' => $plan['totals'], 'retained_source_rows' => $retainSource,
             'active_rows' => (int) $metrics['active_rows'], 'boreholes' => (int) $metrics['boreholes'],
             'gis_boreholes' => (int) $metrics['gis_boreholes']];
     }

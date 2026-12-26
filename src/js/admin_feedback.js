@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
             title: message.dataset.title || undefined,
             text: message.textContent.trim()
         };
-        if (typeof AppToast !== 'undefined') AppToast.fire(options);
+        if (typeof AppToast !== 'undefined' && AppToast) AppToast.fire(options);
         else if (window.Swal) Swal.fire({ ...options, toast: true, position: 'bottom-end', showConfirmButton: false, timer: 4000 });
         else {
             message.hidden = false;

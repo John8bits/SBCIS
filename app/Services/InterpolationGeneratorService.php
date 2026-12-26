@@ -28,9 +28,7 @@ final class InterpolationGeneratorService
             throw new RuntimeException('Insufficient observations for interpolation.');
         }
 
-        $path = dirname(__DIR__, 2) . '/src/qgis/southern_leyte_barangays.geojson';
-        $json = @file_get_contents($path);
-        if ($json === false) throw new RuntimeException('Barangay geometry is unavailable.');
+        $json = BoundaryData::read('barangays');
         $barangays = json_decode($json, true, 512, JSON_THROW_ON_ERROR);
         if (($barangays['type'] ?? '') !== 'FeatureCollection' || empty($barangays['features'])) {
             throw new RuntimeException('Barangay geometry is invalid.');

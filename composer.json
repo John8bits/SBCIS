@@ -2,8 +2,11 @@
     "name": "sbcis/sbcis",
     "description": "Southern Leyte Soil Bearing Capacity Information System",
     "require": {
-        "php": "^8.2",
+        "php": "~8.4.0 || ~8.5.0 || ~8.6.0",
         "ext-mbstring": "*",
-        "openspout/openspout": "^4.28"
+        "openspout/openspout": "5.16.2",
+        "ext-simplexml": "*",
+        "ext-gd": "*",
+        "ext-pdo_mysql": "*"
     }
 }

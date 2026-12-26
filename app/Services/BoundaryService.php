@@ -16,12 +16,7 @@ final class BoundaryService
     public function __construct(?array $collection = null)
     {
         if ($collection === null) {
-            $file = dirname(__DIR__, 2) . '/src/qgis/southern_leyte_boundary.geojson';
-            $json = @file_get_contents($file);
-            if ($json === false) {
-                throw new RuntimeException('Study boundary unavailable.');
-            }
-            $collection = json_decode($json, true, 512, JSON_THROW_ON_ERROR);
+            $collection = json_decode(BoundaryData::read('boundary'), true, 512, JSON_THROW_ON_ERROR);
         }
         if (($collection['type'] ?? '') !== 'FeatureCollection' || empty($collection['features'])) {
             throw new RuntimeException('Invalid study boundary.');

@@ -38,6 +38,9 @@ $preview = [
     'workbook' => basename($path), 'sha256' => $sha, 'mode' => $mode,
     'selected_municipalities' => $plan['selected'], 'totals' => $plan['totals'],
     'per_municipality' => $plan['per_sheet'], 'review' => $plan['review'],
+    'matched_workbook_pictures' => count(array_filter($parsed['images'] ?? [], static fn(array $image): bool => $image['assigned'])),
+    'unassigned_workbook_pictures' => count(array_filter($parsed['images'] ?? [], static fn(array $image): bool => !$image['assigned'])),
+    'source_warnings' => $plan['source_warnings'],
     'blockers' => $plan['blockers'], 'can_apply' => $plan['can_apply'],
     'preview_hash' => $plan['fingerprint'],
 ];

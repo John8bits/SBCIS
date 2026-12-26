@@ -58,14 +58,13 @@ final class CompiledDataImport
                     $number = 0;
                     foreach ($sheet->getRowIterator() as $row) {
                         ++$number;
-                        $cells = $row->getCells();
-                        if (count($cells) > self::MAX_COLUMNS) {
+                        if ($row->getNumCells() > self::MAX_COLUMNS) {
                             throw new DomainException("Row $number has more than 64 columns.");
                         }
-                        $values = [];
-                        foreach ($cells as $cell) {
+                        $values = array_fill(0, $row->getNumCells(), null);
+                        foreach ($row->cells as $index => $cell) {
                             $value = $cell->getValue();
-                            $values[] = $cell instanceof FormulaCell || (!is_scalar($value) && $value !== null)
+                            $values[$index] = $cell instanceof FormulaCell || (!is_scalar($value) && $value !== null)
                                 ? null : (string) $value;
                         }
                         yield $number => $values;
@@ -152,8 +151,7 @@ final class CompiledDataImport
 
     private function readWorkbook(string $path, callable $read): array
     {
-        $options = new Options();
-        $options->SHOULD_PRESERVE_EMPTY_ROWS = true;
+        $options = new Options(SHOULD_PRESERVE_EMPTY_ROWS: true);
         $reader = new Reader($options);
         try {
             $reader->open($path);

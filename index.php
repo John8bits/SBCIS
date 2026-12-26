@@ -69,6 +69,7 @@ $escape = static fn($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'UT
   <link rel="stylesheet" href="src/css/alerts.css?v=<?= filemtime(__DIR__ . '/src/css/alerts.css') ?>">
   <script src="src/js/modal-origin.js?v=<?= filemtime(__DIR__ . '/src/js/modal-origin.js') ?>"></script>
   <link rel="stylesheet" href="src/css/map-theme.css?v=<?= filemtime(__DIR__ . '/src/css/map-theme.css') ?>">
+  <link rel="stylesheet" href="src/css/landing-hero.css?v=<?= filemtime(__DIR__ . '/src/css/landing-hero.css') ?>">
   <link rel="stylesheet" href="src/css/home-map-preview.css?v=<?= filemtime(__DIR__ . '/src/css/home-map-preview.css') ?>">
   <script defer src="src/js/hero-map.js?v=<?= filemtime(__DIR__ . '/src/js/hero-map.js') ?>"></script>
 
@@ -139,85 +140,28 @@ $escape = static fn($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'UT
   </header>
 
   <main id="main-content">
-<section class="hero" id="home">
-
-      <div class="hero-overlay"></div>
-
-      <div class="hero-pattern"></div>
-
+    <section class="hero" id="home" aria-labelledby="heroTitle">
       <div class="container hero-content">
-
-        <div class="hero-copy reveal">
-
-          <p class="eyebrow">
-            DATA FOR A STRONGER SOUTHERN LEYTE
-          </p>
-
-          <h1>
-            Soil Bearing Capacity
-            <span>Information System</span>
-          </h1>
-
-          <p class="hero-text">
-
-            A GIS-based platform for accessible soil investigation data to support safe,
-            sustainable, and cost-effective construction planning in
-            Southern Leyte.
-
-          </p>
-
+        <div class="hero-copy">
+          <p class="eyebrow">Southern Leyte, Philippines</p>
+          <h1 id="heroTitle">Soil Bearing Capacity <span>Information System</span></h1>
+          <p class="hero-text">Explore soil investigation records and bearing capacity estimates across Southern Leyte to inform preliminary planning.</p>
           <div class="hero-actions">
-
             <a href="views/gis.php" class="btn btn-primary">
-
-              <i class="fa-regular fa-map"></i>
-
-              Explore GIS Map
-
+              Explore GIS map <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </a>
-
-            <a href="#soil-data" class="btn btn-outline-light">
-
-              <i class="fa-regular fa-file-lines"></i>
-
-              Explore Soil Data
-
-            </a>
-
+            <a href="#soil-data" class="btn btn-outline-light">Browse soil data</a>
           </div>
-
-          <div class="hero-evidence" aria-label="System capabilities">
-            <span><i class="fa-solid fa-vector-square" aria-hidden="true"></i> PSGC boundaries</span>
-            <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Borehole records</span>
-            <span><i class="fa-solid fa-chart-area" aria-hidden="true"></i> IDW estimates</span>
-          </div>
-
         </div>
 
-        <div class="hero-visual reveal">
-
-          <div class="hero-map-card">
-
+        <div class="hero-visual">
+          <section class="hero-map-card" aria-labelledby="heroMapTitle">
             <div class="mini-map-header">
-
-              <div>
-
-                <span class="mini-label">
-                  SOUTHERN LEYTE
-                </span>
-
-                <strong>
-                  Soil Bearing Capacity
-                </strong>
-
-              </div>
-
-              <span class="mini-map-state"><i aria-hidden="true"></i> GIS preview</span>
-
+              <h2 id="heroMapTitle">Borehole map preview</h2>
             </div>
 
             <div class="hero-map-stage">
-              <iframe id="heroMap" class="mini-map" src="views/home_map_preview.php" title="Southern Leyte bearing capacity map preview" style="display:block;width:100%;border:0"></iframe>
+              <iframe id="heroMap" class="mini-map" src="views/home_map_preview.php" title="Southern Leyte bearing capacity map preview"></iframe>
               <div id="heroInterpolationLegend" class="hero-interpolation-legend" hidden>
                 <strong>Bearing capacity</strong>
                 <?php foreach (array_merge(Config\InterpolationConfig::bearingCapacityClasses(), [Config\InterpolationConfig::UNKNOWN_BEARING_CAPACITY]) as $class): ?>
@@ -226,18 +170,12 @@ $escape = static fn($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'UT
               </div>
             </div>
             <div class="hero-map-actions">
+              <p id="heroMapStatus" class="hero-map-note" role="status">Loading map…</p>
               <button id="heroMapReset" type="button" disabled>Reset view</button>
-              <a href="views/gis.php">Open full map <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
             </div>
-            <p id="heroMapStatus" class="hero-map-note" role="status">Loading map...</p>
-
-
-          </div>
-
+          </section>
         </div>
-
       </div>
-
     </section>
 
 <section class="section records-section" id="soil-data" aria-labelledby="soil-data-title">
@@ -297,13 +235,13 @@ $escape = static fn($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'UT
 
           <div class="about-image reveal">
 
-            <img src="src/images/soil_data.jpg" alt="Southern Leyte landscape" loading="lazy" decoding="async">
+            <img src="src/images/southern-leyte-coast.jpg?v=2" alt="Illustrated aerial view of forested hills and a turquoise bay" loading="lazy" decoding="async">
 
             <div class="about-image-caption">
 
               <i class="fa-solid fa-location-dot"></i>
 
-              Southern Leyte, Philippines
+              Inspired by Southern Leyte
 
             </div>
 
@@ -727,292 +665,9 @@ $escape = static fn($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'UT
 
   </div>
 
-  <div class="login-modal" id="loginModal" aria-hidden="true">
-
-    <div class="login-modal-overlay" id="loginOverlay"></div>
-
-    <div class="login-modal-card" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
-
-      <button type="button" class="modal-close" id="closeLogin" aria-label="Close login">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-
-      <div class="login-form-wrapper">
-
-        <div class="modal-logo">
-
-          <div class="modal-logo-mark">
-
-            <img src="src/images/logo.png" alt="Southern Leyte Soil Information System logo">
-
-          </div>
-
-          <div class="modal-logo-copy">
-
-            <strong>SOUTHERN LEYTE</strong>
-
-            <span>
-              SOIL INFORMATION SYSTEM
-            </span>
-
-          </div>
-
-        </div>
-
-        <div class="form-header">
-          <h2 id="loginTitle"><?= ($_GET['super_admin'] ?? '') === '1' ? 'Super Admin sign in' : 'Sign in' ?></h2>
-        </div>
-
-        <p class="form-description">
-          Enter your account credentials to continue.
-        </p>
-
-        <form action="app/Controllers/login_process.php" method="POST" class="login-form">
-          <input type="hidden" name="csrf" value="<?= $escape($_SESSION['login_csrf']) ?>">
-
-          <div class="form-group">
-
-            <label for="email">
-              Email Address
-            </label>
-
-            <div class="input-wrapper">
-
-              <i class="fa-regular fa-envelope"></i>
-
-              <input type="email" id="email" name="email" placeholder="Enter your email address" autocomplete="email"
-                required>
-
-            </div>
-
-          </div>
-
-          <div class="form-group">
-
-            <div class="label-row">
-
-              <label for="password">
-                Password
-              </label>
-
-              <a href="views/forgot_password.php" class="forgot-link" id="forgotPassword">
-                Forgot password?
-              </a>
-
-            </div>
-
-            <div class="input-wrapper">
-
-              <i class="fa-solid fa-lock"></i>
-
-              <input type="password" id="password" name="password" placeholder="Enter your password"
-                autocomplete="current-password" required>
-
-              <button type="button" class="password-toggle" id="passwordToggle" aria-label="Show password">
-
-                <i class="fa-regular fa-eye"></i>
-
-              </button>
-
-            </div>
-
-          </div>
-
-          <p class="form-description">Your session expires after inactivity.</p>
-
-          <button type="submit" class="login-submit">
-
-            <span>
-              Sign In
-            </span>
-
-            <i class="fa-solid fa-arrow-right"></i>
-
-          </button>
-
-          <span class="authorized-note">Authorized personnel only</span>
-        </form>
-
-      </div>
-
-    </div>
-
-  </div>
-
-
+  <?php require __DIR__ . '/views/partials/login_dialog.php'; ?>
+  <script src="src/js/login-modal.js?v=<?= filemtime(__DIR__ . '/src/js/login-modal.js') ?>"></script>
   <script>
-
-    const loginModal = document.getElementById("loginModal");
-    const openLogin = document.getElementById("openLogin");
-    const closeLogin = document.getElementById("closeLogin");
-    const loginOverlay = document.getElementById("loginOverlay");
-    const passwordInput = document.getElementById("password");
-    const passwordToggle = document.getElementById("passwordToggle");
-
-
-    function openLoginModal(source) {
-
-      if (!loginModal) return;
-
-      loginModal.classList.add("active");
-
-      loginModal.setAttribute(
-        "aria-hidden",
-        "false"
-      );
-
-      document.body.classList.add(
-        "login-modal-open"
-      );
-
-      window.SBCISModalOrigin?.apply(
-        loginModal.querySelector(".login-modal-card"),
-        source
-      );
-
-      setTimeout(function () {
-
-        const email =
-          document.getElementById("email");
-
-        if (email) {
-
-
-          email.focus();
-
-        }
-
-      }, 300);
-
-    }
-
-
-    function closeLoginModal() {
-
-      if (!loginModal) return;
-
-      loginModal.classList.remove("active");
-
-      loginModal.setAttribute(
-        "aria-hidden",
-        "true"
-      );
-
-      document.body.classList.remove(
-        "login-modal-open"
-      );
-
-    }
-
-    if (openLogin) {
-
-      openLogin.addEventListener(
-        "click",
-        function (event) {
-
-          event.preventDefault();
-
-          openLoginModal(event.currentTarget);
-
-        }
-      );
-
-    }
-
-    if (closeLogin) {
-
-      closeLogin.addEventListener(
-        "click",
-        function () {
-
-          closeLoginModal();
-
-        }
-      );
-
-    }
-
-    if (loginOverlay) {
-
-      loginOverlay.addEventListener(
-        "click",
-        function () {
-
-          closeLoginModal();
-
-        }
-      );
-
-    }
-    document.addEventListener(
-      "keydown",
-      function (event) {
-
-        if (
-          event.key === "Escape" &&
-          loginModal &&
-          loginModal.classList.contains("active")
-        ) {
-
-          closeLoginModal();
-
-        }
-
-      }
-    );
-
-    if (
-      passwordToggle &&
-      passwordInput
-    ) {
-
-      passwordToggle.addEventListener(
-        "click",
-        function () {
-
-          const isPassword =
-            passwordInput.type === "password";
-
-          passwordInput.type =
-            isPassword
-              ? "text"
-              : "password";
-
-          this.innerHTML =
-            isPassword
-              ? '<i class="fa-regular fa-eye-slash"></i>'
-              : '<i class="fa-regular fa-eye"></i>';
-
-          this.setAttribute(
-            "aria-label",
-            isPassword
-              ? "Hide password"
-              : "Show password"
-          );
-
-        }
-      );
-
-    }
-
-    const footerLogin =
-      document.getElementById("footerLogin");
-
-    if (footerLogin) {
-
-      footerLogin.addEventListener(
-        "click",
-        function (event) {
-
-          event.preventDefault();
-
-          openLoginModal(event.currentTarget);
-
-        }
-      );
-
-    }
-
     const urlParams =
       new URLSearchParams(
         window.location.search

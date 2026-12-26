@@ -60,7 +60,14 @@ final class MunicipalityDatasetService
         $query->bindValue(':limit', $perPage, PDO::PARAM_INT);
         $query->bindValue(':offset', ($page - 1) * $perPage, PDO::PARAM_INT);
         $query->execute();
-        return ['rows' => $query->fetchAll(PDO::FETCH_ASSOC), 'total' => $total, 'pages' => $pages, 'page' => $page];
+        $rows = $query->fetchAll(PDO::FETCH_ASSOC);
+        $pictures = $this->pictures($rows);
+        $sourcePictures = $this->sourcePictures($rows);
+        foreach ($rows as &$row) {
+            $row['images'] = $pictures[$row['borehole_id']] ?? $sourcePictures[$row['import_id']][$row['group_key']] ?? [];
+        }
+        unset($row);
+        return ['rows' => $rows, 'total' => $total, 'pages' => $pages, 'page' => $page];
     }
 
     public function history(): array
@@ -68,6 +75,146 @@ final class MunicipalityDatasetService
         return $this->database->query('SELECT import_id,source_file,imported_at,source_rows,active_rows,
             borehole_count,gis_borehole_count,issue_count,import_mode,status FROM municipality_dataset_imports
             ORDER BY import_id DESC LIMIT 20')->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function exportWorkbook(string $path, bool $normalizeSpacing = false): void
+    {
+        $query = $this->database->query('SELECT * FROM municipality_dataset_rows WHERE is_current=1
+            ORDER BY source_sheet, import_id, source_row');
+        $records = [];
+        $rows = $query->fetchAll(PDO::FETCH_ASSOC);
+        foreach ($rows as $record) {
+            if ($normalizeSpacing) {
+                foreach (['municipality', 'barangay', 'project', 'borehole_label', 'soil_classification'] as $field) {
+                    $record[$field] = trim(preg_replace('/[\h]+/u', ' ', $record[$field]));
+                }
+            }
+            $block = $record['borehole_id'] ?? ($record['group_key'] ?: 'row-' . $record['row_id']);
+            $records[$record['source_sheet']][$block][] = $record;
+        }
+        $pictures = $this->pictures($rows);
+        $sourcePictures = $this->sourcePictures($rows);
+        $review = $this->reviewPictures((int) ($this->state()['active_import_id'] ?? 0));
+        $drawings = $pictureColumns = $additionalPictures = [];
+        $sheetNumber = count(MunicipalityWorkbook::SHEETS);
+        $writer = new MunicipalityXlsxWriter($path);
+        try {
+            foreach (MunicipalityWorkbook::SHEETS as $index => $name) {
+                $writer->startSheet($name, [9, 18, 18, 38, 14, 18, 18, 18, 38, 18, 18, 38, 32, 14], [14]);
+                $writer->addRow([...MunicipalityWorkbook::HEADERS, 'Image', MunicipalityWorkbook::BLOCK_COLUMN], 22, true);
+                $excelRow = 2;
+                foreach ($records[$name] ?? [] as $block) {
+                    foreach ($block as $indexInBlock => $row) {
+                        $hasLayerData = $row['depth_raw'] !== '' || $row['soil_classification'] !== '' || $row['spt_raw'] !== ''
+                            || $row['bearing_capacity_raw'] !== '' || $row['foundation_condition'] !== '';
+                        $identity = $indexInBlock === 0 || !$hasLayerData ? [$row['source_no'] ?? '', $row['municipality'], $row['barangay'],
+                            $row['project'], $row['borehole_label'], $row['latitude_raw'], $row['longitude_raw']] : array_fill(0, 7, '');
+                        $identity[0] = $row['source_no'] ?? '';
+                        $images = $indexInBlock === 0 ?
+                            ($pictures[$row['borehole_id']] ?? $sourcePictures[$row['import_id']][$row['group_key']] ?? []) : [];
+                        $exportRow = [...$identity, $row['depth_raw'],
+                            $row['soil_classification'], $row['spt_raw'], $row['bearing_capacity_raw'], $row['foundation_condition'],
+                            $indexInBlock === 0 && !$images ? 'No image available' : '',
+                            $indexInBlock === 0 ? 'Start' : 'Continuation'];
+                        $height = $images ? MunicipalityExcelImages::ROW_HEIGHT : 0;
+                        if ($images) {
+                            $drawings[$index + 1][$excelRow] = [array_shift($images)];
+                            foreach ($images as $additional) $additionalPictures[] = [$name, $excelRow, $additional];
+                        }
+                        $writer->addRow($exportRow, $height);
+                        $excelRow++;
+                    }
+                }
+            }
+            if ($additionalPictures) {
+                $writer->startSheet(MunicipalityWorkbookImages::ADDITIONAL_SHEET, [23, 19, 32]);
+                $writer->addRow(['Municipality', 'Record row', 'Additional image'], 22, true);
+                $pictureColumns[++$sheetNumber] = 2;
+                foreach ($additionalPictures as $index => [$town, $recordRow, $picture]) {
+                    $writer->addRow([$town, $recordRow, ''], MunicipalityExcelImages::ROW_HEIGHT);
+                    $drawings[$sheetNumber][$index + 2] = [$picture];
+                }
+            }
+            if ($review) {
+                $writer->startSheet(MunicipalityWorkbookImages::REVIEW_SHEET, [18, 48, 32]);
+                $writer->addRow(['Source row', 'Status', 'Image'], 22, true);
+                $pictureColumns[++$sheetNumber] = 2;
+                foreach ($review as $index => $picture) {
+                    $writer->addRow([(int) $picture['source_row'], 'Borehole assignment needs review', ''], MunicipalityExcelImages::ROW_HEIGHT);
+                    $drawings[$sheetNumber][$index + 2] = [$picture];
+                }
+            }
+        } finally {
+            $writer->close();
+        }
+        if ($drawings) (new MunicipalityExcelImages($this->database))->embed($path, $drawings, $pictureColumns);
+    }
+
+    private function pictures(array $rows): array
+    {
+        $boreholes = array_values(array_unique(array_filter(array_column($rows, 'borehole_id'))));
+        if (!$boreholes) return [];
+        $placeholders = implode(',', array_fill(0, count($boreholes), '?'));
+        try {
+            $select = $this->database->prepare("SELECT DISTINCT p.image_id, p.mime, p.source_row, r.borehole_id
+                FROM municipality_workbook_images p JOIN municipality_dataset_rows r
+                    ON r.import_id=p.import_id AND (r.group_key=p.group_key OR JSON_CONTAINS(p.related_groups, JSON_QUOTE(r.group_key)))
+                WHERE r.is_current=1 AND r.active_eligible=1 AND r.borehole_id IN ($placeholders)
+                ORDER BY p.source_row,p.image_id");
+            $select->execute($boreholes);
+            $pictures = [];
+            foreach ($select as $picture) $pictures[$picture['borehole_id']][] = $picture;
+            return $pictures;
+        } catch (\PDOException $error) {
+            if (($error->errorInfo[1] ?? null) !== 1146) throw $error;
+            return [];
+        }
+    }
+
+    private function sourcePictures(array $rows): array
+    {
+        $imports = array_values(array_unique(array_column(array_filter($rows, static fn(array $row): bool =>
+            $row['borehole_id'] === null && $row['group_key'] !== ''), 'import_id')));
+        if (!$imports) return [];
+        $placeholders = implode(',', array_fill(0, count($imports), '?'));
+        try {
+                $query = $this->database->prepare("SELECT image_id, import_id, group_key, mime, related_groups
+                FROM municipality_workbook_images WHERE import_id IN ($placeholders) ORDER BY source_row,image_id");
+            $query->execute($imports);
+            $pictures = [];
+            foreach ($query as $image) {
+                foreach ([$image['group_key'], ...json_decode($image['related_groups'] ?? '[]', true, 512, JSON_THROW_ON_ERROR)] as $key) {
+                    $pictures[$image['import_id']][$key][] = $image;
+                }
+            }
+            return $pictures;
+        } catch (\PDOException $error) {
+            if (($error->errorInfo[1] ?? null) !== 1146) throw $error;
+            return [];
+        }
+    }
+
+    public function reviewPictures(int $import): array
+    {
+        try {
+            $query = $this->database->prepare('SELECT p.image_id,p.source_row,p.mime FROM municipality_workbook_images p
+                WHERE p.import_id=? AND NOT EXISTS (SELECT 1 FROM municipality_dataset_rows r
+                    WHERE r.import_id=p.import_id AND r.group_key=p.group_key AND r.is_current=1)
+                ORDER BY p.source_row,p.image_id');
+            $query->execute([$import]);
+            return $query->fetchAll(PDO::FETCH_ASSOC);
+        } catch (\PDOException $error) {
+            if (($error->errorInfo[1] ?? null) !== 1146) throw $error;
+            return [];
+        }
+    }
+
+    public function sourceImage(int $image, int $import): ?array
+    {
+        $query = $this->database->prepare('SELECT mime,image_bytes FROM municipality_workbook_images
+            WHERE image_id=? AND import_id=?');
+        $query->execute([$image, $import]);
+        return $query->fetch(PDO::FETCH_ASSOC) ?: null;
     }
 
     public function validationRows(): array

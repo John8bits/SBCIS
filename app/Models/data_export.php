@@ -99,6 +99,11 @@ function sbcis_prepare_rows_csv(array $rows, array $columns)
 function sbcis_write_backup(PDO $db, $stream): void
 {
     $tables = sbcis_backup_data_tables();
+    $schema = sbcis_backup_schema_tables();
+    if ($db->query("SHOW TABLES LIKE 'municipality\_workbook\_images'")->fetchColumn()) {
+        $tables[] = 'municipality_workbook_images';
+        $schema[] = 'municipality_workbook_images';
+    }
     fwrite($stream, "-- SBCIS data backup | " . gmdate('Y-m-d H:i:s') . " UTC\n" .
         "-- Restore into an EMPTY MySQL database. This file never drops or overwrites tables.\n" .
         "-- Includes location, borehole, soil-layer, and audit records with archived research data preserved.\n" .
@@ -117,7 +122,7 @@ function sbcis_write_backup(PDO $db, $stream): void
         "SET SQL_MODE = 'NO_AUTO_VALUE_ON_ZERO';\n" .
         "SET FOREIGN_KEY_CHECKS = 0;\n" .
         "SET UNIQUE_CHECKS = 0;\n\n");
-    foreach (sbcis_backup_schema_tables() as $table) {
+    foreach ($schema as $table) {
         $definition = $db->query('SHOW CREATE TABLE `' . $table . '`')->fetch(PDO::FETCH_NUM)[1];
         fwrite($stream, $definition . ";\n\n");
     }

@@ -22,9 +22,7 @@ $parsed = (new MunicipalityWorkbook())->parseFile($path);
 foreach ($parsed['rows'] as $row) $source[$row['sheet']][$row['source_row']] = $row;
 
 // Re-read physical row numbers and actual merged ranges. Do not fill down across blank cells.
-$options = new Options();
-$options->SHOULD_PRESERVE_EMPTY_ROWS = true;
-$options->SHOULD_LOAD_MERGE_CELLS = true;
+$options = new Options(SHOULD_PRESERVE_EMPTY_ROWS: true, SHOULD_LOAD_MERGE_CELLS: true);
 $reader = new Reader($options);
 $reader->open($path);
 $cells = $notes = $types = $columns = [];
@@ -36,10 +34,11 @@ try {
         $offset = null;
         foreach ($sheet->getRowIterator() as $n => $row) {
             if ($n > 6000) throw new DomainException("Out of range: $name!$n");
-            $values = [];
-            foreach ($row->getCells() as $cell) {
+            $values = array_fill(0, min(128, $row->getNumCells()), '');
+            foreach ($row->cells as $index => $cell) {
+                if ($index >= 128) break;
                 $value = $cell->getValue();
-                $values[] = $cell instanceof FormulaCell || !is_scalar($value) ? '' : trim((string)$value);
+                $values[$index] = $cell instanceof FormulaCell || !is_scalar($value) ? '' : trim((string)$value);
             }
             if (!array_filter($values, 'strlen')) continue;
             if ($offset === null) {

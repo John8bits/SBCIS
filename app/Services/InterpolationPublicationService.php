@@ -263,9 +263,8 @@ final class InterpolationPublicationService
 
     private function isTrustedBarangaySubset(array $output): bool
     {
-        $path = dirname(__DIR__, 2) . '/src/qgis/southern_leyte_barangays.geojson';
-        $json = @file_get_contents($path);
-        if ($json === false || !is_string($output['geometry_source_hash'] ?? null) ||
+        $json = BoundaryData::read('barangays');
+        if (!is_string($output['geometry_source_hash'] ?? null) ||
             !hash_equals(hash('sha256', $json), $output['geometry_source_hash'])) return false;
 
         $source = json_decode($json, true, 512, JSON_THROW_ON_ERROR);

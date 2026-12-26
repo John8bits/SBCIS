@@ -1,4 +1,4 @@
-const AppToast = Swal.mixin({
+const AppToast = window.Swal?.mixin({
     toast: true,
     position: 'bottom-end',
     showConfirmButton: false,
@@ -7,7 +7,7 @@ const AppToast = Swal.mixin({
     timerProgressBar: true,
     width: '340px',
     didOpen: toast => {
-        toast.addEventListener('mouseenter', Swal.stopTimer);
-        toast.addEventListener('mouseleave', Swal.resumeTimer);
+        toast.addEventListener('mouseenter', window.Swal.stopTimer);
+        toast.addEventListener('mouseleave', window.Swal.resumeTimer);
     }
 });
