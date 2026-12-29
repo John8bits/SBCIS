@@ -87,6 +87,12 @@ final class MunicipalityWorkbookImages
                         }
                         $hash = hash('sha256', $bytes);
                         $originalGroup = $row['group_key'] ?? '';
+                        // A report may also be repeated on a blank spacer after a borehole.
+                        // Only accept an exact duplicate already linked to the preceding record.
+                        if (!$row && isset($sheetRows[$physicalRow - 1]) &&
+                            isset($images[$sheetRows[$physicalRow - 1]['group_key'] . ':' . $hash])) {
+                            continue;
+                        }
                         $originalRow = $row['source_row'] ?? $physicalRow;
                         $originAdjusted = false;
                         if (!in_array($hash, $reviewed['unassigned'] ?? [], true) || !$corrections) {
@@ -129,7 +135,7 @@ final class MunicipalityWorkbookImages
                         if (isset($images[$id])) continue;
                         if (!isset($encoded[$hash])) {
                             $totalBytes += strlen($bytes);
-                            if ($totalBytes > MunicipalityWorkbook::MAX_BYTES) throw new DomainException('Workbook pictures exceed 40 MB in total.');
+                            if ($totalBytes > MunicipalityWorkbook::MAX_BYTES) throw new DomainException('Workbook pictures exceed 64 MB in total.');
                             $encoded[$hash] = base64_encode($bytes);
                         }
                         $images[$id] = ['sheet' => $row['sheet'] ?? null, 'group_key' => $groupKey, 'assigned' => $assigned,

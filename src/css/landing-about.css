@@ -1,0 +1,320 @@
+/* About section — clean editorial / engineering layout */
+main > #about.about-section {
+  position: relative;
+  background: #f3f7f4;
+  border-top: 1px solid #dce6df;
+  border-bottom: 1px solid #dce6df;
+  padding-block: clamp(68px, 7.5vw, 104px);
+}
+
+/* Remove decorative giant background ring for a cleaner institutional look */
+main > #about.about-section::before {
+  content: none;
+}
+
+#about .about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+  max-width: 1180px;
+  margin-inline: auto;
+}
+
+/* Left column: framed photography + structured provincial specification footer */
+#about .about-media-card {
+  padding: 12px;
+  border: 1px solid #d5e2da;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow:
+    0 14px 36px rgba(13, 52, 38, 0.07),
+    0 2px 8px rgba(13, 52, 38, 0.04);
+}
+
+#about .about-image {
+  position: relative;
+  height: auto;
+  aspect-ratio: 4 / 3.45;
+  overflow: hidden;
+  border: 1px solid #e0eae4;
+  border-radius: 10px;
+  background: #e4eee8;
+  box-shadow: none;
+}
+
+#about .about-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  transition: transform 0.45s ease;
+}
+
+#about .about-media-card:hover .about-image img {
+  transform: scale(1.025);
+}
+
+#about .about-media-footer {
+  padding: 14px 6px 4px;
+}
+
+#about .about-media-location {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e8f0eb;
+}
+
+#about .about-media-place {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #132f25;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+
+#about .about-media-place i {
+  color: #146b4d;
+  font-size: 13px;
+}
+
+#about .about-media-region {
+  color: #5b7166;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+#about .about-specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+#about .about-spec {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+  padding-inline: 12px;
+  border-left: 1px solid #e8f0eb;
+}
+
+#about .about-spec:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+#about .about-spec dd {
+  margin: 0;
+  color: #0e2e23;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+#about .about-spec dt {
+  color: #5d7469;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* Right column: editorial copy, structured pillars & authoritative notice */
+#about .about-copy {
+  min-width: 0;
+}
+
+#about .about-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  color: #146b4d;
+  font-size: 11.5px;
+  font-weight: 750;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+#about .about-kicker::before {
+  content: "";
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
+  background: #146b4d;
+}
+
+#about .about-copy h2 {
+  margin: 0;
+  color: #0e2a20;
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+#about .about-lead {
+  max-width: 58ch;
+  margin: 16px 0 0;
+  color: #2f473c;
+  font-size: 16px;
+  line-height: 1.7;
+  font-weight: 450;
+}
+
+#about .about-body {
+  max-width: 58ch;
+  margin: 12px 0 0;
+  color: #4f665b;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* Structured 3-pillar panel (clean hairline rows, zero fluff) */
+#about .about-pillars {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  border: 1px solid #d7e4dc;
+  border-radius: 12px;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(13, 52, 38, 0.04);
+}
+
+#about .about-pillar {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-items: start;
+  gap: 13px;
+  padding: 15px 18px;
+}
+
+#about .about-pillar + .about-pillar {
+  border-top: 1px solid #eaf1ed;
+}
+
+#about .about-pillar-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: #edf6f1;
+  color: #146b4d;
+  font-size: 14px;
+  margin-top: 1px;
+}
+
+#about .about-pillar h3 {
+  margin: 0;
+  color: #132f25;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+#about .about-pillar p {
+  margin: 3px 0 0;
+  color: #536a5f;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+/* Authoritative engineering reference notice */
+#about .about-note {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 15px 18px;
+  border: 1px solid #cfe0d6;
+  border-left: 3px solid #146b4d;
+  border-radius: 10px;
+  background: #eaf3ed;
+  box-shadow: none;
+  color: #3a5448;
+}
+
+#about .about-note > i {
+  margin-top: 2px;
+  color: #146b4d;
+  font-size: 15px;
+}
+
+#about .about-note p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: #3a5448;
+}
+
+#about .about-note strong {
+  color: #113428;
+  font-weight: 700;
+}
+
+@media (max-width: 960px) {
+  #about .about-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    max-width: 700px;
+  }
+
+  #about .about-image {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 520px) {
+  main > #about.about-section {
+    padding-block: 52px;
+  }
+
+  #about .about-media-card {
+    padding: 10px;
+    border-radius: 14px;
+  }
+
+  #about .about-media-location {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  #about .about-spec {
+    padding-inline: 8px;
+  }
+
+  #about .about-spec dd {
+    font-size: 15px;
+  }
+
+  #about .about-pillar {
+    padding: 13px 14px;
+    gap: 11px;
+  }
+
+  #about .about-note {
+    padding: 13px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #about .about-image img {
+    transition: none;
+  }
+
+  #about .about-media-card:hover .about-image img {
+    transform: none;
+  }
+}

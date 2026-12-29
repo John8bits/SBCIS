@@ -33,19 +33,36 @@ class SbcisInterpolation {
         this.fetcher = options.fetcher || ((url, init) => window.fetch(url, init));
         this.geometry = options.geometry || null;
         this.requestId = 0;
+        this.siteSelector = globalThis.document?.getElementById?.('siteModel');
+        if (this.siteSelector) {
+            this.siteModels = JSON.parse(document.getElementById('siteModels').textContent);
+            this.siteSelector.onchange = () => this.refresh();
+        }
         this.listeners = [];
         this.destroyed = false;
         this.busy = false;
         this.pane = map.createPane('interpolationPane');
         Object.assign(this.pane.style, { zIndex: '350', pointerEvents: 'none' });
-        this.setVisible(false);
+        this.panelToggle = this.element('surface-toggle');
+        this.panelOpacity = this.element('panel-opacity-input');
+        this.panelOpacityValue = this.element('panel-opacity-value');
         if (typeof document !== 'undefined') {
             this.opacityInput = document.querySelector('#gisEstimateOpacity');
             this.opacityOutput = document.querySelector('#gisEstimateOpacityValue');
             this.floatingLegend = document.querySelector('#gisSurfaceLegend');
+            this.toolbarToggle = document.querySelector('#toggleSurface');
         }
+        this.setVisible(false);
         this.setOpacity(this.opacityInput?.value || 40);
         if (this.opacityInput) this.on(this.opacityInput, 'input', () => this.setOpacity(this.opacityInput.value));
+        if (this.panelOpacity) this.on(this.panelOpacity, 'input', () => this.setOpacity(this.panelOpacity.value));
+        if (this.panelToggle && this.toolbarToggle) this.on(this.panelToggle, 'click', () => {
+            if (!this.legend) return;
+            this.toolbarToggle.click();
+            if (this.visible && window.matchMedia?.('(max-width: 760px)').matches) {
+                document.querySelector('#closeInsights')?.click();
+            }
+        });
         this.layer = L.geoJSON(null, {
             pane: 'interpolationPane',
             interactive: false,
@@ -73,6 +90,13 @@ class SbcisInterpolation {
     }
 
     async request(action, signal) {
+        if (action === 'result' && this.siteSelector) {
+            const model = this.siteModels[this.siteSelector.value];
+            const quality=document.getElementById('siteQuality');
+            if (quality) quality.textContent = model.sites.length+' project sites · '+model.surface_values.length+
+                ' barangays · Leave-one-out MAE '+model.validation.mae+' kPa · RMSE '+model.validation.rmse+' kPa';
+            return {status:'current',result:{...model}};
+        }
         const regenerate = action === 'regenerate';
         const response = await this.fetcher(this.base + 'app/Controllers/interpolation.php?action=' + action, {
             method: regenerate ? 'POST' : 'GET',
@@ -128,10 +152,13 @@ class SbcisInterpolation {
                 result.surface = surface;
                 window.SBCIS_ACTIVE_INTERPOLATION = result;
                 this.layer.addData(result.surface);
-                this.element('measurement').textContent = this.variableLabel(result.variable);
                 this.element('method').textContent = result.method;
+                const methodSection = this.element('method-section');
+                if (methodSection) methodSection.hidden = false;
                 const generated = result.generated_at ? new Date(result.generated_at) : null;
-                this.element('generated').textContent = generated && !Number.isNaN(generated.valueOf())
+                const generatedLabel = this.element('generated');
+                generatedLabel.hidden = false;
+                generatedLabel.textContent = generated && !Number.isNaN(generated.valueOf())
                     ? 'Updated ' + generated.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })
                     : 'Current published model';
                 const features = result.surface.features;
@@ -139,15 +166,19 @@ class SbcisInterpolation {
                 this.element('observations').textContent = inputCount === null ? '—' : this.number(inputCount);
                 const supported = features.filter(SbcisInterpolation.hasEstimate).length;
                 this.element('coverage').textContent = supported + ' barangay' + (supported === 1 ? '' : 's');
-                this.element('model').textContent = result.method?.startsWith('IDW')
-                    ? 'IDW estimate'
-                    : (result.method || 'Published');
                 this.element('output-range').textContent = this.number(result.legend.min) + '–' + this.number(result.legend.max) + ' ' + result.legend.unit;
                 this.element('legend').textContent = (result.publication_mode === 'qa' ? 'LOCAL QA — invented measurements. ' : '') + 'Surface range: ' + this.number(result.legend.min) + '–' +
                     this.number(result.legend.max) + ' ' + result.legend.unit + '.';
                 this.element('scale').hidden = false;
                 this.setTicks(result.legend);
                 this.updateFloatingLegend(result.legend);
+                const bands = this.element('bands');
+                const bandsSection = this.element('bands-section');
+                if (bands && bandsSection && typeof document !== 'undefined') {
+                    this.renderBands(bands, result.legend);
+                    bandsSection.hidden = false;
+                }
+                this.updateSurfaceControls();
                 if (typeof window.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
                     window.dispatchEvent(new CustomEvent('sbcis:interpolation-updated', { detail: result }));
                 }
@@ -181,8 +212,14 @@ class SbcisInterpolation {
         this.legend = null;
         this.colorScale = null;
         window.SBCIS_ACTIVE_INTERPOLATION = null;
-        for (const name of ['generated', 'observations', 'coverage', 'model', 'output-range']) this.element(name).textContent = '—';
+        for (const name of ['observations', 'coverage', 'output-range']) this.element(name).textContent = '—';
+        this.element('generated').hidden = true;
+        for (const name of ['bands-section', 'method-section']) {
+            const section = this.element(name);
+            if (section) section.hidden = true;
+        }
         if (this.floatingLegend) this.floatingLegend.hidden = true;
+        this.updateSurfaceControls();
         if (typeof window.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
             window.dispatchEvent(new CustomEvent('sbcis:interpolation-updated', { detail: null }));
         }
@@ -208,7 +245,16 @@ class SbcisInterpolation {
         unit.textContent = 'Published range · ' + legend.unit;
         gradient.style.background = 'none';
         gradient.classList.add('gis-category-legend');
-        gradient.replaceChildren();
+        this.renderBands(gradient, legend);
+        card.hidden = !this.visible;
+    }
+
+    renderBands(container, legend) {
+        SbcisInterpolation.renderBands(container, legend);
+    }
+
+    static renderBands(container, legend) {
+        container.replaceChildren();
         const bands = [...(legend.classes || []), { key: 'unsupported', label: 'No estimate' }];
         for (const band of bands) {
             const row = document.createElement('div');
@@ -219,9 +265,8 @@ class SbcisInterpolation {
             const label = document.createElement('span');
             label.textContent = band.range ? `${band.label} · ${band.range} ${legend.unit}` : band.label;
             row.append(swatch, label);
-            gradient.append(row);
+            container.append(row);
         }
-        card.hidden = !this.visible;
     }
 
     setOpacity(value) {
@@ -229,14 +274,33 @@ class SbcisInterpolation {
         if (!Number.isFinite(percent)) return;
         const opacity = Math.max(0, Math.min(100, percent));
         this.pane.style.opacity = String(opacity / 100);
-        if (this.opacityOutput) this.opacityOutput.textContent = opacity + '%';
-        this.opacityInput?.setAttribute('aria-valuetext', opacity + '%');
+        for (const output of [this.opacityOutput, this.panelOpacityValue]) {
+            if (output) output.textContent = opacity + '%';
+        }
+        for (const input of [this.opacityInput, this.panelOpacity]) {
+            if (!input) continue;
+            input.value = String(opacity);
+            input.setAttribute('aria-valuetext', opacity + '%');
+        }
     }
 
     setVisible(visible) {
         this.visible = visible;
         this.pane.style.display = visible ? '' : 'none';
         if (this.floatingLegend) this.floatingLegend.hidden = !visible || !this.legend;
+        this.updateSurfaceControls();
+    }
+
+    updateSurfaceControls() {
+        const available = Boolean(this.legend);
+        const showing = available && this.visible;
+        if (this.panelToggle) {
+            this.panelToggle.disabled = !available || !this.toolbarToggle;
+            this.panelToggle.setAttribute('aria-pressed', String(showing));
+            this.panelToggle.textContent = showing ? 'Hide surface' : 'Show surface on map';
+        }
+        const opacity = this.element('panel-opacity');
+        if (opacity) opacity.hidden = !showing;
     }
 
     static measurementLocationCount(features) {
@@ -324,7 +388,7 @@ class SbcisInterpolation {
             const countText = typeof document === 'undefined' ? '' : (document.querySelector('#visibleBoreholeCount')?.textContent || '');
             const noVisiblePoints = countText === '0';
             this.element('status').textContent = status === 'current' ?
-                'A published interpolation is available. Use the eye control to show or hide it.' :
+                'The latest published estimate is available to display.' :
                 status === 'loading' ? 'Loading the latest approved interpolation...' :
                 noVisiblePoints ? 'No borehole measurements are available for interpolation.' :
                 'No current interpolation is available. Borehole records remain accessible on the map.';
@@ -332,7 +396,7 @@ class SbcisInterpolation {
         }
         const messages = {
             loading: 'Checking interpolation readiness and publication status...',
-            current: 'The surface matches the current source records.',
+            current: 'Published from the latest source records.',
             needs_regeneration: 'Source records changed. Update the surface.',
             no_data: 'No valid records are available for interpolation.',
             insufficient_data: 'Not enough valid measurement locations are available.',
@@ -353,12 +417,10 @@ class SbcisInterpolation {
             `${data.eligible_count} usable ${data.eligible_count === 1 ? 'point' : 'points'}`,
             data.consolidated_count && `${data.consolidated_count} matching observations consolidated`,
             data.conflicting_coordinate_group_count && `${data.conflicting_coordinate_group_count} ${data.conflicting_coordinate_group_count === 1 ? 'location needs' : 'locations need'} review`,
-            data.excluded_count && `${data.excluded_count} excluded`
+            data.excluded_count && `${data.excluded_count} layer observations not used`
         ].filter(Boolean).join(', ') + '.' : '';
         this.element('reasons').textContent = data ? Object.entries(data.exclusion_reasons || {})
             .map(([reason, count]) => this.reasonLabel(reason) + ': ' + count).join('; ') : '';
-        this.element('measurement').textContent = data ? this.variableLabel(data.variable) : 'Not configured';
-        this.element('method').textContent = data?.method || 'Not available';
         this.element('metadata').textContent = data ? 'Measurement: ' + this.variableLabel(data.variable) +
             '. Method: ' + (data.method || 'not approved') + '. Last generated: ' + (data.last_generated_at || 'never') +
             (data.published_outdated ? ' (outdated; hidden from public map)' : '') +

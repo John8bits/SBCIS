@@ -30,10 +30,14 @@ const absent = {status:'unavailable',result:null};
 const adminStatus = status => ({status, eligible_count:0,excluded_count:2,exclusion_reasons:{outside_study_boundary:2},
     outside_borehole_count:2,source_hash:'fixture',variable:null,method:null,last_generated_at:null});
 (async () => {
-    const legendElements = new Map(['#gisSurfaceLegend','#gisSurfaceLegendMin','#gisSurfaceLegendMax','#gisSurfaceLegendUnit','#gisSurfaceGradient'].map(key => [key,new Element()]));
+    const legendElements = new Map(['#gisSurfaceLegend','#gisSurfaceLegendMin','#gisSurfaceLegendMax','#gisSurfaceLegendUnit','#gisSurfaceGradient',
+        '#toggleSurface','#gisEstimateOpacity','#gisEstimateOpacityValue'].map(key => [key,new Element()]));
     global.document = { querySelector: key => legendElements.get(key) || null, createElement: () => new Element() };
     const root = new Element(); root.dataset.mode = 'public';
     const viewer = new Interpolation(map,{root});
+    const panelToggle = viewer.element('surface-toggle');
+    legendElements.get('#toggleSurface').click = () => viewer.setVisible(!viewer.visible);
+    assert.equal(panelToggle.disabled, true, 'Surface control is unavailable before publication loads');
     const old = requests.shift();
     assert.ok(old.url.endsWith('action=result'), 'Public automatically loads result');
     viewer.refresh();
@@ -51,10 +55,20 @@ const adminStatus = status => ({status, eligible_count:0,excluded_count:2,exclus
     const legend = legendElements.get('#gisSurfaceLegend');
     assert.equal(viewer.pane.style.display,'none','A published response must not enable the pane');
     assert.equal(legend.hidden,true);
-    viewer.setVisible(true);
+    assert.equal(panelToggle.disabled, false);
+    assert.equal(viewer.element('bands-section').hidden, false);
+    assert.ok(viewer.element('bands').children[0].children[1].textContent.includes('< 100'));
+    panelToggle.listeners.click();
     assert.equal(viewer.pane.style.display,'');
     assert.equal(legend.hidden,false);
-    viewer.setVisible(false);
+    assert.equal(panelToggle['aria-pressed'], 'true');
+    const panelOpacity = viewer.element('panel-opacity-input');
+    panelOpacity.value = '75';
+    panelOpacity.listeners.input();
+    assert.equal(viewer.pane.style.opacity, '0.75');
+    assert.equal(legendElements.get('#gisEstimateOpacity').value, '75');
+    panelToggle.listeners.click();
+    assert.equal(viewer.element('panel-opacity').hidden, true);
     viewer.refresh(); response(requests.shift(),published); await tick();
     assert.equal(viewer.pane.style.display,'none','Refresh preserved the hidden pane');
     assert.equal(legend.hidden,true);
@@ -66,6 +80,7 @@ const adminStatus = status => ({status, eligible_count:0,excluded_count:2,exclus
     assert.ok(category.children[1].textContent.includes('< 100'), 'Legend hides fixed classification threshold');
     viewer.clearPublication();
     assert.equal(legendElements.get('#gisSurfaceLegend').hidden, true, 'Removed surface retains floating legend');
+    assert.equal(panelToggle.disabled, true, 'Stale surfaces cannot be shown from the details panel');
     delete global.document;
     viewer.refresh(); response(requests.shift(),{status:'outdated',result:null}); await tick();
     assert.equal(viewer.layer.data,null,'Outdated surface removed');

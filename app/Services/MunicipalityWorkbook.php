@@ -5,9 +5,6 @@ declare(strict_types=1);
 namespace App\Services;
 
 use DomainException;
-use OpenSpout\Common\Entity\Cell\FormulaCell;
-use OpenSpout\Reader\XLSX\Reader;
-use OpenSpout\Reader\XLSX\Options;
 use Throwable;
 
 /** Parses municipality workbooks and source tabs with the municipal data headers. */
@@ -18,7 +15,7 @@ final class MunicipalityWorkbook
         'Sogod', 'Libagon', 'Saint Bernard', 'San Juan', 'Anahawan', 'Hinunangan',
         'Hinundayan', 'Silago', 'Limasawa', 'San Ricardo', 'Liloan', 'Pintuyan', 'San Francisco',
     ];
-    public const MAX_BYTES = 40 * 1024 * 1024;
+    public const MAX_BYTES = 64 * 1024 * 1024;
     public const HEADERS = ['No.', 'Municipality', 'Barangay', 'Projects', 'Borehole ID', 'Latitude',
         'Longitude', 'Depth (m)', 'Soil Classification', 'SPT N-Value', 'Allowable SBC (kPa)', 'Foundation Condition'];
     public const BLOCK_COLUMN = 'SBCIS Borehole Block';
@@ -39,7 +36,7 @@ final class MunicipalityWorkbook
     public function parseFile(string $path, bool $portable = false): array
     {
         if (!is_file($path) || filesize($path) < 1 || filesize($path) > self::MAX_BYTES) {
-            throw new DomainException('Upload a non-empty .xlsx workbook up to 40 MB.');
+            throw new DomainException('Upload a non-empty .xlsx workbook up to 64 MB.');
         }
         if (!class_exists(\ZipArchive::class) || !class_exists(\SimpleXMLElement::class)) {
             throw new DomainException('PHP ZIP and SimpleXML are required for workbook uploads.');
@@ -99,6 +96,12 @@ final class MunicipalityWorkbook
                     }
                     if ($layout === null) continue;
                     $cells = self::orderedColumns($cells, $layout);
+                    // Combined SBC/condition columns can contain recommendation text.
+                    if ($layout[11] === null && !is_numeric($cells[10] ?? '') &&
+                        preg_match('/^(?:Recommended\b|footing width\b)/i', trim($cells[10] ?? ''))) {
+                        $cells[11] = $cells[10];
+                        $cells[10] = '';
+                    }
                     if (!array_filter($cells, static fn($v) => $v !== '')) continue;
                     if (($cells[1] ?? '') !== '') {
                         $municipality = self::canonical($cells[1]);
@@ -131,43 +134,10 @@ final class MunicipalityWorkbook
 
     private function readRows(string $path, bool $portable): iterable
     {
-        $autoload = dirname(__DIR__, 2) . '/vendor/autoload.php';
-        // Hosted uploads use the ZIP/XML reader so a missing or incompatible
-        // Composer installation cannot prevent an administrator from importing.
-        if ($portable || PHP_SAPI !== 'cli' || PHP_VERSION_ID < 80400 || !is_file($autoload)) {
-            yield from MunicipalityXlsxParts::worksheets($path, self::MAX_ROWS);
-            return;
-        }
-        require_once $autoload;
-        if (!class_exists(Reader::class) || !(new \ReflectionClass(Options::class))->isReadOnly()) {
-            yield from MunicipalityXlsxParts::worksheets($path, self::MAX_ROWS);
-            return;
-        }
-        $reader = new Reader(new Options(SHOULD_PRESERVE_EMPTY_ROWS: true));
-        try {
-            $reader->open($path);
-            foreach ($reader->getSheetIterator() as $sheet) {
-                $rows = [];
-                $number = 0;
-                foreach ($sheet->getRowIterator() as $row) {
-                    if (++$number > self::MAX_ROWS) throw new DomainException($sheet->getName() . ' exceeds 6,000 rows.');
-                    $cells = array_fill(0, min(128, $row->getNumCells()), '');
-                    foreach ($row->cells as $index => $cell) {
-                        if ($index >= 128) break;
-                        $value = $cell->getValue();
-                        $cells[$index] = $cell instanceof FormulaCell || (!is_scalar($value) && $value !== null)
-                            ? '' : (is_float($value) ? json_encode($value, JSON_THROW_ON_ERROR) : trim((string) $value));
-                    }
-                    if (array_filter($cells, static fn($value) => $value !== '')) $rows[$number] = $cells;
-                }
-                yield [$sheet->getName(), $rows];
-            }
-        } finally {
-            $reader->close();
-        }
+        // Use the original XML decimal strings in CLI, preview and hosted imports.
+        yield from MunicipalityXlsxParts::worksheets($path, self::MAX_ROWS);
     }
 
-    /** Array input also supports deterministic tests without an XLSX extension. */
     public function parseSheets(array $sheets, array $locations = [], array $blockRows = []): array
     {
         $selected = [];
@@ -268,7 +238,7 @@ final class MunicipalityWorkbook
                 $counts[$name]['source_rows']++;
                 $rowIssues = [];
                 if ($context['group'] === '' || $context['borehole'] === '') $rowIssues[] = 'Missing borehole identity.';
-                if ($context['barangay'] === '') $rowIssues[] = 'Missing barangay.';
+
                 $depthPair = self::depth($depth, $context['last_depth']);
                 if ($depthPair === null) $rowIssues[] = 'Invalid or missing depth.';
                 elseif ($context['last_depth'] !== null && $depthPair[1] < $context['last_depth']) $rowIssues[] = 'Depth sequence restarts without a new borehole.';
@@ -281,6 +251,7 @@ final class MunicipalityWorkbook
                 if (isset($seenRows[$hash])) $rowIssues[] = 'Duplicate depth record.';
                 $seenRows[$hash] = true;
                 $warnings = [];
+                if ($context['barangay'] === '') $warnings[] = 'Missing barangay.';
                 if ($sbc === '') $warnings[] = 'Bearing capacity is not recorded; this layer cannot contribute to SBC interpolation.';
                 foreach (array_merge($rowIssues, $warnings) as $message) {
                     $this->issue($issues, $counts[$name], $name, (int) $number, 'record', $message);
@@ -301,7 +272,7 @@ final class MunicipalityWorkbook
             }
         }
         foreach ($groups as &$group) {
-            $cleanCoordinate = static fn(string $value): string => preg_replace('/^(-?\d+\.\d+)\.$/D', '$1', $value);
+            $cleanCoordinate = static fn(string $value): string => preg_replace('/^(-?\d+\.\d+)\.$/D', '$1', str_replace('..', '.', $value));
             $lat = $cleanCoordinate($group['latitude_raw']);
             $lon = $cleanCoordinate($group['longitude_raw']);
             if ($lat === '' || $lon === '') {
@@ -322,7 +293,7 @@ final class MunicipalityWorkbook
             }
             if ($group['coordinate_status'] !== 'verified') {
                 $this->issue($issues, $counts[$group['sheet']], $group['sheet'], $group['start_row'],
-                    'coordinates', 'Coordinates need administrator verification; excluded from GIS.');
+                    'coordinates', 'Check the source location against the mapped boundary. Coordinates retained for GIS review.');
             }
         }
         unset($group);
@@ -343,7 +314,7 @@ final class MunicipalityWorkbook
         $atCoordinate = [];
         foreach ($firstObservations as $key => $observation) {
             $group = $groups[$key];
-            $coordinate = sprintf('%.7F,%.7F', $group['latitude'], $group['longitude']);
+            $coordinate = MunicipalityXlsxParts::decimalKey($group['latitude_raw']) . ',' . MunicipalityXlsxParts::decimalKey($group['longitude_raw']);
             $atCoordinate[$coordinate][$key] = $observation;
         }
         foreach ($atCoordinate as $observations) {
@@ -364,6 +335,7 @@ final class MunicipalityWorkbook
 
     private static function depth(string $raw, ?float $previous): ?array
     {
+        if (preg_match('/^\d+,\d{1,2}$/D', trim($raw))) $raw = str_replace(',', '.', trim($raw));
         $raw = str_replace(['–', '—'], '-', trim($raw));
         if (str_contains($raw, '-')) $raw = preg_replace('/(?<=\d):(?=\d{2}\b)/', '.', $raw);
         if (preg_match('/^(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)$/D', $raw, $parts)) {
@@ -374,7 +346,7 @@ final class MunicipalityWorkbook
         return $from >= 0 && $to > $from && $to <= 500 ? [$from, $to] : null;
     }
 
-    private static function headerMap(array $cells): ?array
+    public static function headerMap(array $cells): ?array
     {
         $key = static fn(string $value): string => preg_replace('/[^a-z0-9]+/', '', strtolower($value));
         $actual = array_map($key, $cells);
@@ -383,10 +355,17 @@ final class MunicipalityWorkbook
             $aliases = match ($label) {
                 'projects' => ['projects', 'project', 'projectname'],
                 'depthm' => ['depthm', 'depth'],
-                'allowablesbckpa' => ['allowablesbckpa', 'sbckpa'],
+                'allowablesbckpa' => ['allowablesbckpa', 'sbckpa', 'allowablesbckpafoundationcondition',
+                    'allowablesbcfootingcondition', 'allowabalesbcfoundationcondition', 'allowablesbcandfoundationcondition'],
+                'foundationcondition' => ['foundationcondition', 'footingcondition'],
                 default => [$label],
             };
             $matches = array_keys(array_filter($actual, static fn(string $value): bool => in_array($value, $aliases, true)));
+            if (!$matches && $label === 'foundationcondition' && isset($positions[10]) &&
+                str_ends_with($actual[$positions[10]], 'condition')) {
+                $positions[] = null;
+                continue;
+            }
             if (count($matches) !== 1 && $index !== 0) return null;
             $positions[] = $matches[0] ?? null;
         }

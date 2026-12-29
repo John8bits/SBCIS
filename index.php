@@ -70,13 +70,16 @@ $escape = static fn($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'UT
   <script src="src/js/modal-origin.js?v=<?= filemtime(__DIR__ . '/src/js/modal-origin.js') ?>"></script>
   <link rel="stylesheet" href="src/css/map-theme.css?v=<?= filemtime(__DIR__ . '/src/css/map-theme.css') ?>">
   <link rel="stylesheet" href="src/css/landing-hero.css?v=<?= filemtime(__DIR__ . '/src/css/landing-hero.css') ?>">
+  <link rel="stylesheet" href="src/css/landing-about.css?v=<?= filemtime(__DIR__ . '/src/css/landing-about.css') ?>">
   <link rel="stylesheet" href="src/css/home-map-preview.css?v=<?= filemtime(__DIR__ . '/src/css/home-map-preview.css') ?>">
   <script defer src="src/js/hero-map.js?v=<?= filemtime(__DIR__ . '/src/js/hero-map.js') ?>"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5"></script>
   <script src="src/js/toast.js"></script>
   <script src="src/js/loading-state.js?v=<?= filemtime(__DIR__ . '/src/js/loading-state.js') ?>"></script>
-
+  <?php if (is_file(__DIR__ . '/src/css/login-dialog.css')): ?>
+  <link rel="stylesheet" href="src/css/login-dialog.css?v=<?= filemtime(__DIR__ . '/src/css/login-dialog.css') ?>">
+  <?php endif; ?>
 
 </head>
 
@@ -140,24 +143,103 @@ $escape = static fn($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'UT
   </header>
 
   <main id="main-content">
+    <?php
+    $heroMetrics = [];
+    if ($home['boreholes'] !== null) {
+        $heroMetrics[] = [
+            'icon' => 'fa-location-crosshairs',
+            'value' => number_format((int) $home['boreholes']),
+            'label' => 'Borehole records',
+        ];
+    }
+    if ($home['municipalities'] !== null) {
+        $heroMetrics[] = [
+            'icon' => 'fa-map-pin',
+            'value' => number_format((int) $home['municipalities']),
+            'label' => 'Municipalities & city',
+        ];
+    }
+    if ($home['soilLayers'] !== null) {
+        $heroMetrics[] = [
+            'icon' => 'fa-layer-group',
+            'value' => number_format((int) $home['soilLayers']),
+            'label' => 'Soil layers',
+        ];
+    } elseif ($home['barangays'] !== null) {
+        $heroMetrics[] = [
+            'icon' => 'fa-draw-polygon',
+            'value' => number_format((int) $home['barangays']),
+            'label' => 'Barangays indexed',
+        ];
+    }
+    ?>
     <section class="hero" id="home" aria-labelledby="heroTitle">
+      <div class="hero-backdrop-grid" aria-hidden="true"></div>
       <div class="container hero-content">
         <div class="hero-copy">
-          <p class="eyebrow">Southern Leyte, Philippines</p>
-          <h1 id="heroTitle">Soil Bearing Capacity <span>Information System</span></h1>
-          <p class="hero-text">Explore soil investigation records and bearing capacity estimates across Southern Leyte to inform preliminary planning.</p>
-          <div class="hero-actions">
-            <a href="views/gis.php" class="btn btn-primary">
-              Explore GIS map <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-            </a>
-            <a href="#soil-data" class="btn btn-outline-light">Browse soil data</a>
+          <div class="hero-eyebrow">
+            <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+            <span>Southern Leyte, Philippines</span>
+            <span class="hero-eyebrow-sep" aria-hidden="true"></span>
+            <span class="hero-eyebrow-tag">Public GIS Portal</span>
           </div>
+
+          <h1 id="heroTitle">Soil Bearing Capacity <span>Information System</span></h1>
+
+          <p class="hero-text">Explore soil investigation records and bearing capacity estimates across Southern Leyte to support safer preliminary planning.</p>
+
+          <div class="hero-actions">
+            <a href="views/gis.php" class="btn btn-primary hero-btn-primary">
+              <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
+              <span>Explore GIS map</span>
+              <i class="fa-solid fa-arrow-right hero-btn-arrow" aria-hidden="true"></i>
+            </a>
+            <a href="#soil-data" class="btn btn-outline-light hero-btn-secondary">
+              <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+              <span>Browse soil data</span>
+            </a>
+          </div>
+
+          <?php if ($heroMetrics !== []): ?>
+          <dl class="hero-metrics" aria-label="System data coverage">
+            <?php foreach ($heroMetrics as $metric): ?>
+            <div class="hero-metric">
+              <span class="hero-metric-icon" aria-hidden="true">
+                <i class="fa-solid <?= $escape($metric['icon']) ?>"></i>
+              </span>
+              <div class="hero-metric-copy">
+                <dt><?= $escape($metric['label']) ?></dt>
+                <dd><?= $escape($metric['value']) ?></dd>
+              </div>
+            </div>
+            <?php endforeach; ?>
+          </dl>
+          <?php endif; ?>
+
+          <ul class="hero-highlights" aria-label="Platform capabilities">
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> SPT &amp; soil stratigraphy</li>
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Bearing capacity (kPa)</li>
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Preliminary planning reference</li>
+          </ul>
         </div>
 
         <div class="hero-visual">
+          <div class="hero-visual-glow" aria-hidden="true"></div>
           <section class="hero-map-card" aria-labelledby="heroMapTitle">
             <div class="mini-map-header">
-              <h2 id="heroMapTitle">Borehole map preview</h2>
+              <div class="mini-map-title-group">
+                <span class="mini-map-icon" aria-hidden="true">
+                  <i class="fa-solid fa-earth-asia"></i>
+                </span>
+                <div>
+                  <h2 id="heroMapTitle">Borehole map preview</h2>
+                  <p class="mini-map-subtitle">Interactive provincial GIS coverage</p>
+                </div>
+              </div>
+              <span class="hero-live-pill">
+                <span class="hero-live-dot" aria-hidden="true"></span>
+                Live GIS
+              </span>
             </div>
 
             <div class="hero-map-stage">
@@ -170,8 +252,17 @@ $escape = static fn($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'UT
               </div>
             </div>
             <div class="hero-map-actions">
-              <p id="heroMapStatus" class="hero-map-note" role="status">Loading map…</p>
-              <button id="heroMapReset" type="button" disabled>Reset view</button>
+              <div class="hero-map-status-wrap">
+                <span class="hero-map-status-icon" aria-hidden="true"><i class="fa-solid fa-database"></i></span>
+                <p id="heroMapStatus" class="hero-map-note" role="status">Loading map…</p>
+              </div>
+              <div class="hero-map-controls">
+                <button id="heroMapReset" type="button" disabled>
+                  <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                  <span>Reset view</span>
+                </button>
+                <a class="hero-map-open" href="views/gis.php">Open full map <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+              </div>
             </div>
           </section>
         </div>
@@ -227,97 +318,84 @@ $escape = static fn($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'UT
       </div>
     </section>
 
-<section class="section about-section" id="about">
-
+<section class="section about-section" id="about" aria-labelledby="aboutTitle">
       <div class="container">
-
         <div class="about-layout">
 
-          <div class="about-image reveal">
-
-            <img src="src/images/southern-leyte-coast.jpg?v=2" alt="Illustrated aerial view of forested hills and a turquoise bay" loading="lazy" decoding="async">
-
-            <div class="about-image-caption">
-
-              <i class="fa-solid fa-location-dot"></i>
-
-              Inspired by Southern Leyte
-
+          <figure class="about-media-card reveal">
+            <div class="about-image">
+              <img src="src/images/southern-leyte-coast.jpg?v=2" alt="Aerial coastal landscape inspired by Southern Leyte, Philippines" loading="lazy" decoding="async">
             </div>
-
-          </div>
+            <figcaption class="about-media-footer">
+              <div class="about-media-location">
+                <span class="about-media-place">
+                  <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                  Southern Leyte Province
+                </span>
+                <span class="about-media-region">Region VIII, Philippines</span>
+              </div>
+              <dl class="about-specs" aria-label="Provincial coverage summary">
+                <div class="about-spec">
+                  <dt>Cities &amp; Mun.</dt>
+                  <dd><?= $escape($home['municipalities'] !== null ? number_format((int) $home['municipalities']) : '19') ?></dd>
+                </div>
+                <div class="about-spec">
+                  <dt>Barangays</dt>
+                  <dd><?= $escape($home['barangays'] !== null ? number_format((int) $home['barangays']) : '500') ?></dd>
+                </div>
+                <div class="about-spec">
+                  <dt>Bearing Unit</dt>
+                  <dd>kPa</dd>
+                </div>
+              </dl>
+            </figcaption>
+          </figure>
 
           <div class="about-copy reveal">
+            <p class="about-kicker">About the System</p>
 
-            <p class="section-kicker">
-              ABOUT THE SYSTEM
+            <h2 id="aboutTitle">Better soil data for better decisions.</h2>
+
+            <p class="about-lead">
+              The Southern Leyte Soil Bearing Capacity Information System organizes soil investigation records into an accessible, GIS-based platform for viewing provincial ground data.
             </p>
 
-            <h2>
-              Better soil data for better decisions.
-            </h2>
-
-            <p>
-              The Southern Leyte Soil Bearing Capacity
-              Information System is designed to organize
-              soil investigation information and provide
-              an accessible GIS-based platform for viewing
-              available data.
+            <p class="about-body">
+              By pairing geographic boundaries with standardized borehole logs and bearing capacity estimates, SBCIS supports preliminary site screening, academic research, and informed local planning.
             </p>
 
-            <p>
-              By combining geographic information,
-              soil investigation records, and a simple
-              web interface, the system aims to support
-              preliminary planning, research, and
-              informed decision-making.
-            </p>
+            <ul class="about-pillars">
+              <li class="about-pillar">
+                <span class="about-pillar-icon" aria-hidden="true"><i class="fa-solid fa-folder-tree"></i></span>
+                <div>
+                  <h3>Organized soil information</h3>
+                  <p>Borehole records, SPT values, and soil layer profiles structured by municipality and barangay.</p>
+                </div>
+              </li>
+              <li class="about-pillar">
+                <span class="about-pillar-icon" aria-hidden="true"><i class="fa-solid fa-map-location-dot"></i></span>
+                <div>
+                  <h3>GIS-based location visualization</h3>
+                  <p>Interactive provincial boundaries and mapped borehole points for rapid spatial reference.</p>
+                </div>
+              </li>
+              <li class="about-pillar">
+                <span class="about-pillar-icon" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span>
+                <div>
+                  <h3>Accessible public reference</h3>
+                  <p>Open preliminary geotechnical context for civil engineers, LGUs, planners, and researchers.</p>
+                </div>
+              </li>
+            </ul>
 
-            <div class="about-points">
-
-              <div>
-
-                <i class="fa-solid fa-check"></i>
-
-                <span>
-                  Organized soil information
-                </span>
-
-              </div>
-
-              <div>
-
-                <i class="fa-solid fa-check"></i>
-
-                <span>
-                  GIS-based location visualization
-                </span>
-
-              </div>
-
-              <div>
-
-                <i class="fa-solid fa-check"></i>
-
-                <span>
-                  Accessible public reference
-                </span>
-
-              </div>
-
-            </div>
-
-            <div class="about-note">
+            <div class="about-note" role="note">
               <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
               <p><strong>Reference information only.</strong> SBCIS supports preliminary understanding and research; it does not replace a site-specific geotechnical investigation or professional engineering assessment.</p>
             </div>
-
           </div>
 
         </div>
-
       </div>
-
     </section>
 
 <section class="section users-section">

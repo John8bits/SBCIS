@@ -237,7 +237,7 @@ class SbcisDistanceMeasure {
     refreshRecords() {
         if (!this.active || this.mode !== 'site' || !this.points.length) return;
         const site = this.points[0];
-        this.element('coordinates').textContent = 'Site: ' + site.lat.toFixed(6) + ', ' + site.lng.toFixed(6);
+        this.element('coordinates').textContent = 'Site: ' + site.lat + ', ' + site.lng;
         this.element('warning').hidden = true;
         const loaded = this.records();
         const updatedSelection = this.selected && loaded.find(record => this.recordKey(record) === this.recordKey(this.selected));

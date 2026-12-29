@@ -68,6 +68,63 @@ final class MunicipalityXlsxParts
         return $text;
     }
 
+    // Trim formatting zeros only. Never quantize two nearby sites into the same import key.
+    public static function decimalKey(string $value): string
+    {
+        $value = trim($value);
+        if (!preg_match('/^([+-]?)([0-9]+)(?:\.([0-9]*))?$/D', $value, $parts)) return $value;
+        $whole = ltrim($parts[2], '0') ?: '0';
+        $fraction = rtrim($parts[3] ?? '', '0');
+        $sign = $parts[1] === '-' && ($whole !== '0' || $fraction !== '') ? '-' : '';
+        return $sign . $whole . ($fraction === '' ? '' : '.' . $fraction);
+    }
+
+    private static function applySiteMerges(array &$rows, SimpleXMLElement $sheet, int $limit): void
+    {
+        $ranges = [];
+        foreach ($sheet->mergeCells->mergeCell ?? [] as $merge) {
+            if (!preg_match('/^([A-Z]{1,2})([1-9]\d*):\1([1-9]\d*)$/D', (string) $merge['ref'], $m)) continue;
+            $start = (int) $m[2];
+            $end = (int) $m[3];
+            if ($end <= $start || $end > $limit) continue;
+            $column = 0;
+            foreach (str_split($m[1]) as $letter) $column = $column * 26 + ord($letter) - 64;
+            $ranges[$start][] = [$column - 1, $end];
+        }
+        $layout = null;
+        $active = [];
+        foreach ($rows as $number => &$cells) {
+            if (isset($cells[0]) || count($cells) >= 10) {
+                $header = MunicipalityWorkbook::headerMap($cells);
+                if ($header !== null) {
+                    $layout = $header;
+                    $active = [];
+                    continue;
+                }
+            }
+            if (!$layout) continue;
+            foreach ($ranges[$number] ?? [] as [$column, $end]) {
+                $value = $cells[$column] ?? '';
+                if ($value !== '' && in_array($column, $layout, true)) {
+                    $active[$column] = [$end, $value];
+                }
+            }
+            // A merge can supply multiple boreholes. Do not turn continuation rows into new sites.
+            foreach ($active as $column => [$end, $value]) {
+                if ($number > $end) {
+                    unset($active[$column]);
+                    continue;
+                }
+                if (($cells[$column] ?? '') !== '') continue;
+                $field = array_search($column, $layout, true);
+                if ($field === 4 || $field === 0) continue;
+                if (in_array($field, [1,2,3,5,6,7], true) && ($cells[$layout[4]] ?? '') === '') continue;
+                $cells[$column] = $value;
+            }
+        }
+        unset($cells);
+    }
+
     public static function worksheets(string $path, int $maxRows): iterable
     {
         $zip = new ZipArchive();
@@ -81,7 +138,8 @@ final class MunicipalityXlsxParts
                 if (!str_starts_with($part, 'xl/worksheets/')) continue;
                 $name = (string) $sheet['name'];
                 $rows = [];
-                foreach (self::xml($zip, $part)->sheetData->row as $row) {
+                $worksheet = self::xml($zip, $part);
+                foreach ($worksheet->sheetData->row as $row) {
                     $number = (int) $row['r'];
                     if ($number > $maxRows) throw new DomainException("$name exceeds 6,000 rows.");
                     if ($number < 1) continue;
@@ -96,6 +154,8 @@ final class MunicipalityXlsxParts
                         $rows[$number] = array_replace(array_fill(0, max(array_keys($cells)) + 1, ''), $cells);
                     }
                 }
+                self::applySiteMerges($rows, $worksheet, $maxRows);
+                unset($worksheet);
                 yield [$name, $rows];
             }
         } finally {

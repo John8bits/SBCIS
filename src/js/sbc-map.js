@@ -168,7 +168,7 @@ window.SbcMap = (() => {
         const metric = value => value == null || !String(value).trim() || !Number.isFinite(Number(value)) ? missing : value + ' m';
         fields([['Project',record.project_name],['Total borehole depth',metric(record.borehole_depth_m)],
             ['Municipality',record.municipality_name],['Barangay',record.barangay_name],
-            ['Coordinates',[record.latitude,record.longitude].map(x => Number(x).toFixed(7)).join(', ')],
+            ['Latitude, longitude',record.coordinate_text || [record.latitude,record.longitude].map(Number).join(', ')],
             ['Elevation',metric(record.elevation_m)]]);
         body.append(element('h3','Soil layers'));
         if (!record.layers?.length) body.append(element('p',missing));

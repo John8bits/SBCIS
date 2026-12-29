@@ -8,6 +8,31 @@ function sbcis_get_database(): ?PDO
     return App\Database\Connection::get();
 }
 
+// Excel can carry more precision than the seven-decimal spatial index.
+// Respect later edits: only use a source pair if both values round to the stored site.
+function sbcis_map_coordinates(PDO $db, array $boreholes): array
+{
+    if (!$boreholes) return [];
+    $ids = implode(',', array_map('intval', array_keys($boreholes)));
+    $sql = "SELECT DISTINCT r.borehole_id, r.latitude_raw, r.longitude_raw
+            FROM municipality_dataset_rows r JOIN boreholes b ON b.borehole_id=r.borehole_id
+            WHERE r.is_current=1 AND r.import_id=b.source_dataset_id AND b.coordinate_status='verified'
+              AND r.borehole_id IN ($ids)";
+    foreach ($db->query($sql, PDO::FETCH_ASSOC) as $row) {
+        $id = (int) $row['borehole_id'];
+        $pair = $labels = [];
+        foreach (['latitude','longitude'] as $axis) {
+            $value = preg_replace('/^(-?\d+\.\d+)\.$/D', '$1', str_replace('..', '.', trim((string)$row[$axis.'_raw'])));
+            if (!preg_match('/^-?\d+(?:\.\d+)?$/D', $value) || $boreholes[$id][$axis] === null ||
+                round((float)$value, 7) !== round((float)$boreholes[$id][$axis], 7)) continue 2;
+            $pair[$axis] = (float) $value;
+            $labels[] = $value;
+        }
+        $boreholes[$id] = $pair + ['coordinate_text' => implode(', ', $labels)] + $boreholes[$id];
+    }
+    return array_values($boreholes);
+}
+
 function sbcis_fetch_map_boreholes(PDO $db): array
 {
     $stmt = $db->query("
@@ -66,7 +91,7 @@ function sbcis_fetch_map_boreholes(PDO $db): array
         }
     }
 
-    return array_values($boreholes);
+    return sbcis_map_coordinates($db, $boreholes);
 }
 
 function sbcis_fetch_recent_boreholes(PDO $db, ?int $limit = 50): array
@@ -361,7 +386,7 @@ function sbcis_fetch_map_boreholes_window(PDO $db, array $bbox, int $limit, stri
             $boreholes[$id]['layer_count']++;
         }
     }
-    return array_values($boreholes);
+    return sbcis_map_coordinates($db, $boreholes);
 }
 
 function sbcis_insert_layers(PDO $db, int $boreholeId, array $layers): void

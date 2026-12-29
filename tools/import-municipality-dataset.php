@@ -12,7 +12,7 @@ use App\Services\MunicipalityWorkbook;
 
 $path = $argv[1] ?? '';
 if ($path === '' || !is_file($path)) {
-    fwrite(STDERR, "Usage: php tools/import-municipality-dataset.php workbook.xlsx [--mode=merge|replace_selected|replace_all] [--municipality=NAME ...] [--finalized] [--allow-empty] [--confirm=PREVIEW_HASH]\n");
+    fwrite(STDERR, "Usage: php tools/import-municipality-dataset.php workbook.xlsx [--mode=merge|replace_selected|replace_all] [--municipality=NAME ...] [--finalized] [--allow-empty] [--restore-archived] [--confirm=PREVIEW_HASH]\n");
     exit(2);
 }
 
@@ -27,9 +27,10 @@ foreach (array_slice($argv, 2) as $argument) {
     elseif (str_starts_with($argument, '--municipality=')) $selected[] = substr($argument, 15);
     elseif ($argument === '--finalized') $options['finalized'] = true;
     elseif ($argument === '--allow-empty') $options['allow_empty'] = true;
+    elseif ($argument === '--restore-archived') $options['restore_archived'] = true;
     else throw new InvalidArgumentException("Unknown option: $argument");
 }
-$parsed = (new MunicipalityWorkbook())->parseFile($path);
+$parsed = (new MunicipalityWorkbook())->parseFile($path, true);
 $db = Connection::get();
 $state = (new MunicipalityDatasetService($db))->state();
 $service = new MunicipalityImportService($db);
@@ -41,6 +42,7 @@ $preview = [
     'matched_workbook_pictures' => count(array_filter($parsed['images'] ?? [], static fn(array $image): bool => $image['assigned'])),
     'unassigned_workbook_pictures' => count(array_filter($parsed['images'] ?? [], static fn(array $image): bool => !$image['assigned'])),
     'source_warnings' => $plan['source_warnings'],
+    'restorable_boreholes' => array_values($plan['restore']),
     'blockers' => $plan['blockers'], 'can_apply' => $plan['can_apply'],
     'preview_hash' => $plan['fingerprint'],
 ];

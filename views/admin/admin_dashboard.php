@@ -137,32 +137,54 @@ require __DIR__ . '/overview_shell.php';
 <?php if (!$available): ?>
     <div hidden data-toast data-icon="error" data-title="Database unavailable">Statistics and downloads will be available
         when the connection is restored.</div><?php endif; ?>
-<?php $emptyDashboard = $available && (int) $stats['boreholes'] === 0; ?>
+<?php
+$emptyDashboard = $available && (int) $stats['boreholes'] === 0;
+$capacityPct = $available && !empty($stats['layers']) ? (int) round(100 * $stats['capacity_count'] / $stats['layers']) : null;
+$sptPct = $available && !empty($stats['layers']) ? (int) round(100 * $stats['spt_count'] / $stats['layers']) : null;
+$missingLayers = $available ? (int) ($stats['without_layers'] ?? 0) : null;
+?>
 <?php if ($available): ?>
 <section class="start-panel<?= $emptyDashboard ? '' : ' has-records' ?>" aria-labelledby="start-title">
-    <div>
-        <p class="start-label">Southern Leyte &nbsp; / &nbsp; Soil information</p>
+    <div class="start-panel-copy">
+        <p class="start-label"><span class="start-label-dot" aria-hidden="true"></span>Southern Leyte &middot; Geotechnical Workspace</p>
         <h2 id="start-title"><?= $emptyDashboard ? 'Add your first soil records' : 'Manage soil records' ?></h2>
-        <p><?= $emptyDashboard ? 'Import an Excel workbook for multiple locations or enter one borehole and its soil layers.' : 'Review a workbook before importing it, or add an individual borehole.' ?></p>
+        <p class="start-subtitle"><?= $emptyDashboard ? 'Import an Excel workbook for multiple locations or enter one borehole and its soil layers.' : 'Review a municipality workbook before importing, log a new borehole, or inspect coverage on the GIS map.' ?></p>
         <div class="start-actions">
-            <a href="municipality_data.php?upload=1" class="admin-action"><i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i>Import workbook</a>
-            <a href="soil_records.php?new=1" class="admin-action alternate"><i class="fa-solid fa-plus" aria-hidden="true"></i>Add borehole</a>
+            <a href="municipality_data.php?upload=1" class="admin-action"><i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i><span>Import workbook</span></a>
+            <a href="soil_records.php?new=1" class="admin-action alternate"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>Add borehole</span></a>
+            <a href="admin_gis.php" class="admin-action ghost"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i><span>Open GIS Map</span></a>
         </div>
     </div>
+    <?php if (!$emptyDashboard): ?>
+    <div class="start-panel-badge" aria-label="Provincial coverage status">
+        <span class="start-badge-dot" aria-hidden="true"></span>
+        <span><strong><?= $metric('covered') ?> / <?= $metric('municipalities') ?></strong> municipalities mapped</span>
+    </div>
+    <?php endif; ?>
 </section>
 <?php else: ?>
 <p class="ov-alert" role="alert">Unable to load soil records. <a href="admin_dashboard.php">Try again</a></p>
 <?php endif; ?>
 <section class="admin-metrics" aria-label="Location and soil record totals">
-    <?php foreach ([
-        ['boreholes', 'Boreholes', 'fa-location-dot'],
-        ['layers', 'Soil layers', 'fa-layer-group'],
-        ['municipalities', 'Municipalities', 'fa-city'],
-        ['barangays', 'Barangays', 'fa-map-pin'],
-    ] as [$key, $label, $icon]): ?>
-        <a href="<?= $key === 'layers' ? 'soil_layers' : $key ?>.php">
-            <i class="fa-solid <?= $icon ?>" aria-hidden="true"></i>
-            <div><span><?= $label ?></span><strong><?= $metric($key) ?></strong></div>
+    <?php
+    $metricCards = [
+        ['boreholes', 'Boreholes', 'fa-location-dot', 'boreholes.php', $available ? $metric('covered') . ' municipalities mapped' : 'Geotechnical points', 'kpi-emerald'],
+        ['layers', 'Soil layers', 'fa-layer-group', 'soil_layers.php', $capacityPct !== null ? $capacityPct . '% with bearing capacity' : 'Stratigraphy profiles', 'kpi-teal'],
+        ['municipalities', 'Municipalities', 'fa-city', 'municipalities.php', 'Southern Leyte LGUs', 'kpi-slate'],
+        ['barangays', 'Barangays', 'fa-map-pin', 'barangays.php', 'Indexed boundaries', 'kpi-earth'],
+    ];
+    foreach ($metricCards as [$key, $label, $icon, $href, $subtext, $tone]):
+    ?>
+        <a href="<?= $href ?>" class="kpi-card <?= $tone ?>">
+            <div class="kpi-top">
+                <span class="kpi-icon" aria-hidden="true"><i class="fa-solid <?= $icon ?>"></i></span>
+                <span class="kpi-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+            <div class="kpi-body">
+                <strong><?= $metric($key) ?></strong>
+                <span class="kpi-label"><?= $label ?></span>
+                <small class="kpi-sub"><?= $escape($subtext) ?></small>
+            </div>
         </a>
     <?php endforeach; ?>
 </section>
@@ -185,18 +207,25 @@ require __DIR__ . '/overview_shell.php';
     </div>
 </section>
 <?php elseif ($available): ?>
-<nav class="dashboard-links" aria-label="Dashboard sections">
-    <a href="#recent">Recent records</a>
-    <a href="#insights">Data insights</a>
-    <a href="#quality">Completeness</a>
-</nav>
+<div class="dashboard-tabs-bar">
+    <nav class="dashboard-links" aria-label="Dashboard sections">
+        <a href="#recent"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i><span>Recent records</span><?php if ($recent): ?><em class="tab-count"><?= count($recent) ?></em><?php endif; ?></a>
+        <a href="#insights"><i class="fa-solid fa-chart-line" aria-hidden="true"></i><span>Data insights</span></a>
+        <a href="#quality"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i><span>Completeness</span></a>
+    </nav>
+    <span class="dashboard-live-chip"><span class="live-chip-dot" aria-hidden="true"></span>Live database</span>
+</div>
 <div class="dashboard-view" id="recent">
-<section class="ov-card">
+<section class="ov-card recent-card">
     <div class="ov-card-head">
-        <div>
-            <h3>Recently added boreholes</h3>
-            <p>View and manage your latest records</p>
-        </div><a class="ov-button secondary" href="soil_records.php">View all <span aria-hidden="true">&rarr;</span></a>
+        <div class="card-heading-group">
+            <span class="chart-title-icon" aria-hidden="true"><i class="fa-solid fa-location-crosshairs"></i></span>
+            <div>
+                <h3>Recently added boreholes</h3>
+                <p>Review, edit, or archive your latest investigation records</p>
+            </div>
+        </div>
+        <a class="ov-button secondary" href="soil_records.php">View all <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
     </div>
     <?php if ($available && $recent): ?>
         <div class="ov-table-scroll">
@@ -214,20 +243,20 @@ require __DIR__ . '/overview_shell.php';
                 <tbody>
                     <?php foreach ($recent as $row): ?>
                         <tr>
-                            <td><strong><?= $escape($row['display_borehole_id']) ?></strong></td>
-                            <td><?= $escape($row['municipality_name'] ?: 'Unassigned') ?><small><?= $escape($row['barangay_name'] ?: 'Barangay not recorded') ?></small>
+                            <td><span class="bh-code"><?= $escape($row['display_borehole_id']) ?></span></td>
+                            <td><strong class="loc-primary"><?= $escape($row['municipality_name'] ?: 'Unassigned') ?></strong><small><?= $escape($row['barangay_name'] ?: 'Barangay not recorded') ?></small>
                             </td>
-                            <td><?= $escape($row['borehole_depth_m']) ?> m</td>
-                            <td><?= (int) $row['layer_count'] ?></td>
-                            <td><?= $row['latitude'] !== null && $row['longitude'] !== null ? $escape($row['latitude'] . ', ' . $row['longitude']) : 'Coordinates unavailable' ?></td>
+                            <td><span class="meta-num"><?= $escape($row['borehole_depth_m']) ?> m</span></td>
+                            <td><span class="layer-pill"><?= (int) $row['layer_count'] ?> <?= (int) $row['layer_count'] === 1 ? 'layer' : 'layers' ?></span></td>
+                            <td><?php if ($row['latitude'] !== null && $row['longitude'] !== null): ?><span class="coord-chip"><?= $escape($row['latitude'] . ', ' . $row['longitude']) ?></span><?php else: ?><span class="coord-empty">Unavailable</span><?php endif; ?></td>
                             <td class="record-actions"><a class="table-action"
-                                    href="soil_records.php?edit=<?= (int) $row['borehole_id'] ?>">Edit</a>
+                                    href="soil_records.php?edit=<?= (int) $row['borehole_id'] ?>"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>Edit</a>
                                 <form method="POST" class="archive-record-form"
                                     data-record-name="<?= $escape($row['borehole_code']) ?>"><input type="hidden" name="csrf"
                                         value="<?= $escape($_SESSION['record_csrf']) ?>"><input type="hidden" name="action"
                                         value="archive"><input type="hidden" name="record_id"
                                         value="<?= (int) $row['borehole_id'] ?>"><button class="table-action danger"
-                                        type="submit">Archive</button></form>
+                                        type="submit"><i class="fa-solid fa-box-archive" aria-hidden="true"></i>Archive</button></form>
                             </td>
                         </tr><?php endforeach; ?>
                 </tbody>
@@ -252,7 +281,7 @@ require __DIR__ . '/overview_shell.php';
         </div><?php if ($hasChartValues(array_merge($activity['boreholes'], $activity['layers']))): ?>
             <div class="chart-canvas-wrap chart-wide"><canvas id="activityChart" role="img"
                     aria-label="Monthly borehole and soil layer activity chart"></canvas></div>
-            <p class="chart-hint">Hover for exact totals. Click a line to open its records.</p><?php else: ?>
+            <p class="chart-hint"><i class="fa-regular fa-hand-pointer" aria-hidden="true"></i> Hover for exact totals. Click a series to open its records.</p><?php else: ?>
             <div class="ov-empty">
                 <?= $available ? 'No activity recorded in the last 12 months.' : 'Chart unavailable.<br>Reconnect the database to view your data.' ?>
             </div><?php endif; ?>
@@ -269,7 +298,7 @@ require __DIR__ . '/overview_shell.php';
         </div><?php if ($hasChartValues($chartData['coverage']['values'])): ?>
             <div class="chart-canvas-wrap chart-tall"><canvas id="coverageChart" role="img"
                     aria-label="Boreholes by municipality chart"></canvas></div>
-            <p class="chart-hint">Click a bar to view matching borehole records.</p><?php else: ?>
+            <p class="chart-hint"><i class="fa-regular fa-hand-pointer" aria-hidden="true"></i> Click a bar to view matching borehole records.</p><?php else: ?>
             <div class="ov-empty">
                 <?= $available ? 'No municipality coverage data yet.' : 'Chart unavailable.<br>Reconnect the database to view your data.' ?>
             </div><?php endif; ?>
@@ -287,7 +316,7 @@ require __DIR__ . '/overview_shell.php';
         </div><?php if ($hasChartValues($chartData['soils']['values'])): ?>
             <div class="chart-canvas-wrap chart-doughnut"><canvas id="soilChart" role="img"
                     aria-label="Soil composition chart"></canvas></div>
-            <p class="chart-hint">Select a legend item to compare categories, or click a segment to view its layers.</p>
+            <p class="chart-hint"><i class="fa-regular fa-hand-pointer" aria-hidden="true"></i> Select a legend item to compare categories, or click a segment to inspect layers.</p>
         <?php else: ?>
             <div class="ov-empty">
                 <?= $available ? 'No soil layers recorded yet.' : 'Chart unavailable.<br>Reconnect the database to view your data.' ?>
@@ -305,7 +334,7 @@ require __DIR__ . '/overview_shell.php';
         </div><?php if ($hasChartValues($chartData['capacities']['values'])): ?>
             <div class="chart-canvas-wrap"><canvas id="capacityChart" role="img"
                     aria-label="Bearing capacity distribution chart"></canvas></div>
-            <p class="chart-hint">Hover for exact totals. Click a bar to open capacity records.</p><?php else: ?>
+            <p class="chart-hint"><i class="fa-regular fa-hand-pointer" aria-hidden="true"></i> Hover for exact totals. Click a bar to open capacity records.</p><?php else: ?>
             <div class="ov-empty">
                 <?= $available ? 'No soil layers recorded yet.' : 'Chart unavailable.<br>Reconnect the database to view your data.' ?>
             </div><?php endif; ?>
@@ -316,28 +345,60 @@ require __DIR__ . '/overview_shell.php';
 <div class="dashboard-view" id="quality">
 <section class="ov-card quality-card">
     <div class="ov-card-head">
-        <div>
-            <h3>Record completeness</h3>
-            <p>Fields that may need additional measurements</p>
-        </div><span
-            class="ov-status<?= !$available ? ' offline' : '' ?>"><?= $available ? 'Live database' : 'Unavailable' ?></span>
+        <div class="card-heading-group">
+            <span class="chart-title-icon" aria-hidden="true"><i class="fa-solid fa-clipboard-check"></i></span>
+            <div>
+                <h3>Record completeness</h3>
+                <p>Measurement coverage and fields that may need follow-up</p>
+            </div>
+        </div>
+        <span class="ov-status<?= !$available ? ' offline' : '' ?>"><?= $available ? 'Live database' : 'Unavailable' ?></span>
     </div>
     <div class="ov-quality">
-        <div>
-            <strong><?= $available && $stats['layers'] ? round(100 * $stats['capacity_count'] / $stats['layers']) . '%' : '—' ?></strong><span>Layers
-                with bearing capacity</span></div>
-        <div>
-            <strong><?= $available && $stats['layers'] ? round(100 * $stats['spt_count'] / $stats['layers']) . '%' : '—' ?></strong><span>Layers
-                with SPT values</span></div>
-        <div><strong><?= $metric('without_layers') ?></strong><span>Boreholes without layers</span></div>
-        <div>
-            <strong><?= $available && $stats['average_capacity'] !== null ? number_format((float) $stats['average_capacity'], 1) : '—' ?></strong><span>Mean
-                recorded capacity &middot; kPa</span></div>
+        <div class="quality-tile">
+            <div class="quality-tile-head">
+                <span>Layers with bearing capacity</span>
+                <i class="fa-solid fa-gauge-high" aria-hidden="true"></i>
+            </div>
+            <strong><?= $capacityPct !== null ? $capacityPct . '%' : '—' ?></strong>
+            <div class="quality-meter" aria-hidden="true"><span style="width:<?= $capacityPct ?? 0 ?>%"></span></div>
+            <small><?= $available ? number_format((int) $stats['capacity_count']) . ' of ' . number_format((int) $stats['layers']) . ' layers recorded' : 'Unavailable' ?></small>
+        </div>
+        <div class="quality-tile">
+            <div class="quality-tile-head">
+                <span>Layers with SPT values</span>
+                <i class="fa-solid fa-vial-circle-check" aria-hidden="true"></i>
+            </div>
+            <strong><?= $sptPct !== null ? $sptPct . '%' : '—' ?></strong>
+            <div class="quality-meter" aria-hidden="true"><span style="width:<?= $sptPct ?? 0 ?>%"></span></div>
+            <small><?= $available ? number_format((int) $stats['spt_count']) . ' of ' . number_format((int) $stats['layers']) . ' layers recorded' : 'Unavailable' ?></small>
+        </div>
+        <div class="quality-tile<?= $missingLayers > 0 ? ' is-warn' : ' is-healthy' ?>">
+            <div class="quality-tile-head">
+                <span>Boreholes without layers</span>
+                <i class="fa-solid <?= $missingLayers > 0 ? 'fa-triangle-exclamation' : 'fa-circle-check' ?>" aria-hidden="true"></i>
+            </div>
+            <strong><?= $metric('without_layers') ?></strong>
+            <small><?= $missingLayers === 0 ? 'All boreholes have soil layer profiles' : 'Boreholes pending soil layer entry' ?></small>
+        </div>
+        <div class="quality-tile">
+            <div class="quality-tile-head">
+                <span>Mean recorded capacity</span>
+                <i class="fa-solid fa-weight-scale" aria-hidden="true"></i>
+            </div>
+            <strong><?= $available && $stats['average_capacity'] !== null ? number_format((float) $stats['average_capacity'], 1) . ' <em>kPa</em>' : '—' ?></strong>
+            <small>Average across measured soil layers</small>
+        </div>
     </div>
     <div class="ov-callout">
-        <div><strong>Keep a copy of your records</strong>
-            <p>Download all saved data for backup.</p>
-        </div><a class="ov-button secondary" href="data_export.php">Download backup</a>
+        <div class="callout-copy">
+            <span class="callout-icon" aria-hidden="true"><i class="fa-solid fa-cloud-arrow-down"></i></span>
+            <div>
+                <strong>Keep a copy of your records</strong>
+                <p>Export datasets as CSV or download a full SQL backup anytime.</p>
+            </div>
+        </div>
+        <a class="ov-button" href="data_export.php"><i class="fa-solid fa-download" aria-hidden="true"></i>Download backup</a>
     </div>
 </section>
 </div>
