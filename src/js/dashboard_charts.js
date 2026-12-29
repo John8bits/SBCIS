@@ -307,8 +307,8 @@
         });
     }
 
-    // The sidebar changes the chart grid width using a CSS transition. Resize
-    // once that transition ends so every canvas remains sharp and correctly sized.
+    // The sidebar or dashboard tab switches can reveal hidden chart containers.
+    // Resize once visible so every canvas renders crisp and accurately sized.
     const resizeCharts = () => window.requestAnimationFrame(() => {
         charts.forEach((chart) => chart.resize());
     });
@@ -318,6 +318,11 @@
             resizeCharts();
         }
     });
+
+    document.querySelector('.dashboard-links')?.addEventListener('click', () => {
+        window.setTimeout(resizeCharts, 40);
+    });
+    window.addEventListener('hashchange', () => window.setTimeout(resizeCharts, 40));
 
     window.addEventListener('beforeprint', () => charts.forEach((chart) => chart.resize(720, 360)));
     window.addEventListener('afterprint', resizeCharts);

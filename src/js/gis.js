@@ -743,30 +743,16 @@ document.addEventListener('DOMContentLoaded', async () => {
         function showCapacity(feature, type) {
             selectedCapacityFeature = feature;
             selectedCapacityType = type;
-            const value = estimatedValueFor(feature, type);
-            const supportDistance = supportDistanceFor(feature, type);
-            const isBarangay = type === 'barangay';
-            const name = feature.properties?.NAME_3 || feature.properties?.NAME_2 || 'Selected area';
-            const classification = value === null ? null :
-                window.SBCIS_INTERPOLATION_VIEWER?.classification(value);
-            document.getElementById('gisCapacityScope').textContent = isBarangay ? 'BARANGAY AREA ESTIMATE' : 'MUNICIPALITY / CITY AGGREGATE';
-            document.getElementById('gisCapacityName').textContent = name;
-            document.getElementById('gisCapacityValue').textContent = value === null ? '—' : formatMetric(value, 'kPa');
-            document.getElementById('gisCapacityClass').textContent = classification?.label || (value === null ? 'No estimate' : 'Unclassified');
-            document.getElementById('gisCapacityRange').textContent = value === null
-                ? 'No supported estimate is available for this area.'
-                : isBarangay ? 'Estimated at the barangay prediction point.'
-                    : 'Average of supported barangay estimates, weighted equally.';
-            document.getElementById('gisCapacitySwatch').style.backgroundColor = classification?.color || 'transparent';
-            const support = document.getElementById('gisCapacitySupport');
-            support.hidden = value === null || supportDistance === null;
-            support.textContent = support.hidden ? '' :
-                (isBarangay ? 'Nearest measurement to the prediction point · ' : 'Farthest nearest measurement across supported barangays · ') + formatMetric(supportDistance, 'km');
-            const count = window.SbcisInterpolation.measurementLocationCount(window.SBCIS_ACTIVE_INTERPOLATION?.surface?.features || []);
-            const sources = document.getElementById('gisCapacitySources');
-            sources.hidden = value === null || count === null;
-            sources.textContent = sources.hidden ? '' : `Model input · ${count.toLocaleString()} measurement ${count === 1 ? 'location' : 'locations'}`;
-            capacityRecords.hidden = boreholesIn(feature).length === 0;
+            const props = feature.properties || {};
+            const count = boreholesIn(feature).length;
+            document.getElementById('gisCapacityScope').textContent = type === 'barangay'
+                ? 'Barangay · ' + (props.NAME_2 || 'Southern Leyte') : 'Municipality / City';
+            document.getElementById('gisCapacityName').textContent = props.NAME_3 || props.NAME_2 || 'Selected area';
+            const countLabel = (count || 'No') + ' mapped borehole' + (count === 1 ? '' : 's');
+            const countElement = document.getElementById('gisAreaCount');
+            if (countElement) countElement.textContent = countLabel;
+            else capacityRecords.textContent = countLabel + ' · View details';
+            capacityRecords.hidden = false;
             capacityCard.hidden = false;
         }
 
@@ -783,10 +769,11 @@ document.addEventListener('DOMContentLoaded', async () => {
             const title = document.createElement('strong');
             title.textContent = borehole.borehole_code || 'Unnamed borehole';
             const coordinates = document.createElement('span');
-            coordinates.textContent = Number(borehole.latitude).toFixed(5) + ', ' + Number(borehole.longitude).toFixed(5);
+            coordinates.textContent = borehole.coordinate_text || locationOf(borehole).join(', ');
             header.append(title, coordinates);
             const place = document.createElement('p');
             place.textContent = [borehole.barangay_name, borehole.municipality_name].filter(Boolean).join(', ') || 'Area assigned from coordinates';
+            if (borehole.project_name) place.textContent += ' · ' + borehole.project_name;
             const metadata = document.createElement('p');
             metadata.className = 'gis-modal-record-meta';
             metadata.textContent = 'Depth ' + formatMetric(borehole.borehole_depth_m, 'm') + ' · Elevation ' + formatMetric(borehole.elevation_m, 'm');
@@ -814,8 +801,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             const matchingBoreholes = boreholesIn(feature);
             const layers = matchingBoreholes.flatMap(borehole => borehole.layers || []);
             const layerCount = matchingBoreholes.reduce((total, borehole) => total + Number(borehole.layer_count || borehole.layers?.length || 0), 0);
-            const bearingAverage = average(layers.map(layer => layer.bearing_capacity_kpa));
-            const sptAverage = average(layers.map(layer => layer.spt_n_value));
+
+
             const estimate = estimatedValueFor(feature, type);
             const supportDistance = supportDistanceFor(feature, type);
             const active = window.SBCIS_ACTIVE_INTERPOLATION;
@@ -825,12 +812,10 @@ document.addEventListener('DOMContentLoaded', async () => {
             document.getElementById('gisDataModalLocation').textContent = type === 'barangay' ? municipality + ', Southern Leyte' : 'Southern Leyte';
             document.getElementById('gisDataModalBadge').textContent = 'RECORDS';
             document.getElementById('gisDataModalSource').textContent = window.SBCIS_CATALOGUE_TRUNCATED
-                ? 'Partial loaded-map records inside this boundary. Counts and averages are not full-area totals.'
+                ? 'Partial loaded-map records inside this boundary. Counts reflect loaded records only.'
                 : 'Borehole records whose coordinates fall inside this boundary.';
             document.getElementById('modalBoreholeCount').textContent = String(matchingBoreholes.length);
             document.getElementById('modalLayerCount').textContent = String(layerCount);
-            document.getElementById('modalBearingAverage').textContent = bearingAverage === null ? '—' : formatMetric(bearingAverage, 'kPa');
-            document.getElementById('modalSptAverage').textContent = sptAverage === null ? '—' : Number(sptAverage).toLocaleString(undefined, { maximumFractionDigits: 1 });
             document.getElementById('modalEstimatedValue').textContent = estimate === null ?
                 'No approved estimated value is available for this area.' :
                 formatMetric(estimate, active?.legend?.unit || '') + ' · ' + (active?.method || 'Interpolated surface') +
@@ -838,10 +823,52 @@ document.addEventListener('DOMContentLoaded', async () => {
                 (supportDistance === null ? '' : (type === 'barangay' ? ' · nearest measurement to the prediction point ' : ' · farthest nearest measurement across supported barangays ') + formatMetric(supportDistance, 'km'));
             const records = document.getElementById('gisDataModalRecords');
             records.replaceChildren();
-            matchingBoreholes.forEach(borehole => records.append(recordCard(borehole)));
-            document.getElementById('gisDataModalEmpty').hidden = matchingBoreholes.length > 0;
+            const sites = new Set(matchingBoreholes.map(row => locationOf(row).join(',')));
+            const depths = [...matchingBoreholes.map(row => row.borehole_depth_m), ...layers.map(row => row.depth_to_m)]
+                .filter(v => v != null && String(v).trim() && Number.isFinite(Number(v))).map(Number);
+            document.getElementById('modalLocationCount').textContent = sites.size.toLocaleString();
+            document.getElementById('modalMaxDepth').textContent = depths.length ? Math.max(...depths) + ' m' : '—';
+            const add = (parent, tag, label) => {
+                const el = document.createElement(tag);
+                el.textContent = label;
+                parent.append(el);
+                return el;
+            };
+            const soils = [...new Set(layers.map(l => (l.soil_classification || l.soil_type || '').trim()).filter(Boolean))];
+            if (soils.length) add(records, 'p', 'Recorded soils · ' + soils.join(', '));
+            if (type === 'barangay') {
+                const projects = new Set(matchingBoreholes.map(r => r.project_name?.trim()).filter(Boolean));
+                add(records, 'strong', projects.size + ' named projects · ' + sites.size + ' distinct GPS locations');
+            } else {
+                const areas = barangays.features.filter(f => f.properties.GID_2 === feature.properties.GID_2);
+                const counts = areas.map(f => [f.properties.NAME_3, matchingBoreholes.filter(b => pointInFeature(Number(b.longitude), Number(b.latitude), f)).length]);
+                counts.sort((a,b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0])));
+                const coverage = add(records, 'details', '');
+                coverage.className = 'gis-modal-record';
+                add(coverage, 'summary', counts.filter(([,n]) => n).length + ' of ' + counts.length + ' barangays with mapped boreholes');
+                for (const [label, count] of counts) add(coverage, 'p', label + ' · ' + count);
+            }
+            if (!matchingBoreholes.length) add(records, 'p', 'No mapped boreholes in this area.');
+            const list = add(records, 'details', '');
+            list.hidden = !matchingBoreholes.length;
+            list.className = 'gis-modal-record';
+            add(list, 'summary', 'View records (' + matchingBoreholes.length + ')');
+            list.addEventListener('toggle', () => {
+                if (!list.open || list.childElementCount > 1) return;
+                for (const hole of matchingBoreholes) {
+                    const card = recordCard(hole);
+                    const button = add(card, 'button', 'View borehole · ' + (hole.borehole_code || 'Record') + '  →');
+                    button.type = 'button';
+                    button.className = 'gis-reset gis-primary-action';
+                    button.addEventListener('click', () => {
+                        setDataModal(false);
+                        inspectBorehole(hole, matchingBoreholes.filter(other => Number(other.latitude) === Number(hole.latitude) && Number(other.longitude) === Number(hole.longitude)));
+                    });
+                    list.append(card);
+                }
+            });
+            document.getElementById('gisDataModalEmpty').hidden = true;
         }
-
         function openAreaData(feature, type) {
             renderAreaData(feature, type);
             setDataModal(true);
@@ -950,7 +977,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 if (zoom) fit(provinceLayer);
             }
             details('MUNICIPALITY / CITY', record.name, children.length + ' barangays. Select a borehole to view its record or an area to see estimates.');
-            status.textContent = record.name + (feature ? ' selected — click the area for its estimate' : ' — boundary unavailable');
+            status.textContent = record.name + (feature ? ' selected · View details for borehole records' : ' — boundary unavailable');
             if (feature && showDetails) showCapacity(feature, 'municipality');
         }
 
@@ -1052,7 +1079,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         reset.addEventListener('click', resetView);
         quickReset.addEventListener('click', resetView);
         new ResizeObserver(() => map.invalidateSize()).observe(document.querySelector('#gisMap'));
-        try {
+        if (surfaceToggle) try {
             if (!window.SbcisInterpolation) throw new Error('Estimate controls unavailable');
             const interpolationViewer = new window.SbcisInterpolation(map, {
                 base: window.SBCIS_MAP_BASE || '../',

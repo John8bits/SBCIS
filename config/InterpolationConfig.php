@@ -8,6 +8,9 @@ use InvalidArgumentException;
 
 final class InterpolationConfig
 {
+    // Release only after the numeric SBC sources and footing conditions are reviewed.
+    public const SBC_PAUSED = true;
+    public const SBC_NOTICE = 'SBC estimates are paused while report values and footing conditions are verified.';
     public const PUBLICATION_POLICY_VERSION = 7;
     // Non-field records remain detectable so they can never enter a published
     // engineering-reference surface, even if legacy data is imported.

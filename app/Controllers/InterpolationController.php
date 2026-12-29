@@ -43,7 +43,8 @@ final class InterpolationController
             new InterpolationResultStore(),
             static fn(array $input): array => (new InterpolationGeneratorService())->generate($input),
             static fn(): int => (new InterpolationRepository(Connection::get()))->revision(),
-            static fn(array $input, array $output): array => (new InterpolationPublicationPolicy())->evaluate($input, $output)
+            static fn(array $input, array $output): array => (new InterpolationPublicationPolicy())->evaluate($input, $output),
+            InterpolationConfig::SBC_PAUSED
         );
     }
 
@@ -83,6 +84,10 @@ final class InterpolationController
             }
             $auditAdminId = $action === 'regenerate' ? (int)($_SESSION['admin_id'] ?? 0) : 0;
             if (session_status() === PHP_SESSION_ACTIVE) session_write_close();
+            if (InterpolationConfig::SBC_PAUSED) {
+                $this->respond(['status'=>'paused', 'result'=>null, 'message'=>InterpolationConfig::SBC_NOTICE]);
+                return;
+            }
             if ($action === 'measurements') $result = $this->data();
             elseif ($action === 'status') $result = $this->publication()->status();
             elseif ($action === 'regenerate') {

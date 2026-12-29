@@ -16,7 +16,7 @@ final class InterpolationPublicationService
     private InterpolationResultStore $store;
 
     public function __construct(callable $prepare, InterpolationResultStore $store, ?callable $generate = null,
-        ?callable $revision = null, ?callable $policy = null)
+        ?callable $revision = null, ?callable $policy = null, private bool $paused = false)
     {
         $this->prepare = $prepare;
         $this->store = $store;
@@ -30,6 +30,7 @@ final class InterpolationPublicationService
 
     public function status(): array
     {
+        if ($this->paused) return self::pausedResult();
         $state = $this->store->read();
         $fingerprint = InterpolationConfig::publicationFingerprint();
         $revision = $this->revision !== null ? ($this->revision)() : null;
@@ -75,6 +76,7 @@ final class InterpolationPublicationService
 
     public function result(): array
     {
+        if ($this->paused) return self::pausedResult();
         $state = $this->store->read();
         $published = $state['published'];
         if ($this->revision !== null) {
@@ -124,8 +126,14 @@ final class InterpolationPublicationService
             ($published['policy_version'] ?? null) === InterpolationConfig::PUBLICATION_POLICY_VERSION;
     }
 
+    private static function pausedResult(): array
+    {
+        return ['status' => 'paused', 'result' => null, 'message' => InterpolationConfig::SBC_NOTICE];
+    }
+
     public function regenerate(): array
     {
+        if ($this->paused) return self::pausedResult();
         $this->store->withGenerationLock(function (): void {
             $input = null;
             try {

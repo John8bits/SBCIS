@@ -5981,3 +5981,97 @@ main .user-card p { margin-top: 8px; font-size: 14px; line-height: 1.65; }
   .skip-link, .soil-access-card, main .workflow-card, main .user-card, .contact-card, .about-image img { transition: none; }
   .soil-access-card:hover, main .workflow-card:hover, main .user-card:hover, .contact-card:hover, .about-image:hover img { transform: none; }
 }
+
+/* Shared public navigation */
+.navbar .nav-links {
+  gap: 4px;
+}
+.navbar .nav-links a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 9px clamp(8px, 1vw, 16px);
+  border-radius: 9px;
+  font: 500 14px/20px Inter, "Segoe UI", sans-serif;
+  color: #dbeae4;
+  transition: background-color .16s, color .16s;
+}
+.navbar .nav-links a::after { content: none; }
+.navbar .nav-links a:hover {
+  background: rgb(255 255 255 / 9%);
+  color: white;
+}
+.navbar .nav-links a.active {
+  background: #245347;
+  color: white;
+  font-weight: 600;
+}
+.navbar :is(a, button):focus-visible {
+  outline: 2px solid #bfe9cd;
+  outline-offset: 2px;
+}
+.navbar .login-btn {
+  justify-content: center;
+  min-height: 40px;
+  font: 600 14px/20px Inter, "Segoe UI", sans-serif;
+  border-radius: 9px;
+}
+.navbar .login-btn span { display: inline; }
+@media (min-width: 901px) and (max-width: 1080px) {
+  .navbar.container, .navbar .nav-panel { gap: 10px; }
+  .navbar .nav-links a { padding-inline: 6px; font-size: 13px; }
+  .navbar .login-btn { padding-inline: 10px; }
+}
+@media (max-width: 900px) {
+  .navbar .nav-toggle { width: 44px; height: 44px; border-radius: 10px; }
+  .navbar .nav-panel {
+    padding: 12px clamp(12px, 4vw, 24px) calc(16px + env(safe-area-inset-bottom));
+    background: #fff;
+    border-top: 1px solid #dae7df;
+    box-shadow: 0 14px 32px rgb(5 37 29 / 16%);
+    overscroll-behavior: contain;
+  }
+  .navbar .nav-links { grid-template-columns: 1fr; }
+  .navbar .nav-links a {
+    min-height: 46px;
+    padding: 10px 14px;
+    font-size: 15px;
+    color: #27463e;
+  }
+  .navbar .nav-links a:hover { background: #f2f7f5; }
+  .navbar .nav-links a.active { background: #e4f3eb; color: #095a42; }
+  .navbar .nav-links a.active::after {
+    content: "";
+    position: static;
+    margin-left: auto;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    transform: none;
+  }
+  .navbar .nav-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 12px;
+    padding: 14px 0 0;
+    border-top: 1px solid #e1ebe6;
+  }
+  .navbar .nav-actions :is(.search-trigger, .login-btn) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 46px;
+    gap: 8px;
+    border-radius: 10px;
+    font: 600 14px/20px Inter, "Segoe UI", sans-serif;
+  }
+  .navbar .search-trigger {
+    background: #f5f9f7;
+    color: #164d3c;
+    border: 1px solid #cedfd6;
+  }
+  .navbar .search-trigger::after { content: "Search"; }
+  .navbar .nav-panel :focus-visible { outline-color: #147655; }
+}

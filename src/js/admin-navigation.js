@@ -68,20 +68,45 @@
     toggle.addEventListener('click', () => {
         const open = submenu.classList.toggle('open');
         toggle.setAttribute('aria-expanded', String(open));
-        if (open) submenu.scrollIntoView({block: 'nearest'});
+        submenu.inert = !open;
+        if (open) {
+            window.setTimeout(() => submenu.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 140);
+        }
     });
+    submenu.inert = !submenu.classList.contains('open');
+
+    // Immediate, clean active feedback on click before page navigation completes.
+    sidebar.querySelector('.sidebar-nav')?.addEventListener('click', event => {
+        const link = event.target.closest('a.nav-item, a.nav-subitem');
+        if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        sidebar.querySelectorAll('.sidebar-nav .active').forEach(el => {
+            el.classList.remove('active');
+            el.removeAttribute('aria-current');
+        });
+        link.classList.add('active');
+        link.setAttribute('aria-current', 'page');
+        if (link.classList.contains('nav-subitem')) {
+            toggle.classList.add('active');
+        }
+    });
+
     sidebar.querySelector('[aria-current]')?.scrollIntoView({block: 'nearest'});
 
     // Only expose destinations rendered for the current administrator.
     sidebar.querySelectorAll('.sidebar-nav a').forEach(link => {
-        const copy = link.cloneNode(true);
-        copy.removeAttribute('class');
-        copy.removeAttribute('aria-current');
-        if (!copy.querySelector('i')) {
-            const icon = toggle.querySelector('i').cloneNode();
-            copy.prepend(icon);
+        const item = document.createElement('a');
+        item.href = link.getAttribute('href') || '#';
+        item.dataset.keywords = link.dataset.keywords || '';
+        const sourceIcon = link.querySelector('i') || toggle.querySelector('i');
+        if (sourceIcon) {
+            const icon = document.createElement('i');
+            icon.className = sourceIcon.className.replace(/\bnav-subicon\b/g, '').trim();
+            icon.setAttribute('aria-hidden', 'true');
+            item.append(icon);
         }
-        results.append(copy);
+        const labelText = (link.querySelector('.nav-label') || link.querySelector('span:last-of-type') || link).textContent.trim();
+        item.append(document.createTextNode(labelText));
+        results.append(item);
     });
     function filter() {
         const words = search.value.toLowerCase().trim().split(/\s+/);
@@ -105,6 +130,11 @@
     });
     search.addEventListener('input', filter);
     finder.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            finder.close();
+            return;
+        }
         const links = [...results.querySelectorAll('a:not([hidden])')];
         if (!links.length) return;
         if (event.key === 'Enter' && event.target === search) {
