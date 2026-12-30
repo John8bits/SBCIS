@@ -780,6 +780,49 @@
     width: min(940px, calc(100vw - 32px));
 }
 
+.municipality-data-screen .municipality-preview-dialog[open] {
+    display: flex;
+    flex-direction: column;
+    height: min(850px, calc(100dvh - 32px));
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    overflow: hidden;
+}
+
+.municipality-preview-dialog > .compiled-dialog-head {
+    flex: none;
+    align-items: center;
+    margin: 0;
+    padding: 20px 24px;
+    border-bottom: 1px solid #e1ebe5;
+}
+
+.municipality-preview-content {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 20px 24px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.municipality-preview-content > p:first-child {
+    margin: 0 0 16px;
+    color: #697b70;
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+.municipality-preview-dialog > .compiled-manage-form {
+    flex: none;
+    padding: 14px 24px;
+    border-top: 1px solid #e1ebe5;
+    box-shadow: 0 -4px 12px rgba(17, 54, 36, 0.04);
+}
+
+.municipality-preview-dialog > .compiled-manage-form .compiled-dialog-actions {
+    margin-top: 0;
+}
+
 .municipality-image-dialog {
     width: min(900px, calc(100% - 32px));
     max-height: calc(100% - 32px);
@@ -905,7 +948,17 @@
 }
 
 .municipality-preview-dialog .municipality-preview-list {
-    max-height: 280px;
+    max-height: none;
+    overflow-x: auto;
+    overflow-y: visible;
+}
+
+@media (max-width: 640px) {
+    .municipality-preview-dialog > .compiled-dialog-head,
+    .municipality-preview-content,
+    .municipality-preview-dialog > .compiled-manage-form {
+        padding-inline: 16px;
+    }
 }
 
 /* Responsive Breakpoints */
