@@ -133,41 +133,54 @@ try {
             exit;
         }
 
+        if (!in_array($action, ['account_update', 'change_password'], true))
+            throw new InvalidArgumentException('Choose an available account action.');
         $currentPassword = $_POST['current_password'] ?? '';
-        $email = trim($_POST['email'] ?? '');
-        $newPassword = $_POST['new_password'] ?? '';
-        $confirmPassword = $_POST['confirm_password'] ?? '';
-
         if (!is_string($currentPassword) || !password_verify($currentPassword, $admin['password']))
             throw new InvalidArgumentException('Enter your current password to save account changes.');
+
+        if ($action === 'change_password') {
+            $newPassword = $_POST['new_password'] ?? null;
+            $confirmPassword = $_POST['confirm_password'] ?? null;
+            if (!is_string($newPassword) || strlen($newPassword) < 12)
+                throw new InvalidArgumentException('New passwords must be at least 12 characters long.');
+            if (!is_string($confirmPassword) || $newPassword !== $confirmPassword)
+                throw new InvalidArgumentException('The new password and confirmation do not match.');
+
+            $password = password_hash($newPassword, PASSWORD_DEFAULT);
+            $update = $db->prepare('UPDATE admins SET password = :password WHERE admin_id = :admin_id');
+            $update->execute([':password' => $password, ':admin_id' => (int) $_SESSION['admin_id']]);
+            AuditLogger::record($db, 'update', 'administrator', (int) $_SESSION['admin_id'], [
+                'password_changed' => true,
+            ], (int) $_SESSION['admin_id']);
+            $_SESSION['admin_auth_fingerprint'] = hash('sha256', $password);
+            $_SESSION['settings_message'] = 'Your password was changed.';
+            header('Location: settings.php?section=account');
+            exit;
+        }
+
+        $email = is_string($_POST['email'] ?? null) ? trim($_POST['email']) : '';
         if (!filter_var($email, FILTER_VALIDATE_EMAIL))
             throw new InvalidArgumentException('Enter a valid administrator email address.');
-        if ($newPassword !== '' && strlen($newPassword) < 12)
-            throw new InvalidArgumentException('New passwords must be at least 12 characters long.');
-        if ($newPassword !== $confirmPassword)
-            throw new InvalidArgumentException('The new password and confirmation do not match.');
 
         $duplicate = $db->prepare('SELECT admin_id FROM admins WHERE email = :email AND admin_id <> :admin_id LIMIT 1');
         $duplicate->execute([':email' => $email, ':admin_id' => (int) $_SESSION['admin_id']]);
         if ($duplicate->fetch())
             throw new InvalidArgumentException('That email address is already used by another administrator.');
 
-        $password = $newPassword === '' ? $admin['password'] : password_hash($newPassword, PASSWORD_DEFAULT);
-        $update = $db->prepare('UPDATE admins SET email = :email, password = :password WHERE admin_id = :admin_id');
+        $update = $db->prepare('UPDATE admins SET email = :email WHERE admin_id = :admin_id');
         $update->execute([
             ':email' => $email,
-            ':password' => $password,
             ':admin_id' => (int) $_SESSION['admin_id'],
         ]);
         AuditLogger::record($db, 'update', 'administrator', (int)$_SESSION['admin_id'], [
             'previous_email'=>$admin['email'], 'email'=>$email,
-            'password_changed'=>$newPassword !== '',
+            'password_changed'=>false,
         ], (int)$_SESSION['admin_id']);
 
         $_SESSION['admin_email'] = $email;
-        $_SESSION['admin_auth_fingerprint'] = hash('sha256', $password);
-        $_SESSION['settings_message'] = 'Your administrator account was updated.';
-        header('Location: settings.php');
+        $_SESSION['settings_message'] = 'Your email address was updated.';
+        header('Location: settings.php?section=account');
         exit;
     }
     if ($section === 'accounts') {
@@ -211,21 +224,16 @@ require __DIR__ . '/overview_shell.php';
                 <p class="settings-help">This address is used when you sign in to the Southern Leyte Soil Information System.</p>
                 <label class="settings-field">Email address<input type="email" name="email" value="<?= $escape($admin['email']) ?>" autocomplete="email" required></label>
             </div>
-            <div class="settings-section">
-                <h4>Change password</h4>
-                <p class="settings-help">Leave the new password fields blank if you only want to change the email address.</p>
-                <div class="settings-grid">
-                    <label class="settings-field">New password<input type="password" name="new_password" minlength="12" autocomplete="new-password"></label>
-                    <label class="settings-field">Confirm new password<input type="password" name="confirm_password" minlength="12" autocomplete="new-password"></label>
-                </div>
-            </div>
             <div class="settings-section settings-confirm">
-                <h4>Confirm changes</h4>
                 <label class="settings-field">Current password<input type="password" name="current_password" autocomplete="current-password" required></label>
-                <p class="settings-help">Your current password is required for every account change.</p>
+                <p class="settings-help">Confirm your current password to update your email.</p>
             </div>
-            <div class="settings-actions"><button class="submit-button" type="submit"><i class="fa-solid fa-check" aria-hidden="true"></i> Save settings</button></div>
+            <div class="settings-actions"><button class="submit-button" type="submit"><i class="fa-solid fa-check" aria-hidden="true"></i> Save email</button></div>
         </form>
+        <div class="settings-password-action">
+            <div><h4>Password</h4><p>Keep your sign-in password secure and up to date.</p></div>
+            <button class="ov-button secondary" type="button" id="open-password-dialog" aria-haspopup="dialog" aria-controls="change-password-dialog"><i class="fa-solid fa-key" aria-hidden="true"></i> Change password</button>
+        </div>
     </section>
     <aside class="panel settings-summary">
         <div class="panel-header"><div><h3>Account overview</h3><span>Current administrator access</span></div></div>
@@ -236,6 +244,31 @@ require __DIR__ . '/overview_shell.php';
         </div>
     </aside>
 </div>
+<dialog class="admin-edit-dialog settings-password-dialog" id="change-password-dialog" aria-labelledby="change-password-title">
+    <form class="admin-edit-form" method="post" action="settings.php?section=account">
+        <div class="dialog-heading"><div><h2 id="change-password-title">Change password</h2><p>Enter your current password and choose a new one with at least 12 characters.</p></div><button class="dialog-close" type="button" data-close-password-dialog aria-label="Close change password dialog">&times;</button></div>
+        <input type="hidden" name="action" value="change_password"><input type="hidden" name="csrf" value="<?= $escape($_SESSION['settings_csrf']) ?>">
+        <label>Current password<input type="password" name="current_password" autocomplete="current-password" required autofocus></label>
+        <label>New password<input type="password" name="new_password" minlength="12" autocomplete="new-password" required></label>
+        <label>Confirm new password<input type="password" name="confirm_password" minlength="12" autocomplete="new-password" required></label>
+        <div class="admin-edit-actions"><button class="ov-button secondary" type="button" data-close-password-dialog>Cancel</button><button class="submit-button" type="submit"><i class="fa-solid fa-check" aria-hidden="true"></i> Save password</button></div>
+    </form>
+</dialog>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.getElementById('change-password-dialog');
+    const trigger = document.getElementById('open-password-dialog');
+    if (!dialog || !trigger) return;
+    trigger.addEventListener('click', () => {
+        dialog.showModal();
+        window.SBCISModalOrigin?.apply(dialog, trigger);
+    });
+    dialog.querySelectorAll('[data-close-password-dialog]').forEach(button => button.addEventListener('click', () => dialog.close()));
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', () => dialog.querySelector('form').reset());
+    <?php if ($settingsError && ($_POST['action'] ?? '') === 'change_password'): ?>dialog.showModal();<?php endif; ?>
+});
+</script>
 <?php elseif ($section === 'accounts'): ?>
 <section class="panel role-management">
     <div class="panel-header"><div><h3>Administrator accounts</h3><span>Add, edit, delete, and change administrator access.</span></div><button class="submit-button" type="button" id="open-admin-add"><i class="fa-solid fa-user-plus" aria-hidden="true"></i> Add admin</button></div>

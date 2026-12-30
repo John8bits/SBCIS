@@ -938,6 +938,37 @@ body.modal-open {
     padding-top: 24px;
 }
 
+.settings-password-action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 24px;
+    border-top: 1px solid #edf0f2;
+}
+
+.settings-password-action h4 {
+    margin: 0 0 5px;
+    color: #2f3d45;
+    font-size: 14px;
+}
+
+.settings-password-action p {
+    margin: 0;
+    color: #748089;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.settings-password-action .ov-button {
+    flex: none;
+}
+
+.settings-password-dialog {
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+}
+
 .settings-summary-body {
     padding: 24px;
 }
@@ -1025,6 +1056,18 @@ body.modal-open {
 
     .settings-layout {
         grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:600px) {
+    .settings-password-action {
+        align-items: stretch;
+        flex-direction: column;
+        padding: 18px;
+    }
+
+    .settings-password-action .ov-button {
+        width: 100%;
     }
 }
 
