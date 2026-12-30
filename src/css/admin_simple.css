@@ -942,6 +942,7 @@ body.modal-open {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 16px;
     padding: 20px 24px;
 }
@@ -965,6 +966,9 @@ body.modal-open {
 
 .settings-account-action .ov-button {
     flex: none;
+    width: 230px;
+    min-height: 48px;
+    margin-left: auto;
 }
 
 .settings-account-dialog {

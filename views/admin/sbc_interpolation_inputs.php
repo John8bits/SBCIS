@@ -20,7 +20,7 @@ $actor=(int)$_SESSION['admin_id'];
 $activePage='sbc_interpolation_inputs.php';
 $title='SBC Interpolation';
 $subtitle='Project-site measurements and barangay estimates';
-$extraHead='<link rel="stylesheet" href="../../src/css/site-readings.css?v=5"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>';
+$extraHead='<link rel="stylesheet" href="../../src/css/site-readings.css?v='.filemtime(__DIR__.'/../../src/css/site-readings.css').'"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>';
 $error='';
 $extraHead.='<link rel="stylesheet" href="../../src/css/sbc-research.css?v='.filemtime(__DIR__.'/../../src/css/sbc-research.css').'">';
 $notice=$_SESSION['sites_message']??'';
@@ -269,15 +269,17 @@ foreach($rows as $r){
 <?php endforeach ?></tbody></table></div>
 <p id="siteEmpty" hidden>No readings match. Try a different search or clear the filters.</p>
 <div class="site-bar site-footer"><a href="?download=template">Download template</a><a href="?download=records">Export records</a><button id="sitePrev">Previous</button><output id="sitePage"></output><button id="siteNext">Next</button></div>
-<dialog id="siteEdit"><h2>Review project site</h2><details><summary>Original source values</summary><p id="siteSource"></p></details><p id="siteSuggestion"></p>
-<form method="post" id="siteForm"><?= $csrf ?><input type="hidden" name="id">
+<dialog id="siteEdit" aria-labelledby="siteEditTitle"><form method="post" id="siteForm" class="site-edit-form"><?= $csrf ?><input type="hidden" name="id">
+<div class="site-edit-header"><h2 id="siteEditTitle">Review project site</h2><button type="button" class="site-edit-close" data-close-site-edit aria-label="Close project site editor">&times;</button></div>
+<div class="site-edit-body" id="siteEditBody"><details id="siteOriginal"><summary>Original source values</summary><p id="siteSource"></p></details><p id="siteSuggestion"></p>
 <div class="site-grid"><?php foreach(ProjectSurface::HEAD as $i=>$label): ?><label><?= $i===3?'Matched project':$label ?>
 <?php if($i===3): ?><select name="a[]" id="siteMatch"><option value="">Choose project</option><?php foreach($service->sites as $id=>$site): ?><option value="<?= $id ?>"><?= $escape($site['name']) ?></option><?php endforeach ?></select>
 <?php else: ?><input name="a[]" maxlength="255" <?= $i===0?'required':'' ?>><?php endif ?></label><?php endforeach ?>
 <label>Representative borehole<select name="pin" id="sitePin"></select></label></div>
-<?php if($super): ?><div id="siteLocation" hidden></div><label><input type="checkbox" name="confirmed"> I checked the project, coordinates, footing and allowable SBC against the report.</label>
-<button class="ov-button" name="op" value="approve">Verify reading</button> <button class="ov-button secondary" name="op" value="archive" onclick="return confirm('Archive this reading and withdraw affected estimates?')">Archive</button><?php endif ?>
-<button class="ov-button secondary" name="op" value="save">Save draft</button> <button type="button" onclick="this.closest('dialog').close()">Cancel</button></form></dialog>
+<?php if($super): ?><div id="siteLocation" hidden></div><label><input type="checkbox" name="confirmed"> I checked the project, coordinates, footing and allowable SBC against the report.</label><?php endif ?>
+</div><div class="site-edit-footer">
+<?php if($super): ?><button class="ov-button" name="op" value="approve">Verify reading</button><button class="ov-button secondary" name="op" value="archive" onclick="return confirm('Archive this reading and withdraw affected estimates?')">Archive</button><?php endif ?>
+<button class="ov-button secondary" name="op" value="save">Save draft</button><button class="ov-button secondary" type="button" data-close-site-edit>Cancel</button></div></form></dialog>
 <?php endif ?>
 </section></div>
 <script type="application/json" id="siteData"><?= json_encode($preview ? ['preview'=>$preview,'condition'=>$key,'settings'=>$snapshot['settings']??null,'comparison'=>$comparison,'province'=>json_decode(App\Services\BoundaryData::read('boundary'),true),'boundaries'=>json_decode(App\Services\BoundaryData::read('barangays'),true),'points'=>$preview['sites']] : ['rows'=>$rows,'projects'=>$service->sites,'preview'=>null],JSON_HEX_TAG|JSON_INVALID_UTF8_SUBSTITUTE) ?></script>
@@ -287,6 +289,6 @@ foreach($rows as $r){
 <script src="../../src/js/<?= $script ?>.js?v=<?= filemtime(__DIR__.'/../../src/js/'.$script.'.js') ?>"></script>
 <?php endforeach ?>
 <?php else: ?>
-<script src="../../src/js/site-readings.js?v=4"></script>
+<script src="../../src/js/site-readings.js?v=<?= filemtime(__DIR__.'/../../src/js/site-readings.js') ?>"></script>
 <?php endif ?>
 </main></div></body></html>

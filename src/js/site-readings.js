@@ -92,10 +92,14 @@
     }
     pin.onchange=showPin;
     match.onchange=()=>{locations('');showPin()};
+    const editDialog=byId('siteEdit');
+    editDialog.querySelectorAll('[data-close-site-edit]').forEach(button=>button.addEventListener('click',()=>editDialog.close()));
     document.querySelectorAll('[data-edit]').forEach(button=>button.onclick=()=>{
         form.reset();
         const id=button.dataset.edit;
         const record=data.rows[id];
+        byId('siteEditTitle').textContent=record?'Review project site':'Add project site';
+        byId('siteOriginal').hidden=!record;
         form.elements.namedItem('id').value=id;
         form.querySelectorAll('[name="a[]"]').forEach((input,i)=>input.value=record?.a[i]||'');
         const suggested=!match.value && record ? suggest(record.a[0]) : '';
@@ -104,8 +108,8 @@
         if (!record?.pin && pin.options.length===2) pin.selectedIndex=1;
         byId('siteSource').textContent=record ? (suggested?'Suggested match · ':'')+record.source+' · '+record.original.join(' / ') : 'New measurement';
         byId('siteSuggestion').textContent=suggested?'Suggested project. Check the location before confirming.':'';
-        byId('siteEdit').showModal();
-        byId('siteEdit').scrollTop=0;
+        editDialog.showModal();
+        byId('siteEditBody').scrollTop=0;
         showPin();
     });
     let page=0, direction=1;

@@ -164,3 +164,66 @@
   .sites .site-footer a {flex:1 1 43%;text-align:center}
   .sites .publication form {margin-left:0}
 }
+
+/* Keep the project editor's title and actions visible while its fields scroll. */
+.sites #siteEdit[open] {
+  display:flex;
+  flex-direction:column;
+  width:min(680px,94vw);
+  height:min(86dvh,780px);
+  max-height:86dvh;
+  padding:0;
+  overflow:hidden;
+}
+.sites #siteEdit .site-edit-form {
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+  height:100%;
+  overflow:hidden;
+}
+.sites #siteEdit .site-edit-header,
+.sites #siteEdit .site-edit-footer {
+  display:flex;
+  align-items:center;
+  flex:none;
+  gap:8px;
+  padding:14px 18px;
+  background:#fff;
+}
+.sites #siteEdit .site-edit-header {border-bottom:1px solid #e3ebe6}
+.sites #siteEdit .site-edit-header h2 {margin:0;font-size:18px}
+.sites #siteEdit .site-edit-close {
+  display:grid;
+  place-items:center;
+  width:36px;
+  height:36px;
+  min-height:36px;
+  margin-left:auto;
+  border-radius:8px;
+  color:#426358;
+  font-size:25px;
+  line-height:1;
+}
+.sites #siteEdit .site-edit-close:hover {background:#edf5f0}
+.sites #siteEdit .site-edit-body {
+  flex:1 1 auto;
+  min-height:0;
+  padding:8px 18px 18px;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+.sites #siteEdit #siteSuggestion:empty {display:none}
+.sites #siteEdit .site-edit-footer {
+  flex-wrap:wrap;
+  border-top:1px solid #e3ebe6;
+  box-shadow:0 -4px 12px #1236290a;
+}
+.sites #siteEdit .site-edit-footer .ov-button {margin:0}
+@media(max-width:540px) {
+  .sites #siteEdit[open] {width:calc(100vw - 16px);height:calc(100dvh - 16px);max-height:calc(100dvh - 16px)}
+  .sites #siteEdit .site-edit-header,
+  .sites #siteEdit .site-edit-footer {padding:10px 14px}
+  .sites #siteEdit .site-edit-body {padding:8px 14px 14px}
+  .sites #siteEdit .site-edit-footer .ov-button {flex:1 1 calc(50% - 8px);padding-inline:7px}
+}
