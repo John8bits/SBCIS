@@ -100,6 +100,8 @@
         const record=data.rows[id];
         byId('siteEditTitle').textContent=record?'Review project site':'Add project site';
         byId('siteOriginal').hidden=!record;
+        const archive=editDialog.querySelector('.site-archive');
+        if (archive) archive.hidden=!record;
         form.elements.namedItem('id').value=id;
         form.querySelectorAll('[name="a[]"]').forEach((input,i)=>input.value=record?.a[i]||'');
         const suggested=!match.value && record ? suggest(record.a[0]) : '';

@@ -278,8 +278,8 @@ foreach($rows as $r){
 <label>Representative borehole<select name="pin" id="sitePin"></select></label></div>
 <?php if($super): ?><div id="siteLocation" hidden></div><label><input type="checkbox" name="confirmed"> I checked the project, coordinates, footing and allowable SBC against the report.</label><?php endif ?>
 </div><div class="site-edit-footer">
-<?php if($super): ?><button class="ov-button" name="op" value="approve">Verify reading</button><button class="ov-button secondary" name="op" value="archive" onclick="return confirm('Archive this reading and withdraw affected estimates?')">Archive</button><?php endif ?>
-<button class="ov-button secondary" name="op" value="save">Save draft</button><button class="ov-button secondary" type="button" data-close-site-edit>Cancel</button></div></form></dialog>
+<?php if($super): ?><button class="ov-button secondary site-archive" name="op" value="archive" onclick="return confirm('Archive this reading and withdraw affected estimates?')"><i class="fa-solid fa-box-archive" aria-hidden="true"></i>Archive</button><?php endif ?>
+<div class="site-edit-save-actions"><button class="ov-button secondary site-save-draft" name="op" value="save"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>Save draft</button><?php if($super): ?><button class="ov-button site-verify" name="op" value="approve"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Verify reading</button><?php endif ?></div></div></form></dialog>
 <?php endif ?>
 </section></div>
 <script type="application/json" id="siteData"><?= json_encode($preview ? ['preview'=>$preview,'condition'=>$key,'settings'=>$snapshot['settings']??null,'comparison'=>$comparison,'province'=>json_decode(App\Services\BoundaryData::read('boundary'),true),'boundaries'=>json_decode(App\Services\BoundaryData::read('barangays'),true),'points'=>$preview['sites']] : ['rows'=>$rows,'projects'=>$service->sites,'preview'=>null],JSON_HEX_TAG|JSON_INVALID_UTF8_SUBSTITUTE) ?></script>
