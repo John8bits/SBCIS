@@ -5,6 +5,7 @@ use App\Services\ProjectSurface;
 use App\Services\SbcResearch;
 use App\Services\MunicipalityXlsxWriter;
 use App\Database\Connection;
+use App\Models\LocationDirectory;
 require __DIR__.'/../../config/bootstrap.php';
 AdminSession::requireLogin();
 header('Cache-Control: private, no-store');
@@ -29,6 +30,7 @@ $preview=null;
 $params=['algorithm'=>'idw','power'=>2];
 $snapshot=$comparison=null;
 $saved=[];
+$siteLocations=['municipalities'=>[],'barangays'=>[]];
 $key=(string)($_GET['condition']??'');
 $tab=$_GET['tab']??'sites';
 try {
@@ -47,6 +49,17 @@ try {
         readfile($path);
         unlink($path);
         exit;
+    }
+    if($tab==='sites') {
+        try {
+            $directory=(new LocationDirectory())->all();
+            $siteLocations['municipalities']=array_column($directory['municipalities'],'name');
+            foreach($directory['barangays'] as $location) {
+                $siteLocations['barangays'][$location['municipalityName']][]=$location['name'];
+            }
+        } catch(Throwable $locationError) {
+            error_log('Site reading locations: '.$locationError->getMessage());
+        }
     }
     if($_SERVER['REQUEST_METHOD']==='POST'){
         if(!hash_equals($token,$_POST['token']??'')) throw new DomainException('Refresh the page and try again.');
@@ -110,6 +123,9 @@ try {
             } else {
                 $a=array_map('trim',array_values($_POST['a']));
                 if(count($a)!==11 || !$a[0]) throw new DomainException('Enter the site and complete the record.');
+                if($a[1]!=='' && !in_array($a[1],$siteLocations['municipalities'],true)) throw new DomainException('Choose a Southern Leyte municipality from the list.');
+                if($a[2]!=='' && !in_array($a[2],$siteLocations['barangays'][$a[1]]??[],true)) throw new DomainException('Choose a barangay belonging to the selected municipality.');
+                if($op==='approve' && ($a[1]==='' || $a[2]==='')) throw new DomainException('Choose a Southern Leyte municipality and barangay before verifying.');
                 $r=$rows[$id]??['source'=>'Manual entry','original'=>$a];
                 $r['a']=$a;
                 $r['pin']=$_POST['pin']??'';
@@ -274,6 +290,8 @@ foreach($rows as $r){
 <div class="site-edit-body" id="siteEditBody"><details id="siteOriginal"><summary>Original source values</summary><p id="siteSource"></p></details><p id="siteSuggestion"></p>
 <div class="site-grid"><?php foreach(ProjectSurface::HEAD as $i=>$label): ?><label><?= $i===3?'Matched project':$label ?>
 <?php if($i===3): ?><select name="a[]" id="siteMatch"><option value="">Choose project</option><?php foreach($service->sites as $id=>$site): ?><option value="<?= $id ?>"><?= $escape($site['name']) ?></option><?php endforeach ?></select>
+<?php elseif($i===1): ?><select name="a[]" id="siteMunicipality"><option value="">Select municipality</option><?php foreach($siteLocations['municipalities'] as $municipality): ?><option value="<?= $escape($municipality) ?>"><?= $escape($municipality) ?></option><?php endforeach ?></select>
+<?php elseif($i===2): ?><select name="a[]" id="siteBarangay"><option value="">Select municipality first</option></select>
 <?php else: ?><input name="a[]" maxlength="255" <?= $i===0?'required':'' ?>><?php endif ?></label><?php endforeach ?>
 <label>Representative borehole<select name="pin" id="sitePin"></select></label></div>
 <?php if($super): ?><div id="siteLocation" hidden></div><label><input type="checkbox" name="confirmed"> I checked the project, coordinates, footing and allowable SBC against the report.</label><?php endif ?>
@@ -282,7 +300,7 @@ foreach($rows as $r){
 <div class="site-edit-save-actions"><button class="ov-button secondary site-save-draft" name="op" value="save"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>Save draft</button><?php if($super): ?><button class="ov-button site-verify" name="op" value="approve"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Verify reading</button><?php endif ?></div></div></form></dialog>
 <?php endif ?>
 </section></div>
-<script type="application/json" id="siteData"><?= json_encode($preview ? ['preview'=>$preview,'condition'=>$key,'settings'=>$snapshot['settings']??null,'comparison'=>$comparison,'province'=>json_decode(App\Services\BoundaryData::read('boundary'),true),'boundaries'=>json_decode(App\Services\BoundaryData::read('barangays'),true),'points'=>$preview['sites']] : ['rows'=>$rows,'projects'=>$service->sites,'preview'=>null],JSON_HEX_TAG|JSON_INVALID_UTF8_SUBSTITUTE) ?></script>
+<script type="application/json" id="siteData"><?= json_encode($preview ? ['preview'=>$preview,'condition'=>$key,'settings'=>$snapshot['settings']??null,'comparison'=>$comparison,'province'=>json_decode(App\Services\BoundaryData::read('boundary'),true),'boundaries'=>json_decode(App\Services\BoundaryData::read('barangays'),true),'points'=>$preview['sites']] : ['rows'=>$rows,'projects'=>$service->sites,'locations'=>$siteLocations['barangays'],'preview'=>null],JSON_HEX_TAG|JSON_INVALID_UTF8_SUBSTITUTE) ?></script>
 <?php if($preview): ?><script src="../../src/js/interpolation.js?v=<?= filemtime(__DIR__.'/../../src/js/interpolation.js') ?>"></script><?php endif ?>
 <?php if($preview): ?>
 <?php foreach(['sbc-grid','sbc-output','sbc-research'] as $script): ?>

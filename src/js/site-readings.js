@@ -58,6 +58,29 @@
     const form=byId('siteForm');
     const match=byId('siteMatch');
     const pin=byId('sitePin');
+    const municipality=byId('siteMunicipality');
+    const barangay=byId('siteBarangay');
+    const locationKey=value=>value.toLocaleLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
+        .replace(/\bcity of\b|\bcity\b/g,'').replace(/\bst\.?\b/g,'saint').replace(/[^a-z0-9]/g,'');
+    const clearLegacyLocations=select=>select.querySelectorAll('[data-legacy-location]').forEach(option=>option.remove());
+    function selectLocation(select,value){
+        if(!value) return;
+        const known=[...select.options].find(option=>option.value===value)
+            || [...select.options].find(option=>option.value && locationKey(option.value)===locationKey(value));
+        if(known){select.value=known.value;return;}
+        const legacy=new Option(value+' (existing value; choose from the list)',value,true,true);
+        legacy.dataset.legacyLocation='';
+        select.add(legacy);
+    }
+    function updateBarangays(selected=''){
+        barangay.replaceChildren(new Option(municipality.value?'Select barangay':'Select municipality first',''));
+        for(const name of data.locations?.[municipality.value]||[]) barangay.add(new Option(name,name));
+        selectLocation(barangay,selected);
+    }
+    municipality.onchange=()=>{
+        clearLegacyLocations(municipality);
+        updateBarangays();
+    };
     function suggest(name){
         const words=name.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
             .replace(/^st /,'saint ').replace(/^maltibog /,'malitbog ').replace(/^macohon /,'macrohon ')
@@ -95,6 +118,7 @@
     const editDialog=byId('siteEdit');
     editDialog.querySelectorAll('[data-close-site-edit]').forEach(button=>button.addEventListener('click',()=>editDialog.close()));
     document.querySelectorAll('[data-edit]').forEach(button=>button.onclick=()=>{
+        clearLegacyLocations(municipality);
         form.reset();
         const id=button.dataset.edit;
         const record=data.rows[id];
@@ -104,6 +128,8 @@
         if (archive) archive.hidden=!record;
         form.elements.namedItem('id').value=id;
         form.querySelectorAll('[name="a[]"]').forEach((input,i)=>input.value=record?.a[i]||'');
+        selectLocation(municipality,record?.a[1]||'');
+        updateBarangays(record?.a[2]||'');
         const suggested=!match.value && record ? suggest(record.a[0]) : '';
         if(suggested) match.value=suggested;
         locations(record?.pin);
