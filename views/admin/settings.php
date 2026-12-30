@@ -137,7 +137,7 @@ try {
             throw new InvalidArgumentException('Choose an available account action.');
         $currentPassword = $_POST['current_password'] ?? '';
         if (!is_string($currentPassword) || !password_verify($currentPassword, $admin['password']))
-            throw new InvalidArgumentException('Enter your current password to save account changes.');
+            throw new InvalidArgumentException('Enter your current password to confirm this change.');
 
         if ($action === 'change_password') {
             $newPassword = $_POST['new_password'] ?? null;
@@ -217,22 +217,13 @@ require __DIR__ . '/overview_shell.php';
 <div class="settings-layout">
     <section class="panel settings-panel">
         <div class="panel-header"><div><h3>Account and security</h3><span>Keep your administrator contact and sign-in details current.</span></div></div>
-        <form class="settings-form" method="post" action="settings.php?section=account">
-            <input type="hidden" name="action" value="account_update"><input type="hidden" name="csrf" value="<?= $escape($_SESSION['settings_csrf']) ?>">
-            <div class="settings-section">
-                <h4>Administrator email</h4>
-                <p class="settings-help">This address is used when you sign in to the Southern Leyte Soil Information System.</p>
-                <label class="settings-field">Email address<input type="email" name="email" value="<?= $escape($admin['email']) ?>" autocomplete="email" required></label>
-            </div>
-            <div class="settings-section settings-confirm">
-                <label class="settings-field">Current password<input type="password" name="current_password" autocomplete="current-password" required></label>
-                <p class="settings-help">Confirm your current password to update your email.</p>
-            </div>
-            <div class="settings-actions"><button class="submit-button" type="submit"><i class="fa-solid fa-check" aria-hidden="true"></i> Save email</button></div>
-        </form>
-        <div class="settings-password-action">
+        <div class="settings-account-action">
+            <div><h4>Administrator email</h4><p><?= $escape($admin['email']) ?></p></div>
+            <button class="ov-button secondary" type="button" data-open-account-dialog aria-haspopup="dialog" aria-controls="change-email-dialog"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Change email</button>
+        </div>
+        <div class="settings-account-action">
             <div><h4>Password</h4><p>Keep your sign-in password secure and up to date.</p></div>
-            <button class="ov-button secondary" type="button" id="open-password-dialog" aria-haspopup="dialog" aria-controls="change-password-dialog"><i class="fa-solid fa-key" aria-hidden="true"></i> Change password</button>
+            <button class="ov-button secondary" type="button" data-open-account-dialog aria-haspopup="dialog" aria-controls="change-password-dialog"><i class="fa-solid fa-key" aria-hidden="true"></i> Change password</button>
         </div>
     </section>
     <aside class="panel settings-summary">
@@ -244,29 +235,42 @@ require __DIR__ . '/overview_shell.php';
         </div>
     </aside>
 </div>
-<dialog class="admin-edit-dialog settings-password-dialog" id="change-password-dialog" aria-labelledby="change-password-title">
+<dialog class="admin-edit-dialog settings-account-dialog" id="change-email-dialog" aria-labelledby="change-email-title">
     <form class="admin-edit-form" method="post" action="settings.php?section=account">
-        <div class="dialog-heading"><div><h2 id="change-password-title">Change password</h2><p>Enter your current password and choose a new one with at least 12 characters.</p></div><button class="dialog-close" type="button" data-close-password-dialog aria-label="Close change password dialog">&times;</button></div>
+        <div class="dialog-heading"><div><h2 id="change-email-title">Change email</h2><p>Update the address you use to sign in. Confirm the change with your current password.</p></div><button class="dialog-close" type="button" data-close-account-dialog aria-label="Close change email dialog">&times;</button></div>
+        <input type="hidden" name="action" value="account_update"><input type="hidden" name="csrf" value="<?= $escape($_SESSION['settings_csrf']) ?>">
+        <label>Email address<input type="email" name="email" value="<?= $escape($settingsError && ($_POST['action'] ?? '') === 'account_update' && is_string($_POST['email'] ?? null) ? $_POST['email'] : $admin['email']) ?>" autocomplete="email" required></label>
+        <label>Current password<input type="password" name="current_password" autocomplete="current-password" required></label>
+        <div class="admin-edit-actions"><button class="ov-button secondary" type="button" data-close-account-dialog>Cancel</button><button class="submit-button" type="submit"><i class="fa-solid fa-check" aria-hidden="true"></i> Save email</button></div>
+    </form>
+</dialog>
+<dialog class="admin-edit-dialog settings-account-dialog" id="change-password-dialog" aria-labelledby="change-password-title">
+    <form class="admin-edit-form" method="post" action="settings.php?section=account">
+        <div class="dialog-heading"><div><h2 id="change-password-title">Change password</h2><p>Enter your current password and choose a new one with at least 12 characters.</p></div><button class="dialog-close" type="button" data-close-account-dialog aria-label="Close change password dialog">&times;</button></div>
         <input type="hidden" name="action" value="change_password"><input type="hidden" name="csrf" value="<?= $escape($_SESSION['settings_csrf']) ?>">
         <label>Current password<input type="password" name="current_password" autocomplete="current-password" required autofocus></label>
         <label>New password<input type="password" name="new_password" minlength="12" autocomplete="new-password" required></label>
         <label>Confirm new password<input type="password" name="confirm_password" minlength="12" autocomplete="new-password" required></label>
-        <div class="admin-edit-actions"><button class="ov-button secondary" type="button" data-close-password-dialog>Cancel</button><button class="submit-button" type="submit"><i class="fa-solid fa-check" aria-hidden="true"></i> Save password</button></div>
+        <div class="admin-edit-actions"><button class="ov-button secondary" type="button" data-close-account-dialog>Cancel</button><button class="submit-button" type="submit"><i class="fa-solid fa-check" aria-hidden="true"></i> Save password</button></div>
     </form>
 </dialog>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-    const dialog = document.getElementById('change-password-dialog');
-    const trigger = document.getElementById('open-password-dialog');
-    if (!dialog || !trigger) return;
-    trigger.addEventListener('click', () => {
-        dialog.showModal();
-        window.SBCISModalOrigin?.apply(dialog, trigger);
+    document.querySelectorAll('[data-open-account-dialog]').forEach(trigger => {
+        const dialog = document.getElementById(trigger.getAttribute('aria-controls'));
+        if (!dialog) return;
+        trigger.addEventListener('click', () => {
+            dialog.showModal();
+            window.SBCISModalOrigin?.apply(dialog, trigger);
+        });
     });
-    dialog.querySelectorAll('[data-close-password-dialog]').forEach(button => button.addEventListener('click', () => dialog.close()));
-    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-    dialog.addEventListener('close', () => dialog.querySelector('form').reset());
-    <?php if ($settingsError && ($_POST['action'] ?? '') === 'change_password'): ?>dialog.showModal();<?php endif; ?>
+    document.querySelectorAll('.settings-account-dialog').forEach(dialog => {
+        dialog.querySelectorAll('[data-close-account-dialog]').forEach(button => button.addEventListener('click', () => dialog.close()));
+        dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+        dialog.addEventListener('close', () => dialog.querySelector('form').reset());
+    });
+    <?php if ($settingsError && ($_POST['action'] ?? '') === 'account_update'): ?>document.getElementById('change-email-dialog').showModal();<?php endif; ?>
+    <?php if ($settingsError && ($_POST['action'] ?? '') === 'change_password'): ?>document.getElementById('change-password-dialog').showModal();<?php endif; ?>
 });
 </script>
 <?php elseif ($section === 'accounts'): ?>
