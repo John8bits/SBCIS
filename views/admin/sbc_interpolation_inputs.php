@@ -6,6 +6,7 @@ use App\Services\SbcResearch;
 use App\Services\MunicipalityXlsxWriter;
 use App\Database\Connection;
 use App\Models\LocationDirectory;
+use App\Services\AdminNotificationService;
 require __DIR__.'/../../config/bootstrap.php';
 AdminSession::requireLogin();
 header('Cache-Control: private, no-store');
@@ -150,6 +151,13 @@ try {
             $service->data['rows']=$rows;
             foreach($service->data['models'] as $k=>$model) if($model['hash']!==$service->digest($k)) unset($service->data['models'][$k]);
             $service->save($rev,$actor,$op);
+            if (($_POST['op'] ?? '') === 'apply') {
+                AdminNotificationService::emit($service->db, 'import_success',
+                    'site-reading-import-' . $service->revision,
+                    'Project measurements imported',
+                    count($batch) . ' project measurement rows were imported using ' . $mode . ' mode.',
+                    'SBC Interpolation revision ' . $service->revision);
+            }
             unset($_SESSION['sites_batch']);
             $_SESSION['sites_message']='Saved revision '.$service->revision;
         }
@@ -171,6 +179,13 @@ try {
     if($preview && !empty($_GET['compare'])) $comparison=$research->read((int)$_GET['compare']);
 } catch(Throwable $e){
     error_log('Site readings: '.$e->getMessage());
+    if (in_array($_POST['op'] ?? '', ['upload', 'apply'], true) && isset($service)) {
+        AdminNotificationService::emit($service->db, 'import_failure',
+            'site-reading-import-failed-' . bin2hex(random_bytes(12)),
+            'Project measurement import failed',
+            'A project measurement workbook could not be imported. Review the import page and server log.',
+            'SBC Interpolation');
+    }
     $error=$e instanceof DomainException?$e->getMessage():'Unable to complete this action. Reload and check the workbook or database setup.';
 }
 require __DIR__.'/overview_shell.php';

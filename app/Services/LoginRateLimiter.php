@@ -30,7 +30,7 @@ final class LoginRateLimiter
         }
     }
 
-    public function recordFailure(string $remoteAddress): void
+    public function recordFailure(string $remoteAddress): array
     {
         $key = $this->key($remoteAddress);
         $this->database->beginTransaction();
@@ -43,7 +43,7 @@ final class LoginRateLimiter
             $insert->execute([':attempt_key' => $key]);
 
             $select = $this->database->prepare(
-                'SELECT failure_count, first_failed_at < DATE_SUB(UTC_TIMESTAMP(), INTERVAL 15 MINUTE) AS expired FROM login_attempts
+                'SELECT failure_count, first_failed_at, first_failed_at < DATE_SUB(UTC_TIMESTAMP(), INTERVAL 15 MINUTE) AS expired FROM login_attempts
                  WHERE attempt_key=:attempt_key FOR UPDATE'
             );
             $select->execute([':attempt_key' => $key]);
@@ -66,6 +66,7 @@ final class LoginRateLimiter
             $update->bindValue(':attempt_key', $key);
             $update->execute();
             $this->database->commit();
+            return ['count' => $failures, 'window' => $expired ? gmdate('Y-m-d H:i:s') : (string) $attempt['first_failed_at']];
         } catch (\Throwable $error) {
             if ($this->database->inTransaction()) $this->database->rollBack();
             throw $error;

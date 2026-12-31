@@ -3,6 +3,7 @@ use App\Database\Connection;
 use App\Support\AdminSession;
 use App\Support\View;
 use App\Services\AuditLogger;
+use App\Services\AdminNotificationService;
 
 require_once __DIR__ . '/../../config/bootstrap.php';
 
@@ -12,8 +13,12 @@ header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
 $section = (string) ($_GET['section'] ?? 'account');
 $validSections = ['account', 'accounts', 'audit', 'system', 'notifications'];
 if (!in_array($section, $validSections, true)) $section = 'account';
-$restrictedSections = ['accounts', 'audit', 'system'];
+$restrictedSections = ['accounts', 'audit', 'system', 'notifications'];
 if (in_array($section, $restrictedSections, true)) AdminSession::requireSuperAdmin();
+if ($section === 'notifications') {
+    require __DIR__ . '/notification_center.php';
+    exit;
+}
 
 $_SESSION['settings_csrf'] = $_SESSION['settings_csrf'] ?? bin2hex(random_bytes(32));
 $settingsMessage = $_SESSION['settings_message'] ?? null;
@@ -78,6 +83,9 @@ try {
                 $newAdminId = (int)$db->lastInsertId();
                 AuditLogger::record($db, 'create', 'administrator', $newAdminId,
                     ['email'=>$email, 'role'=>$role], (int)$_SESSION['admin_id']);
+                AdminNotificationService::emit($db, 'admin_created', 'administrator-create-' . $newAdminId,
+                    'Administrator account created', $email . ' was added with ' . str_replace('_', ' ', $role) . ' access.',
+                    'Administrator #' . $newAdminId);
                 $_SESSION['settings_message'] = 'The administrator account was added.';
             } else {
                 $targetId = filter_var($_POST['admin_id'] ?? 0, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) ?: 0;
@@ -95,6 +103,9 @@ try {
                     $delete->execute([':admin_id' => $targetId]);
                     AuditLogger::record($db, 'delete', 'administrator', $targetId,
                         ['email'=>$target['email'], 'role'=>$target['role']], (int)$_SESSION['admin_id']);
+                    AdminNotificationService::emit($db, 'admin_removed', 'administrator-delete-' . $targetId,
+                        'Administrator account removed', $target['email'] . ' was removed by a super administrator.',
+                        'Administrator #' . $targetId);
                     $_SESSION['settings_message'] = 'The administrator account was deleted.';
                 } else {
                     if ($targetId === (int) $_SESSION['admin_id'])
@@ -126,6 +137,11 @@ try {
                         'previous_role'=>$target['role'], 'role'=>$role,
                         'password_changed'=>$password !== '',
                     ], (int)$_SESSION['admin_id']);
+                    if ($email !== $target['email'] || $role !== $target['role'] || $password !== '') {
+                        AdminNotificationService::emit($db, 'admin_changed', 'administrator-update-' . $targetId . '-' . bin2hex(random_bytes(8)),
+                            'Administrator account changed', 'Account #' . $targetId . ' was updated by a super administrator.',
+                            'Administrator #' . $targetId);
+                    }
                     $_SESSION['settings_message'] = 'The administrator account was updated.';
                 }
             }
@@ -153,6 +169,10 @@ try {
             AuditLogger::record($db, 'update', 'administrator', (int) $_SESSION['admin_id'], [
                 'password_changed' => true,
             ], (int) $_SESSION['admin_id']);
+            if ($isSuperAdmin) AdminNotificationService::emit($db, 'admin_changed',
+                'administrator-password-' . $_SESSION['admin_id'] . '-' . bin2hex(random_bytes(8)),
+                'Administrator password changed', 'A super administrator changed their sign-in password.',
+                'Administrator #' . $_SESSION['admin_id']);
             $_SESSION['admin_auth_fingerprint'] = hash('sha256', $password);
             $_SESSION['settings_message'] = 'Your password was changed.';
             header('Location: settings.php?section=account');
@@ -177,6 +197,10 @@ try {
             'previous_email'=>$admin['email'], 'email'=>$email,
             'password_changed'=>false,
         ], (int)$_SESSION['admin_id']);
+        if ($isSuperAdmin && $email !== $admin['email']) AdminNotificationService::emit($db, 'admin_changed',
+            'administrator-email-' . $_SESSION['admin_id'] . '-' . bin2hex(random_bytes(8)),
+            'Administrator email changed', 'A super administrator changed their sign-in email.',
+            'Administrator #' . $_SESSION['admin_id']);
 
         $_SESSION['admin_email'] = $email;
         $_SESSION['settings_message'] = 'Your email address was updated.';

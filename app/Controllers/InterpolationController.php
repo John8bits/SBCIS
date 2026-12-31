@@ -12,6 +12,7 @@ use App\Services\InterpolationPublicationPolicy;
 use App\Services\InterpolationGeneratorService;
 use App\Services\InterpolationResultStore;
 use App\Services\AuditLogger;
+use App\Services\AdminNotificationService;
 use App\Support\AdminSession;
 use Config\InterpolationConfig;
 use InvalidArgumentException;
@@ -44,7 +45,17 @@ final class InterpolationController
             static fn(array $input): array => (new InterpolationGeneratorService())->generate($input),
             static fn(): int => (new InterpolationRepository(Connection::get()))->revision(),
             static fn(array $input, array $output): array => (new InterpolationPublicationPolicy())->evaluate($input, $output),
-            InterpolationConfig::SBC_PAUSED
+            InterpolationConfig::SBC_PAUSED,
+            static function (array $result): void {
+                $type = $result['status'] === 'current' ? 'gis_success' : 'gis_failure';
+                $eventId = 'interpolation-' . ($result['source_hash'] ?? 'unknown') . '-' .
+                    ($result['last_attempt_at'] ?? gmdate('c')) . '-' . $type;
+                AdminNotificationService::emit(Connection::get(), $type, $eventId,
+                    $type === 'gis_success' ? 'GIS interpolation completed' : 'GIS interpolation failed',
+                    $type === 'gis_success' ? 'A new GIS interpolation surface was processed successfully.' :
+                        'GIS interpolation processing failed. Review the interpolation status and server log.',
+                    'GIS interpolation');
+            }
         );
     }
 
@@ -106,6 +117,12 @@ final class InterpolationController
                 return;
             }
             error_log('Interpolation endpoint: ' . $error->getMessage());
+            try {
+                AdminNotificationService::emit(Connection::get(), 'gis_error',
+                    'gis-endpoint-' . hash('sha256', get_class($error) . '|' . $error->getMessage()) . '-' . gmdate('Y-m-d-H'),
+                    'GIS processing error', 'A GIS interpolation request could not be processed. Review the server log.',
+                    'GIS interpolation endpoint');
+            } catch (Throwable $notificationError) { /* Keep the original endpoint error. */ }
             $this->respond(['status' => 'system_error', 'message' => 'The interpolation service is unavailable. Please retry.'], 503);
         }
     }

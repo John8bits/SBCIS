@@ -26,18 +26,18 @@ $settingsSection = $settingsOpen ? ($section ?? 'account') : '';
             'barangays.php' => ['Barangays', 'fa-map-pin', 'directory', 'pin'],
         ],
     ];
+    $isSuperAdmin = App\Support\AdminSession::isSuperAdmin();
     $settingsLinks = ['account' => ['Account & Security', 'fa-shield-halved']];
-    if (App\Support\AdminSession::isSuperAdmin()) {
+    if ($isSuperAdmin) {
         $settingsLinks += [
             'accounts' => ['Administrator Accounts', 'fa-users-gear'],
             'audit' => ['Admin Audit History', 'fa-clock-rotate-left'],
             'system' => ['System Settings', 'fa-sliders'],
         ];
     }
-    $settingsLinks['notifications'] = ['Notifications & Alerts', 'fa-bell'];
+    if ($isSuperAdmin) $settingsLinks['notifications'] = ['Notifications & Alerts', 'fa-bell'];
     $navEmail = (string) ($_SESSION['admin_email'] ?? 'Administrator');
     $navUser = explode('@', $navEmail)[0];
-    $isSuperAdmin = App\Support\AdminSession::isSuperAdmin();
 ?>
 <a href="#adminContent" class="skip-admin">Skip to content</a>
 <aside class="sidebar admin-sidebar" id="sidebar" aria-label="Admin menu">

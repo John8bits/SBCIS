@@ -7,6 +7,7 @@ namespace App\Controllers;
 use App\Database\Connection;
 use App\Services\LoginRateLimiter;
 use App\Services\AuditLogger;
+use App\Services\AdminNotificationService;
 use App\Support\AdminSession;
 use PDO;
 use RuntimeException;
@@ -28,6 +29,12 @@ final class AuthController
         $csrf = $input['csrf'] ?? '';
         if (!is_string($csrf) || empty($_SESSION['login_csrf']) || !hash_equals($_SESSION['login_csrf'], $csrf)) {
             $this->securityLog('login_csrf_rejected', $email);
+            try {
+                AdminNotificationService::emit(Connection::get(), 'security_event',
+                    'login-csrf-' . hash('sha256', (string) ($_SERVER['REMOTE_ADDR'] ?? 'unknown')) . '-' . gmdate('Y-m-d-H'),
+                    'Rejected sign-in request', 'A sign-in request was rejected because its security token was invalid.',
+                    'Sign-in security');
+            } catch (Throwable $notificationError) { /* Rejection must proceed even without a database. */ }
             $this->redirect('../../index.php?login=expired');
         }
 
@@ -60,7 +67,14 @@ final class AuthController
                 $this->redirect('../../views/admin/admin_dashboard.php?login=success');
             }
 
-            $limiter->recordFailure($remoteAddress);
+            $failure = $limiter->recordFailure($remoteAddress);
+            if ($failure['count'] >= 5) {
+                AdminNotificationService::emit($database, 'login_repeated',
+                    'login-failures-' . hash('sha256', $remoteAddress) . '-' . $failure['window'],
+                    'Repeated unsuccessful sign-ins',
+                    'Five or more failed sign-in attempts were recorded from one network address within 15 minutes.',
+                    'Sign-in rate limit');
+            }
             $this->securityLog('login_failed', $email);
             $this->redirect('../../index.php?login=failed');
         } catch (RuntimeException $error) {

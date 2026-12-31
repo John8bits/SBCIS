@@ -13,15 +13,18 @@ final class InterpolationPublicationService
     private $generate;
     private $revision;
     private $policy;
+    private $onGeneration;
     private InterpolationResultStore $store;
 
     public function __construct(callable $prepare, InterpolationResultStore $store, ?callable $generate = null,
-        ?callable $revision = null, ?callable $policy = null, private bool $paused = false)
+        ?callable $revision = null, ?callable $policy = null, private bool $paused = false,
+        ?callable $onGeneration = null)
     {
         $this->prepare = $prepare;
         $this->store = $store;
         $this->generate = $generate;
         $this->revision = $revision;
+        $this->onGeneration = $onGeneration;
         $this->policy = $policy ?? static fn(): array => [
             'status'=>'review_required', 'reasons'=>['No reviewed publication policy is configured.'],
             'thresholds'=>[], 'policy_version'=>InterpolationConfig::PUBLICATION_POLICY_VERSION,
@@ -225,7 +228,13 @@ final class InterpolationPublicationService
                 });
             }
         });
-        return $this->status();
+        $result = $this->status();
+        if ($this->onGeneration !== null && in_array($result['status'] ?? '', ['current', 'generation_failed'], true)) {
+            try {
+                ($this->onGeneration)($result);
+            } catch (Throwable $notificationError) { /* The interpolation result remains authoritative. */ }
+        }
+        return $result;
     }
 
     private function validateOutput(array $output, array $input): void

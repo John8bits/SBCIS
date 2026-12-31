@@ -4,6 +4,7 @@ use App\Database\Connection;
 use App\Services\MunicipalityDatasetService;
 use App\Services\MunicipalityImportService;
 use App\Services\MunicipalityWorkbook;
+use App\Services\AdminNotificationService;
 use App\Support\AdminSession;
 use App\Support\View;
 
@@ -209,6 +210,12 @@ try {
                     'borehole' => $row['borehole_label'], 'depth' => $row['depth_raw']],
                     array_slice($plan['removed'], 0, 100))];
             $_SESSION['municipality_preview'] = $preview;
+            $flagged = (int) ($preview['totals']['invalid'] ?? 0) + (int) ($preview['totals']['ambiguous'] ?? 0);
+            if ($flagged > 0) {
+                AdminNotificationService::emit(Connection::get(), 'data_validation',
+                    'municipality-validation-' . $sourceSha, 'Municipality workbook needs review',
+                    "$flagged rows in $filename were flagged during import validation.", $filename);
+            }
             unset($parsed, $plan);
         } elseif ($action === 'cancel' || $action === 'confirm') {
             $token = $_POST['preview'] ?? null;
@@ -232,6 +239,17 @@ try {
                 $preview['filename'], $preview['source_sha256'], (int) $_SESSION['admin_id'],
                 (int) $preview['revision'], $preview['fingerprint'], $preview['mode'],
                 $preview['selected'], $preview['options']);
+            AdminNotificationService::emit(Connection::get(), 'import_success',
+                'municipality-import-' . $result['import_id'], 'Municipality workbook imported',
+                $preview['filename'] . ' was imported using ' . $preview['mode'] . ' mode.',
+                'Import #' . $result['import_id']);
+            if (array_sum(array_map('intval', array_intersect_key($result['totals'],
+                array_flip(['new', 'updated', 'removed'])))) > 0 || !empty($result['restored_boreholes'])) {
+                AdminNotificationService::emit(Connection::get(), 'gis_update',
+                    'municipality-gis-update-' . $result['import_id'], 'GIS source data updated',
+                    'Municipality import #' . $result['import_id'] . ' changed the active GIS source records.',
+                    'Import #' . $result['import_id']);
+            }
             unset($parsed);
             @unlink($preview['path']);
             unset($_SESSION['municipality_preview']);
@@ -254,9 +272,24 @@ try {
     }
 } catch (DomainException $failure) {
     $error = $failure->getMessage();
+    if (in_array($action ?? '', ['upload', 'confirm'], true)) {
+        try {
+            AdminNotificationService::emit(Connection::get(), 'import_failure',
+                'municipality-import-failed-' . bin2hex(random_bytes(12)),
+                'Municipality workbook import failed', 'An attempted workbook import could not be completed. ' . $error,
+                'Municipality Data');
+        } catch (Throwable $notificationError) { /* Keep the import error visible. */ }
+    }
 } catch (Throwable $failure) {
     error_log('Municipality Data: ' . $failure->getMessage());
     if (($action ?? null) === 'confirm' || ($action ?? null) === 'upload') {
+        try {
+            AdminNotificationService::emit(Connection::get(), 'import_failure',
+                'municipality-import-failed-' . bin2hex(random_bytes(12)),
+                'Municipality workbook import failed',
+                'An attempted workbook import could not be completed. Review the import page and server log.',
+                'Municipality Data');
+        } catch (Throwable $notificationError) { /* The original error remains authoritative. */ }
         $error = 'The workbook could not be imported. Review the preview or upload the workbook again.';
     } else {
         $loadError = 'Municipality Data could not be loaded. Reload the page and try again.';
