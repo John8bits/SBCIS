@@ -24,11 +24,9 @@ $publicBase = '../';
   <link rel="stylesheet" href="../src/css/login-dialog.css?v=<?= filemtime(__DIR__ . '/../../src/css/login-dialog.css') ?>">
   <?php endif; ?>
   <link rel="stylesheet" href="../src/css/legal.css?v=<?= filemtime(__DIR__ . '/../../src/css/legal.css') ?>">
-  <?php if ($legalPage === 'privacy'): ?>
-  <link rel="stylesheet" href="../src/css/privacy-legal.css?v=<?= filemtime(__DIR__ . '/../../src/css/privacy-legal.css') ?>">
-  <?php endif; ?>
+  <link rel="stylesheet" href="../src/css/legal-document.css?v=<?= filemtime(__DIR__ . '/../../src/css/legal-document.css') ?>">
 </head>
-<body class="legal-<?= htmlspecialchars($legalPage, ENT_QUOTES, 'UTF-8') ?>-page" data-public-base="../">
+<body class="legal-document-page legal-<?= htmlspecialchars($legalPage, ENT_QUOTES, 'UTF-8') ?>-page" data-public-base="../">
   <a class="skip-link" href="#legal-content">Skip to main content</a>
   <?php require __DIR__ . '/public_header.php'; ?>
   <main class="legal-main" id="legal-content">

@@ -1,14 +1,11 @@
 <?php
 require_once __DIR__ . '/../config/bootstrap.php';
-$legalTitle = 'Public Terms of Use';
+$legalTitle = 'Terms of Use';
 $legalDescription = 'Conditions for viewing the public SBCIS website and GIS map.';
 $legalPage = 'terms';
 require __DIR__ . '/partials/legal_top.php';
 ?>
-    <aside class="legal-review" role="note">
-      <strong>Operator details awaiting confirmation</strong>
-      <p>SBCIS administrators operate the website. The responsible organization and a direct contact address have not yet been confirmed and should be added before these terms are finalized.</p>
-    </aside>
+    <div class="legal-document">
     <div class="legal-layout">
       <nav class="legal-toc" aria-label="On this page">
         <strong>On this page</strong>
@@ -31,5 +28,10 @@ require __DIR__ . '/partials/legal_top.php';
           <p>SBCIS information and features may be corrected, updated, or temporarily unavailable. The administrators may revise these terms when the service changes. A direct operator contact has not yet been supplied. For personal-data questions, see the separate <a href="privacy.php">Public Privacy Policy</a>.</p>
         </section>
       </div>
+    </div>
+    <aside class="legal-review" role="note">
+      <strong>Operator details awaiting confirmation</strong>
+      <p>SBCIS administrators operate the website. The responsible organization and a direct contact address have not yet been confirmed and should be added before these terms are finalized.</p>
+    </aside>
     </div>
 <?php require __DIR__ . '/partials/legal_bottom.php'; ?>
