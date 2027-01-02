@@ -48,6 +48,7 @@ $superLogin = $loginBase === '' && ($_GET['super_admin'] ?? '') === '1';
         </button>
       </form>
       <p class="login-session"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> You’ll be signed out after inactivity.</p>
+      <p class="login-legal-links">Read the <a href="<?= $loginBase ?>views/terms.php#administrators">Administrator Terms</a> and <a href="<?= $loginBase ?>views/privacy.php#administrators">Privacy Policy</a>.</p>
     </div>
   </div>
 </div>

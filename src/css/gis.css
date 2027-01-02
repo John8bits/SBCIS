@@ -1195,8 +1195,16 @@
   padding-top: 9px;
   border-top: 1px solid #e5ebe8;
   color: #75817b;
-  font-size: 8px;
+  font-size: 11px;
   line-height: 1.5;
+}
+.gis-data-modal-card footer a { color: #126b4b; }
+@media (min-width: 901px) and (max-width: 1250px) {
+  .gis-page .nav-panel { gap: 10px; }
+  .gis-page .nav-links a { padding-inline: 6px; font-size: 12px; }
+}
+@media (min-width: 901px) and (max-width: 1020px) {
+  .gis-page .gis-nav-legal { display: none; }
 }
 
 .gis-map-shell .leaflet-bar {

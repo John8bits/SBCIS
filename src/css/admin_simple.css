@@ -1048,6 +1048,8 @@ body.modal-open {
     color: #708c7d;
     margin-top: 2px;
 }
+.settings-legal-links { margin: 12px 0 0; color: #6e7c83; font-size: 12px; line-height: 1.6; }
+.settings-legal-links a { color: #09674c; font-weight: 600; }
 
 @media(min-width:1400px) {
     .ov-heading h2 {

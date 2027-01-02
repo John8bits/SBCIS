@@ -1,0 +1,38 @@
+<?php
+/** @var string $legalTitle */
+/** @var string $legalDescription */
+/** @var string $legalPage */
+?>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b3d2e">
+  <meta name="description" content="<?= htmlspecialchars($legalDescription, ENT_QUOTES, 'UTF-8') ?>">
+  <title><?= htmlspecialchars($legalTitle, ENT_QUOTES, 'UTF-8') ?> | SBCIS</title>
+  <link rel="icon" type="image/png" href="../src/images/logo_icon.png">
+  <link rel="stylesheet" href="../src/css/legal.css?v=<?= filemtime(__DIR__ . '/../../src/css/legal.css') ?>">
+</head>
+<body>
+  <a class="legal-skip" href="#legal-content">Skip to content</a>
+  <header class="legal-header">
+    <div class="legal-header-inner">
+      <a class="legal-brand" href="../index.php" aria-label="SBCIS home">
+        <img src="../src/images/logo.png" width="40" height="40" alt="">
+        <span><strong>SBCIS</strong><small>Southern Leyte Soil Information System</small></span>
+      </a>
+      <nav class="legal-header-nav" aria-label="Legal pages">
+        <a href="gis.php">GIS Map</a>
+        <a href="terms.php"<?= $legalPage === 'terms' ? ' aria-current="page"' : '' ?>>Terms of Use</a>
+        <a href="privacy.php"<?= $legalPage === 'privacy' ? ' aria-current="page"' : '' ?>>Privacy Policy</a>
+      </nav>
+    </div>
+  </header>
+  <main class="legal-main" id="legal-content">
+    <div class="legal-intro">
+      <p class="legal-eyebrow">SBCIS information</p>
+      <h1><?= htmlspecialchars($legalTitle, ENT_QUOTES, 'UTF-8') ?></h1>
+      <p><?= htmlspecialchars($legalDescription, ENT_QUOTES, 'UTF-8') ?></p>
+      <p class="legal-date">Last updated: 2 January 2027</p>
+    </div>

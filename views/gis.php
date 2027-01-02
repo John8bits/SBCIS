@@ -85,6 +85,8 @@ $mapJson = json_encode(
           <li><a href="../index.php#about">About</a></li>
           <li><a href="../index.php#contact">Contact</a></li>
           <li><a class="active" href="gis.php" aria-current="page">GIS Map</a></li>
+          <li class="gis-nav-legal"><a href="terms.php">Terms</a></li>
+          <li class="gis-nav-legal"><a href="privacy.php">Privacy</a></li>
         </ul>
 
         <div class="nav-actions">
