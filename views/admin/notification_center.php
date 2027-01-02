@@ -106,9 +106,11 @@ require __DIR__ . '/overview_shell.php';
             <input type="hidden" name="action" value="save_preferences"><input type="hidden" name="csrf" value="<?= $escape($csrf) ?>">
             <?php foreach (['Database' => ['Database & Data Import','fa-database','Workbook imports, validation, and database availability.'], 'GIS' => ['GIS & Interpolation','fa-map-location-dot','Surface processing and changes to mapped data.'], 'Security' => ['Security Alerts','fa-shield-halved','Sign-in protection and suspicious requests.'], 'Administrator' => ['Administrator Activities','fa-users-gear','Account creation, removal, and changes.']] as $category => [$heading,$icon,$description]): ?>
             <fieldset class="nc-preference-group"><legend><i class="fa-solid <?= $icon ?>" aria-hidden="true"></i> <?= $heading ?><small><?= $description ?></small></legend>
+                <div class="nc-preference-items">
                 <?php foreach (AdminNotificationService::EVENTS as $eventType => [$eventCategory,$priority,$mandatory,$label]): if ($eventCategory !== $category) continue; ?>
                 <label class="nc-preference-row"><span><strong><?= $escape($label) ?></strong><small><?= $mandatory ? 'Required alert' : ucfirst($priority) . ' notification' ?></small></span><span class="nc-switch"><input type="checkbox" name="enabled[<?= $escape($eventType) ?>]" value="1" <?= $preferences[$eventType] ? 'checked' : '' ?> <?= $mandatory ? 'disabled aria-label="Required alert, always enabled"' : '' ?>><span aria-hidden="true"></span></span></label>
                 <?php endforeach; ?>
+                </div>
             </fieldset>
             <?php endforeach; ?>
             <div class="nc-preference-actions"><button type="submit" class="nc-primary"><i class="fa-solid fa-check" aria-hidden="true"></i> Save preferences</button></div>
