@@ -63,7 +63,6 @@ require __DIR__ . '/overview_shell.php';
                 <p>Grant and change administrator roles only for authorized personnel. Review account changes, audit history, and security notifications within the superadmin settings available to you. Remove access when no longer authorized, and protect backups and configuration credentials used for system operations. Do not use elevated access to conceal or improperly alter official records.</p>
             </section><?php endif; ?>
         <?php endif; ?>
-        <p class="admin-legal-review">The responsible organization and a direct contact address have not been confirmed. The privacy and terms text needs review by the client or designated Data Protection Officer before final publication.</p>
     </article>
 </div>
 </main>

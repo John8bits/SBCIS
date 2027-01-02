@@ -103,19 +103,6 @@
     line-height: 1.8;
 }
 .admin-legal-reading p:last-child { margin-bottom: 0; }
-.admin-legal-reading .admin-legal-review {
-    max-width: none;
-    margin: 0;
-    padding: 17px 19px;
-    border: 1px solid #eadcbd;
-    border-left: 4px solid #bd8a31;
-    border-radius: 10px;
-    background: #fffaf0;
-    color: #604a28;
-    font-size: 13px;
-    line-height: 1.55;
-}
-
 @media (max-width: 640px) {
     .admin-legal-switch { display: flex; width: 100%; }
     .admin-legal-switch a { flex: 1 1 auto; justify-content: center; padding-inline: 10px; }
