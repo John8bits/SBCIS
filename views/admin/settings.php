@@ -256,7 +256,7 @@ require __DIR__ . '/overview_shell.php';
             <div class="settings-status"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><div><strong><?= $admin['role'] === 'super_admin' ? 'Super administrator access' : 'Administrator access' ?></strong><span>Protected account</span></div></div>
             <dl><div><dt>Signed-in email</dt><dd><?= $escape($admin['email']) ?></dd></div><div><dt>Role</dt><dd><?= $admin['role'] === 'super_admin' ? 'Super admin' : 'Admin' ?></dd></div><div><dt>Account created</dt><dd><?= $admin['created_at'] ? $escape(date('F j, Y', strtotime($admin['created_at']))) : 'Unavailable' ?></dd></div></dl>
             <p class="settings-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Sign out after changing your password on a shared computer.</p>
-            <p class="settings-legal-links">Review the <a href="../terms.php#administrators">Administrator Terms</a> and <a href="../privacy.php#administrators">Privacy Policy</a>.</p>
+            <p class="settings-legal-links">Review your role's <a href="legal.php?document=terms">Terms of Use</a> and <a href="legal.php?document=privacy">Privacy Policy</a>.</p>
         </div>
     </aside>
 </div>

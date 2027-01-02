@@ -31,4 +31,4 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 <form method="post"><input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION['reset_csrf'], ENT_QUOTES, 'UTF-8') ?>">
 <label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" maxlength="255" required>
 <button type="submit">Send reset link</button></form>
-<p class="legal-links"><a href="terms.php#administrators">Administrator Terms</a> &middot; <a href="privacy.php#administrators">Privacy Policy</a></p></main></body></html>
+<p class="legal-links"><a href="privacy.php">Public Privacy Policy</a></p></main></body></html>

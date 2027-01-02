@@ -31,8 +31,8 @@
   </header>
   <main class="legal-main" id="legal-content">
     <div class="legal-intro">
-      <p class="legal-eyebrow">SBCIS information</p>
+      <a class="legal-back" href="../index.php">&larr; Back to public website</a>
+      <p class="legal-eyebrow">Public website</p>
       <h1><?= htmlspecialchars($legalTitle, ENT_QUOTES, 'UTF-8') ?></h1>
       <p><?= htmlspecialchars($legalDescription, ENT_QUOTES, 'UTF-8') ?></p>
-      <p class="legal-date">Last updated: 2 January 2027</p>
     </div>

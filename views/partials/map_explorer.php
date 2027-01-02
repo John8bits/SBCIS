@@ -6,7 +6,9 @@ try {
     error_log('Project surfaces unavailable: '.$error->getMessage());
 }
 $sitePaused=!$siteModels;
-$mapLegalBase = str_contains((string) ($_SERVER['SCRIPT_NAME'] ?? ''), '/admin/') ? '../' : '';
+$adminMap = str_contains((string) ($_SERVER['SCRIPT_NAME'] ?? ''), '/admin/');
+$mapTermsHref = $adminMap ? 'legal.php?document=terms' : 'terms.php';
+$mapPrivacyHref = $adminMap ? 'legal.php?document=privacy' : 'privacy.php';
 ?>
 <style>
 #gisCapacityCard {
@@ -305,7 +307,7 @@ $mapLegalBase = str_contains((string) ($_SERVER['SCRIPT_NAME'] ?? ''), '/admin/'
       <div id="gisDataModalEmpty" class="gis-modal-empty">No borehole records are available inside this boundary.</div>
       
       <div id="gisDataModalRecords" class="gis-modal-records gis-area-review"></div>
-      <footer>Use site-specific testing for engineering decisions. <a href="<?= $mapLegalBase ?>terms.php">Terms of Use</a> &middot; <a href="<?= $mapLegalBase ?>privacy.php">Privacy Policy</a></footer>
+      <footer>Use site-specific testing for engineering decisions. <a href="<?= $mapTermsHref ?>">Terms of Use</a> &middot; <a href="<?= $mapPrivacyHref ?>">Privacy Policy</a></footer>
     </section>
   </div>
 

@@ -39,4 +39,4 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 <label for="confirm_password">Confirm new password</label><input id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
 <button type="submit">Update password</button></form>
 <?php else: ?><p class="notice error" role="alert">This link is invalid. Request a new reset link.</p><a class="button" href="forgot_password.php">Request a link</a><?php endif; ?>
-<?php endif; ?><p class="legal-links"><a href="terms.php#administrators">Administrator Terms</a> &middot; <a href="privacy.php#administrators">Privacy Policy</a></p></main></body></html>
+<?php endif; ?><p class="legal-links"><a href="privacy.php">Public Privacy Policy</a></p></main></body></html>

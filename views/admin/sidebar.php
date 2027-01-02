@@ -1,7 +1,7 @@
 <?php
 if (($_SESSION['admin_logged_in'] ?? false) !== true) { http_response_code(404); exit; }
 $sidebarPage = $sidebarPage ?? basename($_SERVER['SCRIPT_NAME'] ?? '');
-$settingsOpen = $sidebarPage === 'settings.php';
+$settingsOpen = in_array($sidebarPage, ['settings.php', 'legal.php'], true);
 $settingsSection = $settingsOpen ? ($section ?? 'account') : '';
 (static function () use ($escape, $sidebarPage, $settingsOpen, $settingsSection) {
     $navGroups = [
@@ -35,6 +35,8 @@ $settingsSection = $settingsOpen ? ($section ?? 'account') : '';
         ];
     }
     if ($isSuperAdmin) $settingsLinks['notifications'] = ['Notifications & Alerts', 'fa-bell'];
+    $settingsLinks['legal_terms'] = ['Terms of Use', 'fa-file-contract'];
+    $settingsLinks['legal_privacy'] = ['Privacy Policy', 'fa-user-shield'];
     $navEmail = (string) ($_SESSION['admin_email'] ?? 'Administrator');
     $navUser = explode('@', $navEmail)[0];
 ?>
@@ -81,7 +83,7 @@ $settingsSection = $settingsOpen ? ($section ?? 'account') : '';
             <div class="nav-submenu<?= $settingsOpen ? ' open' : '' ?>" id="settingsSubmenu"<?= $settingsOpen ? '' : ' inert' ?>>
                 <div class="nav-submenu-inner">
                     <?php foreach ($settingsLinks as $key => $item): ?>
-                        <a href="settings.php?section=<?= $key ?>" data-keywords="settings <?= $escape(strtolower($item[0])) ?>"
+                        <a href="<?= str_starts_with($key, 'legal_') ? 'legal.php?document=' . substr($key, 6) : 'settings.php?section=' . $key ?>" data-keywords="settings <?= $escape(strtolower($item[0])) ?>"
                             class="nav-subitem<?= $settingsSection === $key ? ' active' : '' ?>"<?= $settingsSection === $key ? ' aria-current="page"' : '' ?>>
                             <i class="fa-solid <?= $item[1] ?> nav-subicon" aria-hidden="true"></i>
                             <span><?= $escape($item[0]) ?></span>
