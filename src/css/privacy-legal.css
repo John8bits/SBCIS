@@ -1,6 +1,6 @@
 /* Editorial document layout for the public Privacy Policy. */
 .legal-privacy-page { background: #f3f4f3; color: #16291f; }
-.legal-privacy-page .legal-main { max-width: 1240px; padding: 47px 24px 86px; }
+.legal-privacy-page .legal-main { width: min(calc(100% - 48px), 1240px); max-width: 1240px; padding: calc(var(--header-height) + 47px) 0 86px; }
 .legal-privacy-page .legal-intro { max-width: none; margin: 0 0 32px; }
 .legal-privacy-page .legal-back { margin-bottom: 26px; color: #126246; }
 .legal-privacy-page .legal-eyebrow { color: #207957; }
@@ -26,7 +26,7 @@
 .legal-privacy-page .legal-review strong { display: block; font-size: 14px; }
 
 @media (max-width: 650px) {
-  .legal-privacy-page .legal-main { padding: 26px 16px 52px; }
+  .legal-privacy-page .legal-main { width: min(calc(100% - 32px), 1240px); padding: calc(var(--header-height) + 26px) 0 52px; }
   .legal-privacy-page .legal-intro { margin-bottom: 23px; }
   .legal-privacy-page .legal-back { margin-bottom: 21px; }
   .legal-privacy-page .legal-intro > p:last-child { font-size: 15px; }

@@ -768,7 +768,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     closeSearch();
                     document.querySelector('#soil-data')?.scrollIntoView({ behavior: motionPreference.matches ? 'instant' : 'smooth' });
                 } else {
-                    window.location.href = `views/gis.php?q=${encodeURIComponent(term)}`;
+                    window.location.href = `${document.body.dataset.publicBase || ''}views/gis.php?q=${encodeURIComponent(term)}`;
                 }
                 return;
             }

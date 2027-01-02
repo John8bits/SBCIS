@@ -20,7 +20,7 @@ require __DIR__ . '/partials/legal_top.php';
           <p>You can view the public website, published borehole records, soil information, and GIS map without an account. The site does not ask public map visitors to provide a name or email address. Map searches and selections use the public data shown in the browser or requested from SBCIS.</p>
         </section>
         <section id="technical-data"><h2>Technical data and cookies</h2>
-          <p>Opening the landing page or full GIS map starts a browser session used by the administrator sign-in form and its security token. Its session cookie is not an advertising cookie. If you use the administrator sign-in or password-reset forms, the submitted email and request details are processed to authenticate or deliver a reset link; role-specific information is available in the Admin Panel after sign-in.</p>
+          <p>Opening a public page starts a browser session used by the administrator sign-in form and its security token. Its session cookie is not an advertising cookie. If you use the administrator sign-in or password-reset forms, the submitted email and request details are processed to authenticate or deliver a reset link; role-specific information is available in the Admin Panel after sign-in.</p>
           <p>The hosting service may record ordinary request details such as IP address, requested page, browser information, and time to deliver and protect the website. No analytics or advertising tracker was identified in the application code reviewed for this policy. Hosting-level logging and any tools added by a deployment still need operator confirmation.</p>
         </section>
         <section id="map-providers"><h2>External map and interface services</h2>
