@@ -16,23 +16,18 @@ if (!in_array($document, ['terms', 'privacy'], true)) {
 $isSuperAdmin = AdminSession::isSuperAdmin();
 $audience = $isSuperAdmin ? 'Super Admin' : 'Admin';
 $title = $audience . ' ' . ($document === 'privacy' ? 'Privacy Policy' : 'Terms of Use');
-$subtitle = 'Guidance for your SBCIS access and responsibilities';
+$subtitle = 'Last updated: January 2, 2027';
 $section = 'legal_' . $document;
 $activePage = 'legal.php';
+$bodyClass = 'admin-legal-page';
 $escape = [View::class, 'escape'];
 $extraHead = '<link rel="stylesheet" href="../../src/css/admin-legal.css?v=' . filemtime(__DIR__ . '/../../src/css/admin-legal.css') . '">';
 require __DIR__ . '/overview_shell.php';
 ?>
 <div class="admin-legal">
-    <nav class="admin-legal-switch" aria-label="Your legal documents">
-        <a href="legal.php?document=terms"<?= $document === 'terms' ? ' aria-current="page"' : '' ?>>Terms of Use</a>
-        <a href="legal.php?document=privacy"<?= $document === 'privacy' ? ' aria-current="page"' : '' ?>>Privacy Policy</a>
-    </nav>
-    <p class="admin-legal-audience"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> For <?= $escape($audience) ?> accounts only</p>
     <article class="admin-legal-reading" aria-label="<?= $escape($title) ?>">
         <?php if ($document === 'privacy'): ?>
             <p class="admin-legal-lead">This notice explains the account and activity information processed when you administer SBCIS. The public map has a separate <a href="../privacy.php">Public Privacy Policy</a>.</p>
-            <nav class="admin-legal-toc" aria-label="On this page"><a href="#account-data">Account data</a><a href="#activity-data">Activity records</a><a href="#access-sharing">Access and sharing</a><a href="#retention-rights">Retention and rights</a></nav>
             <section id="account-data"><h2>Account and sign-in data</h2>
                 <p>SBCIS stores your sign-in email, password hash, and role. It uses a session cookie to keep you signed in. Failed sign-in counts are linked to a hash of the network address; security events can also be written to server logs using shortened hashes of the email and network address. Password reset requests may send your email address and a one-use reset link to the configured email provider.</p>
             </section>
@@ -49,7 +44,6 @@ require __DIR__ . '/overview_shell.php';
             </section>
         <?php else: ?>
             <p class="admin-legal-lead">These terms apply to your authenticated SBCIS role. The public GIS map has separate <a href="../terms.php">Public Terms of Use</a>.</p>
-            <nav class="admin-legal-toc" aria-label="On this page"><a href="#authorized-use">Authorized use</a><a href="#dataset-care">Dataset care</a><a href="#confidentiality">Confidentiality</a><?php if ($isSuperAdmin): ?><a href="#superadmin-duties">Superadmin duties</a><?php endif; ?></nav>
             <section id="authorized-use"><h2>Authorized use and account security</h2>
                 <p>Use only your assigned account and permissions for SBCIS work. Keep your password private, sign out on shared devices, and do not bypass access controls or use another person's credentials. Administrative actions may be recorded in audit history.</p>
             </section>

@@ -1,126 +1,129 @@
-/* Dashboard legal reader: matches the public documents without adding a public header or footer. */
-.admin-legal {
-    width: min(100%, 1240px);
+/* Role-specific legal documents use the dashboard shell and a simple reading layout. */
+body.admin-legal-page .main {
+    background: #f3f4f3;
+}
+
+body.admin-legal-page .main .topbar {
+    position: relative;
+    z-index: auto;
+    min-height: 0;
+    height: auto;
+    padding-top: clamp(30px, 3.5vw, 52px);
+    padding-bottom: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+body.admin-legal-page .main .topbar-title h1 {
+    color: #14261d;
+    font-size: clamp(34px, 3.8vw, 52px);
+    font-weight: 750;
+    line-height: 1.15;
+    letter-spacing: -.035em;
+}
+
+body.admin-legal-page .main .topbar-title p {
+    margin-top: 10px;
+    color: #607168;
+    font-size: clamp(16px, 1.6vw, 22px);
+    line-height: 1.4;
+}
+
+body.admin-legal-page .main .content:not(:has(.admin-map-workspace)) {
+    max-width: none;
     margin: 0;
+    padding-top: 40px;
+    padding-bottom: 72px;
+}
+
+.admin-legal {
+    width: min(100%, 1035px);
     color: #16291f;
 }
 
-.admin-legal-switch {
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    max-width: 100%;
-    margin-bottom: 22px;
-    padding: 4px;
-    border: 1px solid #d9e6de;
-    border-radius: 12px;
-    background: #eaf2ed;
-}
-.admin-legal-switch a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 38px;
-    padding: 8px 15px;
-    border-radius: 8px;
-    color: #426150;
-    font-size: 13px;
-    font-weight: 650;
-    text-decoration: none;
-}
-.admin-legal-switch a:hover { color: #0c6848; background: #f7faf8; }
-.admin-legal-switch a[aria-current] {
-    background: #fff;
-    color: #0b6647;
-    box-shadow: 0 1px 5px rgb(18 63 41 / 9%);
-}
-.admin-legal-audience {
-    margin: 0 0 13px;
-    color: #247455;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-}
-.admin-legal-audience i { margin-right: 7px; }
-
 .admin-legal-reading {
-    width: min(100%, 960px);
-    padding: 29px clamp(24px, 3.5vw, 50px) 33px;
-    border: 1px solid #e6eee8;
-    border-radius: 24px;
+    padding: 38px clamp(26px, 3.2vw, 48px) 46px;
+    border-radius: 26px;
     background: #fff;
+}
+
+.admin-legal-reading a {
+    color: #0b704f;
+    text-underline-offset: 3px;
+}
+
+.admin-legal-reading p {
+    max-width: 75ch;
+    margin: 0 0 20px;
+    color: #293d32;
+    font-size: 17px;
     line-height: 1.8;
 }
-.admin-legal-reading a { color: #0b704f; text-underline-offset: 3px; }
-.admin-legal-lead {
-    max-width: 75ch;
-    margin: 0 0 22px;
-    color: #344c3e;
-    font-size: 16px;
-    line-height: 1.75;
+
+.admin-legal-reading .admin-legal-lead {
+    margin-bottom: 35px;
 }
-.admin-legal-toc {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 7px 18px;
-    padding: 0 0 22px;
-    border-bottom: 1px solid #e4eae5;
+
+.admin-legal-reading section + section {
+    margin-top: 31px;
 }
-.admin-legal-toc::before {
-    content: "On this page";
-    margin-right: 6px;
-    color: #65786a;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-}
-.admin-legal-toc a {
-    color: #11704e;
-    font-size: 13px;
-    font-weight: 650;
-    text-decoration: none;
-}
-.admin-legal-toc a:hover { text-decoration: underline; }
-.admin-legal-reading section {
-    padding: 30px 0;
-    scroll-margin-top: 92px;
-}
-.admin-legal-reading section + section { border-top: 1px solid #e8eeea; }
+
 .admin-legal-reading h2 {
     margin: 0 0 14px;
     color: #172b20;
-    font-size: clamp(20px, 2.2vw, 23px);
+    font-size: clamp(21px, 2vw, 25px);
     line-height: 1.35;
-    letter-spacing: -.015em;
+    letter-spacing: -.02em;
 }
-.admin-legal-reading p {
-    max-width: 75ch;
-    margin: 0 0 16px;
-    color: #2f4438;
-    font-size: 16px;
-    line-height: 1.8;
+
+.admin-legal-reading p:last-child {
+    margin-bottom: 0;
 }
-.admin-legal-reading p:last-child { margin-bottom: 0; }
+
 @media (max-width: 640px) {
-    .admin-legal-switch { display: flex; width: 100%; }
-    .admin-legal-switch a { flex: 1 1 auto; justify-content: center; padding-inline: 10px; }
-    .admin-legal-reading { padding: 22px 20px 26px; border-radius: 17px; }
-    .admin-legal-lead { margin-bottom: 19px; font-size: 15px; }
-    .admin-legal-toc { align-items: flex-start; gap: 7px 13px; }
-    .admin-legal-toc::before { width: 100%; }
-    .admin-legal-toc a { font-size: 12px; }
-    .admin-legal-reading section { padding: 24px 0; }
-    .admin-legal-reading p { font-size: 15px; line-height: 1.75; }
+    body.admin-legal-page .main .topbar {
+        padding-top: 26px;
+    }
+
+    body.admin-legal-page .main .topbar-title h1 {
+        font-size: 32px;
+    }
+
+    body.admin-legal-page .main .topbar-title p {
+        font-size: 15px;
+    }
+
+    body.admin-legal-page .main .content:not(:has(.admin-map-workspace)) {
+        padding-top: 28px;
+        padding-bottom: 48px;
+    }
+
+    .admin-legal-reading {
+        padding: 26px 22px 32px;
+        border-radius: 19px;
+    }
+
+    .admin-legal-reading p {
+        font-size: 15px;
+        line-height: 1.75;
+    }
+
+    .admin-legal-reading .admin-legal-lead {
+        margin-bottom: 27px;
+    }
+
+    .admin-legal-reading section + section {
+        margin-top: 25px;
+    }
 }
 
 @media print {
-    .admin-sidebar, .nav-shade, .topbar, .admin-legal-switch, .admin-legal-audience, .admin-legal-toc { display: none !important; }
-    .main { width: 100% !important; margin: 0 !important; }
-    .ov-content { padding: 0 !important; }
-    .admin-legal, .admin-legal-reading { width: 100%; max-width: none; }
-    .admin-legal-reading { padding: 0; border: 0; border-radius: 0; }
+    .admin-sidebar, .nav-shade, .mobile-menu { display: none !important; }
+    body.admin-legal-page .main { width: 100% !important; margin: 0 !important; background: #fff; }
+    body.admin-legal-page .main .topbar { display: block !important; padding: 0 0 22px; }
+    body.admin-legal-page .main .content:not(:has(.admin-map-workspace)) { padding: 0; }
+    .admin-legal { width: 100%; }
+    .admin-legal-reading { padding: 0; border-radius: 0; }
     .admin-legal-reading section { break-inside: avoid; }
-    .admin-legal-reading a { color: #000; text-decoration: underline; }
 }
