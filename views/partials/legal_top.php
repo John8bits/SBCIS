@@ -13,8 +13,11 @@
   <title><?= htmlspecialchars($legalTitle, ENT_QUOTES, 'UTF-8') ?> | SBCIS</title>
   <link rel="icon" type="image/png" href="../src/images/logo_icon.png">
   <link rel="stylesheet" href="../src/css/legal.css?v=<?= filemtime(__DIR__ . '/../../src/css/legal.css') ?>">
+  <?php if ($legalPage === 'privacy'): ?>
+  <link rel="stylesheet" href="../src/css/privacy-legal.css?v=<?= filemtime(__DIR__ . '/../../src/css/privacy-legal.css') ?>">
+  <?php endif; ?>
 </head>
-<body>
+<body class="legal-<?= htmlspecialchars($legalPage, ENT_QUOTES, 'UTF-8') ?>-page">
   <a class="legal-skip" href="#legal-content">Skip to content</a>
   <header class="legal-header">
     <div class="legal-header-inner">
