@@ -2,6 +2,7 @@
 /** @var string $legalTitle */
 /** @var string $legalDescription */
 /** @var string $legalPage */
+/** @var string $legalUpdated */
 \App\Support\AdminSession::start();
 $_SESSION['login_csrf'] = $_SESSION['login_csrf'] ?? bin2hex(random_bytes(32));
 $publicBase = '../';
@@ -31,8 +32,6 @@ $publicBase = '../';
   <?php require __DIR__ . '/public_header.php'; ?>
   <main class="legal-main" id="legal-content">
     <div class="legal-intro">
-      <a class="legal-back" href="../index.php">&larr; Back to public website</a>
-      <p class="legal-eyebrow">Public website</p>
       <h1><?= htmlspecialchars($legalTitle, ENT_QUOTES, 'UTF-8') ?></h1>
-      <p><?= htmlspecialchars($legalDescription, ENT_QUOTES, 'UTF-8') ?></p>
+      <p>Last updated: <?= htmlspecialchars($legalUpdated, ENT_QUOTES, 'UTF-8') ?></p>
     </div>
