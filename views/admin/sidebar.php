@@ -32,7 +32,6 @@ $settingsSection = $settingsOpen ? ($section ?? 'account') : '';
         $settingsLinks += [
             'accounts' => ['Administrator Accounts', 'fa-users-gear'],
             'audit' => ['Admin Audit History', 'fa-clock-rotate-left'],
-            'system' => ['System Settings', 'fa-sliders'],
         ];
     }
     if ($isSuperAdmin) $settingsLinks['notifications'] = ['Notifications & Alerts', 'fa-bell'];
