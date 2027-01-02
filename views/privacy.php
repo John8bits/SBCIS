@@ -1,14 +1,11 @@
 <?php
 require_once __DIR__ . '/../config/bootstrap.php';
-$legalTitle = 'Public Privacy Policy';
+$legalTitle = 'Privacy Policy';
 $legalDescription = 'How the public SBCIS website and GIS map handle visitor information.';
 $legalPage = 'privacy';
 require __DIR__ . '/partials/legal_top.php';
 ?>
-    <aside class="legal-review" role="note">
-      <strong>Details awaiting confirmation</strong>
-      <p>SBCIS administrators operate the website. The responsible organization, direct privacy contact, applicable processing bases, and retention periods for hosting logs and session data have not been confirmed. The client or designated Data Protection Officer should complete these details before final publication.</p>
-    </aside>
+    <div class="legal-document">
     <div class="legal-layout">
       <nav class="legal-toc" aria-label="On this page">
         <strong>On this page</strong>
@@ -36,5 +33,10 @@ require __DIR__ . '/partials/legal_top.php';
           <p>Under Republic Act No. 10173, rights may include being informed about personal-data processing, access, correction, erasure or blocking, and data portability where applicable. You may raise a concern with the <a href="https://privacy.gov.ph/" rel="noopener noreferrer">National Privacy Commission</a>. A direct SBCIS privacy request address has not yet been supplied and must be published here after the responsible organization confirms it.</p>
         </section>
       </div>
+    </div>
+    <aside class="legal-review" role="note">
+      <strong>Details awaiting confirmation</strong>
+      <p>SBCIS administrators operate the website. The responsible organization, direct privacy contact, applicable processing bases, and retention periods for hosting logs and session data have not been confirmed. The client or designated Data Protection Officer should complete these details before final publication.</p>
+    </aside>
     </div>
 <?php require __DIR__ . '/partials/legal_bottom.php'; ?>

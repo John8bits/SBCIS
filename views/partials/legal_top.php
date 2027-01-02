@@ -22,14 +22,18 @@
   <header class="legal-header">
     <div class="legal-header-inner">
       <a class="legal-brand" href="../index.php" aria-label="SBCIS home">
-        <img src="../src/images/logo.png" width="40" height="40" alt="">
-        <span><strong>SBCIS</strong><small>Southern Leyte Soil Information System</small></span>
+        <img src="../src/images/logo.png" width="48" height="48" alt="">
+        <span><strong>SOUTHERN LEYTE</strong><small>SOIL INFORMATION SYSTEM</small></span>
       </a>
-      <nav class="legal-header-nav" aria-label="Legal pages">
+      <nav class="legal-header-nav" aria-label="Public website">
+        <a href="../index.php">Home</a>
+        <a href="../index.php#soil-data">Soil Data</a>
+        <a href="../index.php#workflow">How It Works</a>
+        <a href="../index.php#about">About</a>
+        <a href="../index.php#contact">Contact</a>
         <a href="gis.php">GIS Map</a>
-        <a href="terms.php"<?= $legalPage === 'terms' ? ' aria-current="page"' : '' ?>>Terms of Use</a>
-        <a href="privacy.php"<?= $legalPage === 'privacy' ? ' aria-current="page"' : '' ?>>Privacy Policy</a>
       </nav>
+      <a class="legal-login" href="../index.php?login=required">Login</a>
     </div>
   </header>
   <main class="legal-main" id="legal-content">
