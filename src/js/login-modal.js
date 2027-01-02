@@ -31,7 +31,7 @@
         modal.setAttribute('aria-hidden', 'true');
     }
 
-    for (const trigger of document.querySelectorAll('#openLogin, #footerLogin')) {
+    for (const trigger of document.querySelectorAll('#openLogin')) {
         trigger.addEventListener('click', event => {
             event.preventDefault();
             window.openLoginModal(trigger);

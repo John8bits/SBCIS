@@ -663,10 +663,6 @@ $escape = static fn($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'UT
 
         <a href="views/privacy.php">Privacy Policy</a>
 
-        <a href="#" id="footerLogin">
-          Sign In
-        </a>
-
       </div>
 
     </div>

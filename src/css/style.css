@@ -5509,8 +5509,6 @@ body.login-modal-open { overflow: hidden; }
   line-height: 1.5;
 }
 .login-session i { color: #56806a; }
-.login-legal-links { margin: 12px 0 0; color: #5a6d63; font-size: 12px; line-height: 1.5; }
-.login-legal-links a { color: #09674c; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 .login-modal :is(a, button):focus-visible { outline: 2px solid #267552; outline-offset: 2px; }
 .login-modal .modal-close:focus-visible { outline-color: white; }
 
