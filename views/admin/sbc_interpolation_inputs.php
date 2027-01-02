@@ -7,6 +7,7 @@ use App\Services\MunicipalityXlsxWriter;
 use App\Database\Connection;
 use App\Models\LocationDirectory;
 use App\Services\AdminNotificationService;
+use App\Support\SiteWorkbookUpload;
 require __DIR__.'/../../config/bootstrap.php';
 AdminSession::requireLogin();
 header('Cache-Control: private, no-store');
@@ -63,6 +64,7 @@ try {
         }
     }
     if($_SERVER['REQUEST_METHOD']==='POST'){
+        if ($problem=SiteWorkbookUpload::requestProblem((int)($_SERVER['CONTENT_LENGTH']??0),(string)ini_get('post_max_size'))) throw new DomainException($problem);
         if(!hash_equals($token,$_POST['token']??'')) throw new DomainException('Refresh the page and try again.');
         $rev=(int)($_POST['revision']??-1);
         $op=$_POST['op']??'';
@@ -84,8 +86,17 @@ try {
             $op='Verified spread footing reports · '.count($checks);
         } elseif($op==='upload'){
             $f=$_FILES['book']??[];
-            if(($f['error']??1) || $f['size']>4194304 || !is_uploaded_file($f['tmp_name'])) throw new DomainException('Choose an XLSX file up to 4 MB.');
-            $_SESSION['sites_batch']=[$rev,$service->read($f['tmp_name'],basename($f['name']))];
+            if ($problem=SiteWorkbookUpload::fileProblem($f)) throw new DomainException($problem);
+            if (!is_uploaded_file((string)($f['tmp_name']??''))) throw new DomainException('The workbook upload did not finish. Choose the file and try again.');
+            try {
+                $batch=$service->read($f['tmp_name'],basename($f['name']));
+            } catch (DomainException $readError) {
+                if (str_starts_with($readError->getMessage(),'Cannot open the workbook.') || str_starts_with($readError->getMessage(),'Cannot read workbook part ')) {
+                    throw new DomainException('This Excel workbook could not be read. Make sure it is a valid .xlsx file, then try again.',0,$readError);
+                }
+                throw $readError;
+            }
+            $_SESSION['sites_batch']=[$rev,$batch];
             $save=false;
         } elseif($op==='apply'){
             [$original,$batch]=$_SESSION['sites_batch']??[-1,[]];
@@ -284,7 +295,7 @@ foreach($rows as $r){
 <button class="ov-button" name="op" value="apply">Apply import</button> <button class="ov-button secondary" name="op" value="cancel">Cancel</button></form>
 <?php else: ?>
 <div class="site-bar site-title"><h2>Project measurements</h2><button class="ov-button secondary" data-edit=""><i class="fa-solid fa-plus" aria-hidden="true"></i>Add record</button><button class="ov-button" onclick="document.getElementById('uploadSites').showModal()"><i class="fa-solid fa-file-arrow-up" aria-hidden="true"></i>Import Excel</button></div>
-<dialog id="uploadSites"><h2>Import measurements</h2><form method="post" enctype="multipart/form-data"><?= $csrf ?><label>Excel workbook<input type="file" name="book" accept=".xlsx" required></label><button class="ov-button" name="op" value="upload">Preview import</button> <button class="ov-button secondary" type="button" onclick="this.closest('dialog').close()">Cancel</button></form></dialog>
+<dialog id="uploadSites"><h2>Import measurements</h2><p>Use the <a href="?download=template">project measurement template</a> (.xlsx, up to 4 MB). For the municipality borehole and soil workbook, use <a href="municipality_data.php">Municipality Data</a>.</p><form method="post" enctype="multipart/form-data"><?= $csrf ?><label>Excel workbook<input type="file" name="book" accept=".xlsx" required></label><p id="siteUploadError" role="alert" hidden></p><button class="ov-button" name="op" value="upload">Preview import</button> <button class="ov-button secondary" type="button" onclick="this.closest('dialog').close()">Cancel</button></form></dialog>
 <div class="site-tools">
   <div class="site-query"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" id="siteSearch" placeholder="Search site or location" aria-label="Search sites"></div>
   <button type="button" id="siteToggle" aria-expanded="false" aria-controls="siteFilters"><i class="fa-solid fa-sliders" aria-hidden="true"></i>Filters <span id="siteFilterCount"></span></button>

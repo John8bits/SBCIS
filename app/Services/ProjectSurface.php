@@ -73,7 +73,7 @@ final class ProjectSurface
             if (!$rows) continue;
             $head=reset($rows);
             $short=self::key($head[1]??'')==='footing width m' && self::key($head[2]??'')==='embedment depth m' && self::key($head[3]??'')==='sbc kpa';
-            if (!$short && array_slice($head,0,11)!==self::HEAD) throw new DomainException("Check the column headers on $name.");
+            if (!$short && array_slice($head,0,11)!==self::HEAD) throw new DomainException("The worksheet '$name' does not use the SBC Interpolation measurement columns. Download this page's project measurement template and copy the readings into it. Municipality borehole and soil workbooks belong in Municipality Data.");
             unset($rows[array_key_first($rows)]);
             foreach ($rows as $i=>$cells) {
                 $a=array_pad($cells,11,'');
@@ -90,10 +90,10 @@ final class ProjectSurface
                 }
                 if ($a[3]==='' && count($matches)===1) $a[3]=$matches[0];
                 $batch[]=['a'=>$a,'original'=>$cells,'source'=>"$file · $name $i",'pin'=>'','signature'=>''];
-                if(count($batch)>500) throw new DomainException('Use at most 500 entries.');
+                if(count($batch)>500) throw new DomainException('This workbook has more than 500 project measurements. Split it into smaller workbooks and import each one separately.');
             }
         }
-        if (!$batch) throw new DomainException('No readings found.');
+        if (!$batch) throw new DomainException('No project measurements were found in this workbook. Check that the worksheet contains data below the column headings.');
         return $batch;
     }
 

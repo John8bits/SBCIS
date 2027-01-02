@@ -63,14 +63,14 @@ Check the [SBC rollout and review guide](sbc-recommendations.md) before upgradin
 
 Run `composer install --no-dev --optimize-autoloader` with the PHP version serving SBCIS. Enable ZIP, XML, mbstring and GD with JPEG and PNG. On Windows, check the loaded configuration with `php --ini`, enable `extension=gd` and `extension=zip` once in that file, restart the PHP worker and check `php --ri gd` and `php --ri zip`. Allow 40 MiB per workbook and up to ten 5 MiB images per report. The application validates image limits individually.
 
-For imports of `DATA.xlsx`, set `upload_max_filesize=40M`, `post_max_size=54M` and `memory_limit=128M` or higher in the PHP runtime serving the admin page. Allow the same request size at the reverse proxy or web server. Provide a writable PHP upload directory and system temporary directory. Use a MySQL packet limit of at least 16 MiB for picture backups and restores.
+Import municipality borehole and soil workbooks through **Municipality Data**. The browser uploads workbooks over 7 MiB in 2 MiB chunks (up to 48 MiB per workbook); the server-side workbook limit is 64 MiB. For direct-upload fallback, set `upload_max_filesize=64M`, `post_max_size=72M` and `memory_limit=256M` in the PHP runtime serving the admin page. Allow the same request size at the reverse proxy or web server. Provide a writable PHP upload directory and system temporary directory. Use a MySQL packet limit of at least 16 MiB for picture backups and restores. **SBC Interpolation** imports only project measurement workbooks using its template, up to 4 MiB; do not upload the municipality workbook there.
 
 Before switching traffic, run `php tools/test-production-readiness.php` against the target database and verify the settings in the web PHP runtime. Import `DATA.xlsx` through **Municipality Data → Import workbook → Replace Entire Dataset**. After confirmation, expect 1,887 rows across 19 municipalities, 1,679 normalized soil layers, 208 rows retained for review, and 98 stored picture entries including two unassigned reports. The Excel export shows one preview per borehole and preserves any other linked pages in **Additional Pictures**. The **Picture Review** tab preserves pictures without a confirmed borehole. Re-import the original XLSX export to preserve these tabs, their embedded images, and their row links. Keep `config/municipality_picture_corrections.php` with the deployed code to apply the reviewed links for the original `DATA.xlsx`.
 
 Run the local server from the project root with these extensions enabled.
 
 ```powershell
-php -d upload_max_filesize=40M -d post_max_size=54M -d memory_limit=256M -S localhost:8000
+php -d upload_max_filesize=64M -d post_max_size=72M -d memory_limit=256M -S localhost:8000
 ```
 
 ### Legacy compiled tables

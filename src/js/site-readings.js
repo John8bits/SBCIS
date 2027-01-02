@@ -55,6 +55,26 @@
         return;
     }
     if (!byId('siteRows')) return;
+    const uploadForm=byId('uploadSites')?.querySelector('form');
+    if(uploadForm){
+        const fileInput=uploadForm.elements.namedItem('book');
+        const uploadError=byId('siteUploadError');
+        fileInput.addEventListener('change',()=>{uploadError.hidden=true;uploadError.textContent='';});
+        uploadForm.addEventListener('submit',event=>{
+            const file=fileInput.files[0];
+            let message='';
+            if(!file) message='Choose an Excel workbook before previewing the import.';
+            else if(!/\.xlsx$/i.test(file.name)) message='Choose an Excel workbook ending in .xlsx. You can download the project measurement template above.';
+            else if(file.size===0) message='The selected workbook is empty. Choose a file that contains project measurements.';
+            else if(file.size>4*1024*1024) message='This file is too large for SBC Interpolation (4 MB maximum). Use a smaller project measurement workbook, or import municipality borehole and soil data from Municipality Data.';
+            if(message){
+                event.preventDefault();
+                uploadError.textContent=message;
+                uploadError.hidden=false;
+                fileInput.focus();
+            }
+        });
+    }
     const form=byId('siteForm');
     const match=byId('siteMatch');
     const pin=byId('sitePin');
